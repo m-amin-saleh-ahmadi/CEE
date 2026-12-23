@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10263f">
+  <meta name="description" content="سامانه تمرین و شبیه‌سازی آزمون‌های نظام مهندسی ساختمان؛ آزمون زمان‌دار، بانک سؤالات طبقه‌بندی‌شده و تحلیل تشریحی گزینه‌ها.">
+  <title>NEB | آمادگی آزمون نظام مهندسی ساختمان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="صفحه اصلی NEB"><span class="brand-mark">N</span><span><b>NEB</b><small>BUILDING ENGINEERING EXAM</small></span></a>
+    <nav><a href="#practice">تمرین موضوعی</a><a href="#about">راهنما</a><a href="https://github.com/m-amin-saleh-ahmadi/NEB" target="_blank" rel="noreferrer">مخزن پروژه ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">ENGINEERING EXAM PREPARATION</span>
+        <h1>برای آزمون آماده شو؛<br><em>با تمرین دقیق و زمان واقعی.</em></h1>
+        <p>آزمون‌های شبیه‌سازی‌شده، پرسش‌های چهارگزینه‌ای طبقه‌بندی‌شده و تحلیل پاسخ‌ها با توضیح دلیل درستی و نادرستی هر گزینه.</p>
+        <div class="hero-actions"><a class="btn primary" href="#start">شروع آزمون آزمایشی <span>←</span></a><a class="btn ghost" href="#practice">تمرین مبحثی</a></div>
+        <div class="hero-meta"><span>● آزمون زمان‌دار</span><span>● تحلیل گزینه‌به‌گزینه</span><span>● مرور پاسخ‌ها</span></div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-top"><span>EXAM SIMULATOR</span><span class="live-dot">آماده اجرا</span></div>
+        <div class="mock-clock">02:30:00</div><div class="clock-label">زمان نمونه قابل تنظیم</div>
+        <div class="mock-stats"><div><b>۴</b><small>گزینه برای هر پرسش</small></div><div><b>∞</b><small>قابلیت توسعه بانک</small></div></div>
+        <div class="progress-track"><span></span></div><small class="panel-foot">پاسخ‌نامه تشریحی پس از پایان آزمون</small>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="section-heading"><div><span class="eyebrow">START A SESSION</span><h2>تنظیم آزمون</h2></div><span class="section-note">مشخصات جلسه را انتخاب کنید</span></div>
+      <div class="setup-card">
+        <div class="form-grid">
+          <label>رشته آزمون<select id="discipline"><option value="civil">عمران</option><option value="architecture">معماری</option><option value="mechanical">تأسیسات مکانیکی</option><option value="electrical">تأسیسات برقی</option><option value="urban">شهرسازی</option><option value="survey">نقشه‌برداری</option><option value="traffic">ترافیک</option></select></label>
+          <label>صلاحیت<select id="qualification"><option value="supervision">نظارت</option><option value="execution">اجرا</option><option value="design">طراحی</option></select></label>
+          <label>مبحث / موضوع<select id="topic"><option value="all">همه مباحث موجود</option></select></label>
+          <label>تعداد پرسش<select id="question-count"><option value="10">۱۰ پرسش</option><option value="20">۲۰ پرسش</option><option value="30">۳۰ پرسش</option><option value="all">تمام پرسش‌های موجود</option></select></label>
+          <label>مدت آزمون (دقیقه)<input id="duration" type="number" min="1" max="300" value="25"></label>
+          <label>نمره منفی<select id="penalty"><option value="0">بدون نمره منفی</option><option value="0.333333">یک‌سوم نمره سؤال</option><option value="0.25">یک‌چهارم نمره سؤال</option></select></label>
+        </div>
+        <div class="setup-bottom"><p>تنظیمات زمان و نمره منفی را مطابق دفترچه همان نوبت آزمون بررسی کنید؛ قالب آزمون ممکن است تغییر کند.</p><button class="btn primary" id="start-exam">ساخت جلسه آزمون <span>←</span></button></div>
+        <p class="form-error" id="setup-error" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="exam-section hidden" id="exam" aria-live="polite">
+      <div class="exam-toolbar"><div><span class="eyebrow">EXAM IN PROGRESS</span><h2 id="exam-title">آزمون آزمایشی</h2></div><div class="timer-wrap"><small>زمان باقی‌مانده</small><strong id="timer">25:00</strong></div></div>
+      <div class="exam-layout">
+        <article class="question-card">
+          <div class="question-meta"><span id="question-topic">مبحث</span><span id="question-index">پرسش ۱ از ۱۰</span></div>
+          <h3 id="question-text"></h3>
+          <div id="question-figure" class="question-figure hidden"></div>
+          <div id="options" class="options"></div>
+          <div class="question-controls"><button class="btn ghost" id="prev-question">قبلی</button><button class="btn ghost" id="mark-question">☆ علامت‌گذاری</button><button class="btn primary" id="next-question">بعدی <span>←</span></button></div>
+        </article>
+        <aside class="question-nav"><div class="nav-head"><b>پاسخ‌برگ</b><small id="answered-count">۰ پاسخ</small></div><div id="question-grid" class="question-grid"></div><div class="legend"><span><i class="legend-answered"></i> پاسخ‌داده</span><span><i class="legend-marked"></i> نشان‌دار</span><span><i class="legend-current"></i> جاری</span></div><button class="btn submit-btn" id="finish-exam">پایان و ثبت آزمون</button></aside>
+      </div>
+    </section>
+
+    <section class="results hidden" id="results">
+      <div class="results-head"><span class="eyebrow">SESSION REPORT</span><h2>گزارش عملکرد آزمون</h2><p id="result-summary"></p></div>
+      <div class="score-grid"><div class="score-main"><small>درصد نهایی</small><strong id="score-percent">۰٪</strong><span id="score-label">نتیجه آزمون</span></div><div><small>پاسخ صحیح</small><b id="correct-count">۰</b></div><div><small>پاسخ غلط</small><b id="wrong-count">۰</b></div><div><small>بی‌پاسخ</small><b id="blank-count">۰</b></div></div>
+      <div class="results-actions"><button class="btn primary" id="review-all">مشاهده پاسخ‌نامه تشریحی</button><button class="btn ghost" id="new-exam">آزمون جدید</button></div>
+      <div id="review-list" class="review-list"></div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-heading"><div><span class="eyebrow">TOPIC-BASED PRACTICE</span><h2>تمرین بر اساس مبحث</h2></div><span class="section-note">بانک پرسش‌ها در حال توسعه است</span></div>
+      <div class="practice-grid" id="topic-cards"></div>
+    </section>
+
+    <section class="section about" id="about">
+      <span class="eyebrow">HOW IT WORKS</span><h2>تمرین شبیه آزمون، تحلیل فراتر از نمره</h2>
+      <div class="about-grid"><div><b>۰۱ / شبیه‌سازی</b><p>زمان‌سنج، پاسخ‌برگ، جابه‌جایی بین پرسش‌ها و امکان علامت‌گذاری برای بازبینی.</p></div><div><b>۰۲ / تصحیح</b><p>محاسبه تعداد صحیح، غلط و سفید با اعمال نمره منفی انتخاب‌شده برای همان جلسه.</p></div><div><b>۰۳ / یادگیری</b><p>نمایش پاسخ صحیح، استدلال آموزشی و توضیح مستقل علت رد هر گزینه نادرست.</p></div></div>
+      <p class="disclaimer">این وب‌سایت ابزار کمک‌آموزشی مستقل است و وابستگی یا تأیید رسمی از سوی سازمان نظام مهندسی ساختمان ندارد. پرسش‌های نسخه اولیه نمونه آموزشی‌اند؛ برای استناد مقرراتی، آخرین ویرایش رسمی مباحث، استانداردها و دفترچه آزمون ملاک است.</p>
+    </section>
+  </main>
+  <footer><span>NEB · Building Engineering Exam</span><span>ساخته‌شده برای یادگیری مهندسی دقیق</span></footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
