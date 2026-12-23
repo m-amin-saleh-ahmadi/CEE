@@ -574,9 +574,9 @@
         "relevance": "تحکیم، زهکشی و نشست خاک."
       },
       {
-        "title": "Das & Sobhan — Principles of Geotechnical Engineering",
-        "url": "https://www.cengage.com/c/principles-of-geotechnical-engineering-9e-das-sobhan/9781337705025/",
-        "relevance": "تحکیم یک‌بعدی، ضریب تحکیم و عامل زمان."
+        "title": "University of the West of England — One-dimensional consolidation theory",
+        "url": "https://environment.uwe.ac.uk/geocal/simulations/oedometer/theory.htm",
+        "relevance": "مدل تحکیم یک‌بعدی، عامل زمان، درجه تحکیم و طول مسیر زهکشی."
       }
     ]
   },
@@ -1130,9 +1130,9 @@
     },
     "sources": [
       {
-        "title": "Engineering Statics — Open and Interactive, Chapter 10",
-        "url": "https://engineeringstatics.org/Chapter_10-moments-of-inertia.html",
-        "relevance": "مساحت، ممان دوم سطح و خواص هندسی مقاطع."
+        "title": "Engineering Statics — Open and Interactive, Chapter 10 (PDF)",
+        "url": "https://engineeringstatics.org/pdf/statics.pdf#page=367",
+        "relevance": "تعریف انتگرالی ممان دوم سطح و خواص هندسی مقاطع."
       },
       {
         "title": "Hibbeler — Statics and Mechanics of Materials (Pearson)",
