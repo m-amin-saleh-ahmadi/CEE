@@ -107,12 +107,12 @@ const toolSandbox = {};
 vm.runInNewContext(registryCode + "\nthis.tools=ENGINEERING_TOOLS;", toolSandbox);
 const tools = toolSandbox.tools;
 const expectedToolCoverage = {
- "CIV-001":["axial","thermal","bending","shearAverage","beamShear","torsion","rectSection","circleSection"],
- "CIV-002":["beamUDL","beamCenter","cantilever","beamDeflection","bending","shearAverage","beamShear","rectSection","circleSection"],
- "CIV-003":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement","soilPhase","dryUnitWeight"],
- "CIV-004":["wc","concreteVolume","rebarMass","compressiveStrength","rebarRatio"],
- "CIV-005":["euler","axial","bending","shearAverage","beamShear","torsion","rectSection","circleSection","beamUDL","beamDeflection"],
- "CIV-006":["circleSection","rectSection","triangle","trapezoid","unitConversion","probability"]
+ "CIV-001":["axial","thermal","bending","shearAverage","beamShear","principalStress","vonMises","torsion","rectSection","circleSection","hollowCircleSection"],
+ "CIV-002":["beamUDL","beamCenter","cantilever","beamDeflection","bending","shearAverage","beamShear","principalStress","rectSection","circleSection","hollowCircleSection"],
+ "CIV-003":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement","soilPhase","dryUnitWeight","seepage","slopeFS"],
+ "CIV-004":["wc","concreteVolume","rebarMass","compressiveStrength","rebarRatio","rcFlexure"],
+ "CIV-005":["euler","axial","bending","shearAverage","beamShear","principalStress","vonMises","torsion","rectSection","circleSection","hollowCircleSection","beamUDL","beamDeflection","steelTension"],
+ "CIV-006":["circleSection","rectSection","triangle","trapezoid","unitConversion","probability","stoppingSight","horizontalCurve","surveyPolar","orifice","pumpPower","criticalDepth"]
 };
 for (const q of questions) {
  const ids=expectedToolCoverage[q.id];
@@ -123,7 +123,7 @@ for (const q of questions) {
   if (t.sources.some(s=>!/^https:\/\//.test(s[1]))) throw new Error("Invalid source URL for "+id);
  }
 }
-if (Object.keys(tools).length < 36) throw new Error("Engineering calculator library must contain at least 30 distinct tools");
+if (Object.keys(tools).length < 49) throw new Error("Engineering calculator library must contain at least 30 distinct tools");
 for (const [id,t] of Object.entries(tools)) {
  const defaults=Object.fromEntries(t.fields.map(f=>[f[0],f[3]]));
  const out=t.compute(defaults);
