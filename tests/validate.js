@@ -18,7 +18,7 @@ for (const q of questions) {
 }
 const app = fs.readFileSync("assets/app.js", "utf8");
 for (const token of ["performance.now()", "ATTEMPT_KEY", "renderFullSolution", "renderGuidedSupport", "fullUnlocked=attempt>=3", "guidanceLevel=attempt===1?3:attempt===2?7:9", "session.attemptNumber", "moveNext", "decisionFlow", "commonErrors", "workedExample", "question-map", "questionTimes", "renderAnalytics", "print-report", "const full=renderFullSolution(q)"]) if (!app.includes(token)) throw new Error("Missing exam feature: " + token);
-for (const path of ["index.html", "guide.html", "assets/style.css", "assets/app.js", "data/questions.json"]) if (!fs.existsSync(path) || fs.statSync(path).size === 0) throw new Error("Missing site file: " + path);
+for (const path of ["index.html", "guide.html", "advanced-methodology.html", "resources.html", "assets/style.css", "assets/app.js", "data/questions.json"]) if (!fs.existsSync(path) || fs.statSync(path).size === 0) throw new Error("Missing site file: " + path);
 const html = fs.readFileSync("index.html", "utf8");
 if (!html.includes('id="bank-overview"') || !html.includes('id="bank-total"')) throw new Error("Missing live question-bank dashboard");
 if (!app.includes('bank-calculation') || !app.includes('bank-supervision') || !app.includes('bank-execution')) throw new Error("Missing qualification bank metrics");
@@ -27,3 +27,13 @@ if (html.includes('value="architecture"') || html.includes('value="mechanical"')
 if (!fs.readFileSync("index.html","utf8").includes("guide.html")) throw new Error("Scientific guide is not linked from the homepage");
 for (const q of questions) { const d=q.deepSolution||{}; if (!d.why || !d.assumptions || !d.workedExample || !d.guidedExample || !Array.isArray(d.decisionFlow) || d.decisionFlow.length<3 || !Array.isArray(d.commonErrors) || !d.commonErrors.length) throw new Error("Missing scientific explanation fields: "+q.id); }
 console.log("CEE validation passed: civil-only bank, " + questions.length + " questions, 3 qualifications, progressive hints, expanded scientific solutions and guide.");
+
+const advanced = fs.readFileSync("advanced-methodology.html", "utf8");
+for (const section of ['id="method"', 'id="statics"', 'id="materials"', 'id="stability"', 'id="soil"', 'id="hydraulics"', 'id="concrete"', 'id="verification"', 'id="sources"']) {
+  if (!advanced.includes(section)) throw new Error("Missing advanced methodology section: " + section);
+}
+for (const token of ["ΣFₓ", "Pcr", "σ′ = σ − u", "Tᵥ", "h_f", "viewBox=", "role=\"img\"", "https://engineerscanada.ca/", "https://www.inbr.ir/"]) {
+  if (!advanced.includes(token)) throw new Error("Missing advanced scientific content or source: " + token);
+}
+if (!fs.readFileSync("index.html", "utf8").includes("advanced-methodology.html")) throw new Error("Advanced methodology is not linked from homepage");
+console.log("CEE advanced methodology validation passed: derivations, equations, engineering topics, SVG schematics and source links.");
