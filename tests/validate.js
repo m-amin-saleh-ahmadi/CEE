@@ -13,7 +13,8 @@ for (const q of questions) {
   if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) throw new Error("Invalid correct-answer index: " + q.id);
   for (const option of q.options) if (!option.text || !option.explanation) throw new Error("Each option needs text and an explanation: " + q.id);
   if (!Array.isArray(q.hints) || q.hints.length !== 9) throw new Error("Each question needs nine progressive hints: " + q.id);
-  if (!q.deepSolution || !Array.isArray(q.deepSolution.formulas) || !q.deepSolution.formulas.length || !Array.isArray(q.deepSolution.steps) || q.deepSolution.steps.length < 3 || !Array.isArray(q.deepSolution.table) || !q.deepSolution.diagram || !q.deepSolution.source) throw new Error("Incomplete detailed solution: " + q.id);
+  if (!q.figureImage || !fs.existsSync(q.figureImage)) throw new Error("Missing question schematic: " + q.id);
+  if (!q.deepSolution || !q.deepSolution.diagramImage || !fs.existsSync(q.deepSolution.diagramImage) || !Array.isArray(q.deepSolution.formulas) || !q.deepSolution.formulas.length || !Array.isArray(q.deepSolution.steps) || q.deepSolution.steps.length < 3 || !Array.isArray(q.deepSolution.table) || !q.deepSolution.diagram || !q.deepSolution.source) throw new Error("Incomplete detailed solution: " + q.id);
 }
 const app = fs.readFileSync("assets/app.js", "utf8");
 for (const token of ["performance.now()", "ATTEMPT_KEY", "renderFullSolution", "session.attemptNumber", "moveNext"]) if (!app.includes(token)) throw new Error("Missing exam feature: " + token);
