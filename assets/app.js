@@ -15,6 +15,14 @@ function populateTopics(){
 }
 function renderTopicCards(){
  const groups={};
+ const byQualification={calculation:0,supervision:0,execution:0};
+ bank.forEach(q=>(q.qualifications||[]).forEach(k=>{if(Object.prototype.hasOwnProperty.call(byQualification,k))byQualification[k]++;}));
+ $("bank-total").textContent=bank.length;
+ $("bank-calculation").textContent=byQualification.calculation;
+ $("bank-supervision").textContent=byQualification.supervision;
+ $("bank-execution").textContent=byQualification.execution;
+ $("bank-note").textContent="هر پرسش یکتا ممکن است در بیش از یک صلاحیت قابل استفاده باشد؛ بنابراین مجموع آمار صلاحیت‌ها لزوماً برابر تعداد پرسش‌های یکتا نیست.";
+
  bank.forEach(q=>(q.qualifications||[]).forEach(k=>{const key=k+"|"+q.topic;groups[key]=(groups[key]||0)+1;}));
  $("topic-cards").innerHTML=Object.entries(groups).map(([key,count])=>{
  const [k,t]=key.split("|");
