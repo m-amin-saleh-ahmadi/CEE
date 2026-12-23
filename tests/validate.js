@@ -1,4 +1,5 @@
 const fs = require("node:fs");
+const vm = require("node:vm");
 const questions = JSON.parse(fs.readFileSync("data/questions.json", "utf8"));
 if (!Array.isArray(questions) || questions.length === 0) throw new Error("Question bank is empty");
 const ids = new Set();
@@ -44,3 +45,40 @@ for (const token of ['id="axial"', 'id="beam"', 'id="euler"', 'id="stress"', 'id
 }
 if (!fs.readFileSync("index.html", "utf8").includes("calculators.html")) throw new Error("Calculators are not linked from homepage");
 console.log("CEE calculator validation passed: 10 scientific calculators, formulas, output regions and navigation.");
+
+const calcScriptMatch = calculators.match(/<script>([\\s\\S]*?)<\\/script>/);
+if (!calcScriptMatch) throw new Error("Calculator JavaScript block is missing");
+const calcScript = calcScriptMatch[1];
+new vm.Script(calcScript, { filename: "calculators-inline.js" });
+const values = {
+ axP:100, axL:2, axA:1000, axE:200,
+ bmW:12, bmL:6,
+ euE:200, euI:8000000, euL:3, euK:1, euA:5000,
+ stTotal:180, stU:70,
+ coTv:0.197, coH:2, coCv:1e-7,
+ hyRho:1000, hyH:1, hyHeight:3, hyB:2,
+ maB:8, maY:2, maZ:2, maN:0.035, maS:0.001,
+ wcWater:180, wcCement:360, ciD:20, prT:50, prN:30
+};
+const elements = {};
+for (const [id,value] of Object.entries(values)) elements[id] = {value, innerHTML:"", addEventListener(){}};
+for (const id of ["outAxial","outBeam","outEuler","outStress","outConsolidation","outHydro","outManning","outWC","outCircle","outProbability"]) elements[id] = {value:"",innerHTML:"",addEventListener(){}};
+const context = {document:{getElementById(id){return elements[id] || (elements[id]={value:"",innerHTML:"",addEventListener(){}});}}, console, Number, Math, Error, isFinite, window:{}};
+vm.runInNewContext(calcScript, context, {timeout:1000});
+const checks = [
+ ["calcAxial","outAxial","1 mm"],
+ ["calcBeam","outBeam","54 kN·m"],
+ ["calcEuler","outEuler","1,754"],
+ ["calcStress","outStress","110 kPa"],
+ ["calcConsolidation","outConsolidation","91.203"],
+ ["calcHydro","outHydro","147.099"],
+ ["calcManning","outManning","27.349"],
+ ["calcWC","outWC","0.5"],
+ ["calcCircle","outCircle","314.159"],
+ ["calcProbability","outProbability","45.452"]
+];
+for (const [fn,out,expected] of checks) {
+ context[fn]();
+ if (!elements[out].innerHTML.includes(expected)) throw new Error(fn + " default benchmark mismatch; expected " + expected + " in " + elements[out].innerHTML);
+}
+console.log("CEE numerical benchmarks passed: 10 calculators checked against independent reference values.");
