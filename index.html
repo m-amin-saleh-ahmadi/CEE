@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10263f">
   <meta name="description" content="سامانه تمرین و شبیه‌سازی آزمون‌های نظام مهندسی ساختمان؛ آزمون زمان‌دار، بانک سؤالات طبقه‌بندی‌شده و تحلیل تشریحی گزینه‌ها.">
-  <title>NEB | آمادگی آزمون نظام مهندسی ساختمان</title>
+  <title>NEB | آزمون تخصصی عمران نظام مهندسی</title>
+  <meta name="application-name" content="NEB Civil Exam">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="NEB | آزمون تخصصی عمران نظام مهندسی">
+  <meta property="og:description" content="تمرین و شبیه‌سازی آزمون عمران در صلاحیت‌های محاسبات، نظارت و اجرا.">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,14 +19,14 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="صفحه اصلی NEB"><span class="brand-mark">N</span><span><b>NEB</b><small>BUILDING ENGINEERING EXAM</small></span></a>
-    <nav><a href="#practice">تمرین موضوعی</a><a href="#about">راهنما</a><a href="https://github.com/m-amin-saleh-ahmadi/NEB" target="_blank" rel="noreferrer">مخزن پروژه ↗</a></nav>
+    <nav><a href="#start">آزمون آزمایشی</a><a href="#bank-overview">نمای بانک</a><a href="#practice">تمرین موضوعی</a><a href="#about">راهنما</a><a href="https://github.com/m-amin-saleh-ahmadi/NEB" target="_blank" rel="noreferrer">مخزن پروژه ↗</a></nav>
   </header>
   <main>
     <section class="hero">
       <div class="hero-copy">
         <span class="eyebrow">ENGINEERING EXAM PREPARATION</span>
         <h1>برای آزمون آماده شو؛<br><em>با تمرین دقیق و زمان واقعی.</em></h1>
-        <p>سامانه تخصصی آمادگی آزمون نظام مهندسی ساختمان عمران در سه صلاحیت محاسبات، نظارت و اجرا؛ با آزمون تک‌سؤالی، زمان‌سنج دقیق و راهنمایی آموزشی مرحله‌ای.</p>
+        <p>محیط تخصصی تمرین و شبیه‌سازی آزمون نظام مهندسی عمران در سه صلاحیت محاسبات، نظارت و اجرا؛ با بانک موضوعی، آزمون زمان‌دار، گزارش عملکرد و پاسخ‌نامه آموزشی مرحله‌ای.</p>
         <div class="hero-actions"><a class="btn primary" href="#start">شروع آزمون آزمایشی <span>←</span></a><a class="btn ghost" href="#practice">تمرین مبحثی</a></div>
         <div class="hero-meta"><span>● آزمون زمان‌دار دقیق</span><span>● یک سؤال در هر صفحه</span><span>● آموزش مرحله‌ای تا آزمون دهم</span></div>
       </div>
@@ -46,6 +51,7 @@
         </div>
         <div class="setup-bottom"><p>تنظیمات زمان و نمره منفی را مطابق دفترچه همان نوبت آزمون بررسی کنید؛ قالب آزمون ممکن است تغییر کند.</p><button class="btn primary" id="start-exam">ساخت جلسه آزمون <span>←</span></button></div>
         <p class="form-error" id="setup-error" role="alert"></p>
+        <div class="bank-overview" id="bank-overview"><div class="bank-overview-head"><div><span class="eyebrow">LIVE QUESTION BANK</span><h3>وضعیت فعلی بانک سؤال</h3></div><span class="bank-status">محتوای تألیفی و آموزشی</span></div><div class="bank-metrics"><div><b id="bank-total">—</b><small>پرسش یکتا</small></div><div><b id="bank-calculation">—</b><small>قابل استفاده در محاسبات</small></div><div><b id="bank-supervision">—</b><small>قابل استفاده در نظارت</small></div><div><b id="bank-execution">—</b><small>قابل استفاده در اجرا</small></div></div><p id="bank-note">آمار پس از بارگذاری فایل بانک به‌روزرسانی می‌شود.</p></div>
       </div>
     </section>
 
@@ -77,13 +83,14 @@
     <section class="section about" id="about">
       <span class="eyebrow">HOW IT WORKS</span><h2>تمرین شبیه آزمون، تحلیل فراتر از نمره</h2>
       <div class="about-grid"><div><b>۰۱ / شبیه‌سازی</b><p>زمان‌سنج، پاسخ‌برگ، جابه‌جایی بین پرسش‌ها و امکان علامت‌گذاری برای بازبینی.</p></div><div><b>۰۲ / تصحیح</b><p>محاسبه تعداد صحیح، غلط و سفید با اعمال نمره منفی انتخاب‌شده برای همان جلسه.</p></div><div><b>۰۳ / یادگیری</b><p>نمایش پاسخ صحیح، استدلال آموزشی و توضیح مستقل علت رد هر گزینه نادرست.</p></div></div>
+      <div class="content-policy"><b>دامنه محتوای نسخه فعلی</b><p>این نسخه فقط رشته عمران و سه صلاحیت محاسبات، نظارت و اجرا را پوشش می‌دهد. بانک فعلی مجموعه‌ای محدود از پرسش‌های تألیفی است و هنوز بانک جامع سؤالات ادوار یا پوشش کامل مباحث مقررات ملی محسوب نمی‌شود. برای آزمون رسمی، منابع، ویرایش‌ها، اصلاحیه‌ها، تعداد سؤال، زمان و نمره منفی باید از دفترچه همان دوره استخراج شوند.</p></div>
       <p class="disclaimer">این وب‌سایت ابزار کمک‌آموزشی مستقل است و وابستگی یا تأیید رسمی از سوی سازمان نظام مهندسی ساختمان ندارد. پرسش‌های فعلی تألیفی و نمونه آموزشی‌اند، نه سؤالات رسمی ادوار آزمون. پیش از استفاده حرفه‌ای، ویرایش لازم‌الاجرای مقررات ملی، استانداردها و دفترچه رسمی هر دوره باید کنترل شود. شمارنده دفعات آزمون و سطح راهنمایی در حافظه مرورگر همین دستگاه نگهداری می‌شود.</p>
     </section>
   </main>
   <div class="confirm-overlay hidden" id="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="confirm-box"><span class="eyebrow">SUBMIT EXAM</span><h2 id="confirm-title">ثبت نهایی آزمون؟</h2><p>پس از ثبت نهایی، امکان تغییر پاسخ‌ها وجود ندارد و پاسخ‌نامه تشریحی نمایش داده می‌شود.</p><div class="confirm-actions"><button class="btn ghost" id="cancel-finish">بازگشت به آزمون</button><button class="btn submit-btn" id="confirm-finish">ثبت نهایی</button></div></div>
   </div>
-  <footer><span>NEB · Building Engineering Exam</span><span>ساخته‌شده برای یادگیری مهندسی دقیق</span></footer>
+  <footer><span>NEB · Civil Engineering Exam</span><span>ساخته‌شده برای یادگیری مهندسی دقیق</span></footer>
   <script src="assets/app.js" defer></script>
 </body>
 </html>
