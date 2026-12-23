@@ -100,7 +100,7 @@ console.log("CEE per-question coverage passed: all questions have linked referen
 
 const appSource = fs.readFileSync("assets/app.js", "utf8");
 const registryStart = appSource.indexOf("const ENGINEERING_TOOLS = {");
-const registryEnd = appSource.indexOf("const QUESTION_TOOL_IDS =", registryStart);
+const registryEnd = appSource.indexOf("const QUESTION_TOOL_IDS=", registryStart);
 if (registryStart < 0 || registryEnd < 0) throw new Error("Engineering calculator registry missing");
 const registryCode = appSource.slice(registryStart, registryEnd).replace(/\nfunction toolSourceMarkup[\s\S]*$/, "");
 const toolSandbox = {};
