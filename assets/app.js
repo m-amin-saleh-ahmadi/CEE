@@ -64,6 +64,28 @@ function updateTimer(){
  if(remain===0)finishExam(true);
 }
 function trackQuestionTime(){if(!session||finished||!questionStartedAt)return;const q=session.questions[session.index];session.questionTimes[q.id]=(session.questionTimes[q.id]||0)+Math.max(0,(performance.now()-questionStartedAt)/1000);questionStartedAt=performance.now();}
+
+function calculatorMarkup(q){
+ const c=q.examCalculator;if(!c)return "";
+ const fields=c.inputs.map(([key,label,value])=>'<label class="exam-calc-field">'+escapeHtml(label)+'<input type="number" step="any" id="calc-'+key+'" data-calc-key="'+key+'" value="'+value+'"></label>').join("");
+ const flow=c.flow.map((x,i)=>'<div class="exam-flow-node"><span>'+(i+1)+'</span>'+escapeHtml(x)+'</div>').join('<div class="exam-flow-arrow">↓</div>');
+ return '<section class="exam-calculator" aria-label="ابزار محاسباتی مرتبط با سؤال"><div class="exam-calc-head"><span class="eyebrow">QUESTION-SPECIFIC ENGINEERING TOOL</span><h4>'+escapeHtml(c.name)+'</h4><p>'+escapeHtml(c.method)+'</p></div><div class="exam-calc-grid">'+fields+'</div><p class="exam-calc-formula" dir="ltr">'+escapeHtml(c.formula)+'</p><p class="exam-calc-units">'+escapeHtml(c.units)+'</p><button type="button" class="btn primary" id="run-question-calc">محاسبه و کنترل</button><div id="question-calc-output" class="exam-calc-output" aria-live="polite">مقادیر را بررسی و محاسبه را اجرا کنید.</div><div class="exam-calc-method"><h5>روش و توالی حل</h5><div class="exam-flow">'+flow+'</div><h5>شماتیک مفهومی</h5><pre class="exam-calc-diagram">'+escapeHtml(c.diagram)+'</pre></div><p class="technical-caution">این ابزار آموزشی است؛ نتیجه جایگزین کنترل شرایط مرزی، آیین‌نامه حاکم، ضرایب ایمنی و کنترل مهندس طراح نیست. مقدار پیش‌فرض صرفاً نمونه محاسباتی است و لزوماً داده واقعی سؤال نیست.</p></section>';
+}
+function runQuestionCalculator(q){
+ const c=q.examCalculator;if(!c)return;
+ const val=k=>{const el=document.querySelector('[data-calc-key="'+k+'"]');return el?Number(el.value):NaN;};
+ const positive=keys=>keys.every(k=>Number.isFinite(val(k))&&val(k)>0);
+ let lines=[];
+ try{
+  if(c.type==="axial"){if(!positive(["P","L","A","E"]))throw Error("همه ورودی‌ها باید عددی و مثبت باشند.");const P=val("P")*1000,L=val("L"),A=val("A"),E=val("E")*1000;lines=[["تنش محوری σ",(P/A).toFixed(4)+" MPa"],["کرنش ε",(P/A/E).toExponential(6)],["تغییر طول ΔL",(P*L/(A*E)).toFixed(6)+" mm"]];}
+  if(c.type==="beam"){if(!positive(["q","L"]))throw Error("q و L باید مثبت باشند.");const qv=val("q"),L=val("L");lines=[["بار کل W",(qv*L).toFixed(4)+" kN"],["واکنش RA = RB",(qv*L/2).toFixed(4)+" kN"],["محل لنگر بیشینه", (L/2).toFixed(4)+" m از تکیه‌گاه"],["لنگر بیشینه",(qv*L*L/8).toFixed(4)+" kN·m"]];}
+  if(c.type==="consolidation"){if(!positive(["Tv","Hdr","Cv"]))throw Error("Tv، Hdr و Cv باید مثبت باشند.");const t=val("Tv")*val("Hdr")**2/val("Cv");lines=[["زمان تحکیم t",(t/86400).toFixed(4)+" روز"],["زمان بر حسب ثانیه",t.toExponential(6)+" s"]];}
+  if(c.type==="wc"){if(!positive(["water","cement"]))throw Error("جرم آب و سیمان باید مثبت باشد.");lines=[["نسبت آب به سیمان w/c",(val("water")/val("cement")).toFixed(4)],["درصد جرمی آب نسبت به سیمان",(100*val("water")/val("cement")).toFixed(2)+"٪"]];}
+  if(c.type==="euler"){if(!positive(["E","I","L","K","A"]))throw Error("تمام ورودی‌ها باید مثبت باشند.");const E=val("E")*1000,I=val("I"),L=val("L"),K=val("K"),A=val("A"),P=Math.PI**2*E*I/(K*L)**2,r=Math.sqrt(I/A),lambda=K*L/r;lines=[["بار بحرانی ایده‌آل Pcr",(P/1000).toFixed(4)+" kN"],["شعاع ژیراسیون r",r.toFixed(4)+" mm"],["نسبت لاغری λ",lambda.toFixed(4)]];}
+  if(c.type==="circle"){if(!positive(["d"]))throw Error("قطر باید مثبت باشد.");const d=val("d"),A=Math.PI*d*d/4,I=Math.PI*d**4/64,Z=I/(d/2),r=Math.sqrt(I/A);lines=[["مساحت A",A.toFixed(4)+" mm²"],["ممان دوم سطح I",I.toFixed(4)+" mm⁴"],["مدول مقطع Z",Z.toFixed(4)+" mm³"],["شعاع ژیراسیون r",r.toFixed(4)+" mm"]];}
+  $("question-calc-output").innerHTML='<b>نتایج محاسبه</b>'+lines.map(x=>'<div class="exam-calc-result-row"><span>'+escapeHtml(x[0])+'</span><strong dir="ltr">'+escapeHtml(x[1])+'</strong></div>').join("");
+ }catch(e){$("question-calc-output").textContent=e.message;}
+}
 function renderQuestion(){
  const q=session.questions[session.index],n=session.index;questionStartedAt=performance.now();
  $("question-topic").textContent=q.topic+" · "+q.code;
@@ -74,6 +96,7 @@ function renderQuestion(){
  if(q.figureImage){figure.innerHTML='<div class="figure-caption">شماتیک سؤال</div><img src="'+escapeHtml(q.figureImage)+'" alt="'+escapeHtml(q.figureAlt||"شماتیک مهندسی")+'" loading="lazy">';figure.classList.remove("hidden");}
  else if(q.figure){figure.innerHTML='<div class="figure-caption">شماتیک سؤال</div><pre>'+escapeHtml(q.figure)+'</pre>';figure.classList.remove("hidden");}
  else{figure.classList.add("hidden");figure.textContent="";}
+ const calcBox=$("question-support");calcBox.innerHTML=calculatorMarkup(q);calcBox.classList.remove("hidden");const calcButton=$("run-question-calc");if(calcButton)calcButton.addEventListener("click",()=>runQuestionCalculator(q));
  $("options").innerHTML=q.options.map((o,i)=>'<label class="option '+(session.answers[q.id]===i?"selected":"")+'"><input type="radio" name="answer" value="'+i+'" '+(session.answers[q.id]===i?"checked":"")+'><span class="opt-letter">'+letters[i]+'</span><span>'+escapeHtml(o.text)+'</span></label>').join("");
  $("options").querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{
  trackQuestionTime();session.answers[q.id]=Number(input.value);renderQuestion();
