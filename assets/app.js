@@ -120,13 +120,13 @@ function renderAnalytics(){
 
 function renderReview(){
  const level=Math.min(10,session.attemptNumber);
- $("attempt-guidance").innerHTML='<div class="guidance-head"><span class="eyebrow">PROGRESSIVE LEARNING</span><h3>مرحله آموزشی '+level+' از ۱۰</h3><p>'+(level<10?"در این نوبت راهنمایی مرحله "+level+" نمایش داده می‌شود. با هر آزمون تکمیل‌شده، لایه بعدی فعال خواهد شد.":"دهمین آزمون ثبت شد؛ حل کامل، روابط، مراحل محاسبه و تحلیل همه گزینه‌ها اکنون باز است.")+'</p><div class="attempt-track"><span style="width:'+(level*10)+'%"></span></div></div>';
+ $("attempt-guidance").innerHTML='<div class="guidance-head"><span class="eyebrow">PROGRESSIVE LEARNING</span><h3>مرحله آموزشی '+level+' از ۱۰</h3><p>'+(level<10?"در این نوبت "+level+" لایه راهنمایی مرحله‌ای فعال است؛ حل تشریحی کامل نیز پس از پایان همین آزمون در دسترس خواهد بود.":"سطح راهنمایی مرحله‌ای به سقف ۱۰ رسیده است؛ حل کامل همه پرسش‌ها نمایش داده می‌شود.")+'</p><div class="attempt-track"><span style="width:'+(level*10)+'%"></span></div></div>';
  $("review-list").innerHTML=session.questions.map((q,i)=>{
  const chosen=session.answers[q.id],status=chosen===undefined?"بی‌پاسخ":chosen===q.answer?"صحیح":"غلط";
  const cls=chosen===undefined?"status-blank":chosen===q.answer?"status-correct":"status-wrong";
  const guide=(q.hints||[]).slice(0,Math.min(9,level)).map((h,j)=>'<div class="hint-step"><b>راهنمای '+(j+1)+'</b><p>'+escapeHtml(h)+'</p></div>').join("");
- const full=level>=10?renderFullSolution(q):'<div class="locked-solution"><b>حل کامل هنوز قفل است.</b><p>برای جلوگیری از لو رفتن پاسخ در مراحل ابتدایی، پاسخ صحیح و تحلیل گزینه‌ها پس از تکمیل ۱۰ آزمون برای این صلاحیت نمایش داده می‌شود. راهنمای مرحله فعلی در بالا آمده است.</p><span>پیشرفت: '+level+'/10</span></div>';
- return '<article class="review-item"><div class="review-title"><h3>سؤال '+(i+1)+' · '+escapeHtml(q.topic)+'</h3><span class="review-status '+cls+'">'+status+'</span></div><p class="review-question">'+escapeHtml(q.question)+'</p><div class="your-answer"><b>پاسخ شما:</b> '+(chosen===undefined?"بدون پاسخ":letters[chosen]+" — "+escapeHtml(q.options[chosen].text))+'</div><div class="guidance-steps"><h4>راهنمایی مرحله‌ای این سؤال</h4>'+guide+'</div>'+full+'</article>';
+ const full=renderFullSolution(q);
+ return '<article class="review-item"><div class="review-title"><h3>سؤال '+(i+1)+' · '+escapeHtml(q.topic)+'</h3><span class="review-status '+cls+'">'+status+'</span></div><p class="review-question">'+escapeHtml(q.question)+'</p><div class="your-answer"><b>پاسخ شما:</b> '+(chosen===undefined?"بدون پاسخ":letters[chosen]+" — "+escapeHtml(q.options[chosen].text))+'</div><p class="question-time-report">زمان صرف‌شده: '+formatTime(session.questionTimes[q.id]||0)+(session.flagged[q.id]?" · نشان‌دار برای مرور":"")+'</p><div class="guidance-steps"><h4>راهنمایی مرحله‌ای این سؤال</h4>'+guide+'</div>'+full+'</article>';
  }).join("");
 }
 function renderFullSolution(q){
