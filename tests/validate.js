@@ -107,12 +107,12 @@ const toolSandbox = {};
 vm.runInNewContext(registryCode + "\nthis.tools=ENGINEERING_TOOLS;", toolSandbox);
 const tools = toolSandbox.tools;
 const expectedToolCoverage = {
- "CIV-001":["axial","thermal","bending","torsion","rectSection","circleSection"],
- "CIV-002":["beamUDL","beamCenter","cantilever","bending","rectSection","circleSection"],
- "CIV-003":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement"],
+ "CIV-001":["axial","thermal","bending","shearAverage","torsion","rectSection","circleSection"],
+ "CIV-002":["beamUDL","beamCenter","cantilever","beamDeflection","bending","shearAverage","rectSection","circleSection"],
+ "CIV-003":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement","soilPhase","dryUnitWeight"],
  "CIV-004":["wc","concreteVolume","rebarMass","compressiveStrength","rebarRatio"],
- "CIV-005":["euler","axial","bending","torsion","rectSection","circleSection","beamUDL"],
- "CIV-006":["circleSection","rectSection","triangle","trapezoid"]
+ "CIV-005":["euler","axial","bending","shearAverage","torsion","rectSection","circleSection","beamUDL","beamDeflection"],
+ "CIV-006":["circleSection","rectSection","triangle","trapezoid","unitConversion"]
 };
 for (const q of questions) {
  const ids=expectedToolCoverage[q.id];
@@ -123,6 +123,13 @@ for (const q of questions) {
   if (t.sources.some(s=>!/^https:\/\//.test(s[1]))) throw new Error("Invalid source URL for "+id);
  }
 }
+if (Object.keys(tools).length < 30) throw new Error("Engineering calculator library must contain at least 30 distinct tools");
+for (const [id,t] of Object.entries(tools)) {
+ const defaults=Object.fromEntries(t.fields.map(f=>[f[0],f[3]]));
+ const out=t.compute(defaults);
+ if (!Array.isArray(out) || !out.length || out.some(row=>!Array.isArray(row)||row.length<2||/NaN|Infinity/.test(String(row[1])))) throw new Error("Invalid default calculation output: "+id);
+}
+console.log("All "+Object.keys(tools).length+" engineering calculators returned finite default outputs.");
 const bench = (id,values)=>tools[id].compute(values);
 const near=(actual,expected,tol,label)=>{if(Math.abs(actual-expected)>tol)throw new Error(label+": "+actual+" != "+expected);};
 near(parseFloat(bench("axial",{P:100,L:2,A:1000,E:200}[2][1])),1,1e-6,"axial mm");
