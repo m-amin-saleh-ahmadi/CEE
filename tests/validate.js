@@ -2,17 +2,23 @@ const fs = require("node:fs");
 const questions = JSON.parse(fs.readFileSync("data/questions.json", "utf8"));
 if (!Array.isArray(questions) || questions.length === 0) throw new Error("Question bank is empty");
 const ids = new Set();
+const allowed = new Set(["calculation", "supervision", "execution"]);
 for (const q of questions) {
+  if (q.discipline !== "civil") throw new Error("Non-civil question found: " + q.id);
   if (!q.id || ids.has(q.id)) throw new Error("Missing or duplicate question id: " + q.id);
   ids.add(q.id);
-  if (!q.discipline || !q.topic || !q.question || !q.solution) throw new Error("Missing required question fields: " + q.id);
+  if (!q.topic || !q.question || !q.solution) throw new Error("Missing required question fields: " + q.id);
+  if (!Array.isArray(q.qualifications) || !q.qualifications.length || q.qualifications.some(x => !allowed.has(x))) throw new Error("Invalid qualification mapping: " + q.id);
   if (!Array.isArray(q.options) || q.options.length !== 4) throw new Error("Each question must have four options: " + q.id);
   if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) throw new Error("Invalid correct-answer index: " + q.id);
-  for (const option of q.options) {
-    if (!option.text || !option.explanation) throw new Error("Each option needs text and an explanation: " + q.id);
-  }
+  for (const option of q.options) if (!option.text || !option.explanation) throw new Error("Each option needs text and an explanation: " + q.id);
+  if (!Array.isArray(q.hints) || q.hints.length !== 9) throw new Error("Each question needs nine progressive hints: " + q.id);
+  if (!q.deepSolution || !Array.isArray(q.deepSolution.formulas) || !q.deepSolution.formulas.length || !Array.isArray(q.deepSolution.steps) || q.deepSolution.steps.length < 3 || !Array.isArray(q.deepSolution.table) || !q.deepSolution.diagram || !q.deepSolution.source) throw new Error("Incomplete detailed solution: " + q.id);
 }
-for (const path of ["index.html", "assets/style.css", "assets/app.js", "data/questions.json"]) {
-  if (!fs.existsSync(path) || fs.statSync(path).size === 0) throw new Error("Missing site file: " + path);
-}
-console.log("NEB validation passed: " + questions.length + " questions, four options and explanations per question.");
+const app = fs.readFileSync("assets/app.js", "utf8");
+for (const token of ["performance.now()", "ATTEMPT_KEY", "renderFullSolution", "session.attemptNumber", "moveNext"]) if (!app.includes(token)) throw new Error("Missing exam feature: " + token);
+for (const path of ["index.html", "assets/style.css", "assets/app.js", "data/questions.json"]) if (!fs.existsSync(path) || fs.statSync(path).size === 0) throw new Error("Missing site file: " + path);
+const html = fs.readFileSync("index.html", "utf8");
+if (!html.includes('value="calculation"') || !html.includes('value="supervision"') || !html.includes('value="execution"')) throw new Error("Missing civil exam qualification");
+if (html.includes('value="architecture"') || html.includes('value="mechanical"') || html.includes('value="electrical"')) throw new Error("Other disciplines must not be selectable");
+console.log("NEB validation passed: civil-only bank, " + questions.length + " questions, 3 qualifications, 9 progressive hints and full solutions.");
