@@ -17,7 +17,7 @@ for (const q of questions) {
   if (!q.deepSolution || !q.deepSolution.diagramImage || !fs.existsSync(q.deepSolution.diagramImage) || !Array.isArray(q.deepSolution.formulas) || !q.deepSolution.formulas.length || !Array.isArray(q.deepSolution.steps) || q.deepSolution.steps.length < 3 || !Array.isArray(q.deepSolution.table) || !q.deepSolution.diagram || !q.deepSolution.source) throw new Error("Incomplete detailed solution: " + q.id);
 }
 const app = fs.readFileSync("assets/app.js", "utf8");
-for (const token of ["performance.now()", "ATTEMPT_KEY", "renderFullSolution", "session.attemptNumber", "moveNext", "decisionFlow", "commonErrors", "workedExample", "question-map", "questionTimes", "renderAnalytics", "print-report"]) if (!app.includes(token)) throw new Error("Missing exam feature: " + token);
+for (const token of ["performance.now()", "ATTEMPT_KEY", "renderFullSolution", "session.attemptNumber", "moveNext", "decisionFlow", "commonErrors", "workedExample", "question-map", "questionTimes", "renderAnalytics", "print-report", "const full=renderFullSolution(q)"]) if (!app.includes(token)) throw new Error("Missing exam feature: " + token);
 for (const path of ["index.html", "guide.html", "assets/style.css", "assets/app.js", "data/questions.json"]) if (!fs.existsSync(path) || fs.statSync(path).size === 0) throw new Error("Missing site file: " + path);
 const html = fs.readFileSync("index.html", "utf8");
 if (!html.includes('id="bank-overview"') || !html.includes('id="bank-total"')) throw new Error("Missing live question-bank dashboard");
