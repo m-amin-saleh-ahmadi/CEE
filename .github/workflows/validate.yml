@@ -1,0 +1,20 @@
+name: NEB validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate JavaScript syntax
+        run: node --check assets/app.js
+      - name: Validate question bank JSON
+        run: node -e "const q=require('./data/questions.json'); if(!Array.isArray(q)||q.length<1) process.exit(1); for(const x of q){if(!x.id||!x.discipline||!x.topic||!x.question||!Array.isArray(x.options)||x.options.length!==4||!Number.isInteger(x.answer)||x.answer<0||x.answer>3||!x.solution||x.options.some(o=>!o.text||!o.explanation)) throw new Error('Invalid question: '+x.id)} console.log('Validated '+q.length+' questions')"
+      - name: Check required site files
+        run: test -s index.html && test -s assets/style.css && test -s assets/app.js && test -s data/questions.json
