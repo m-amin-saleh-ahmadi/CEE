@@ -147,7 +147,7 @@ $("qualification").addEventListener("change",populateTopics);
 $("start-exam").addEventListener("click",startExam);
 $("prev-question").addEventListener("click",()=>{if(session&&session.index>0){trackQuestionTime();session.index--;renderQuestion();window.scrollTo({top:$("exam").offsetTop-80,behavior:"smooth"});}});
 $("next-question").addEventListener("click",moveNext);
-$("flag-question").addEventListener("click",()=>{if(!session||finished)return;const id=session.questions[session.index].id;session.flagged[id]=!session.flagged[id];renderQuestion();});
+$("flag-question").addEventListener("click",()=>{if(!session||finished)return;trackQuestionTime();const id=session.questions[session.index].id;session.flagged[id]=!session.flagged[id];renderQuestion();});
 $("print-report").addEventListener("click",()=>window.print());
 $("cancel-finish").addEventListener("click",()=>$("confirm-dialog").classList.add("hidden"));
 $("confirm-finish").addEventListener("click",()=>finishExam(false));
