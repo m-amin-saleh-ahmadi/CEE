@@ -93,3 +93,11 @@
 .guide-promo h2{margin:5px 0;color:var(--navy);font-size:20px}.guide-promo p{font-size:12px;color:#5a6e7c;margin:0}.error-list{padding-right:22px}.error-list li{font-size:12px;line-height:2;color:#785b3c}
 @media(max-width:760px){.guide-grid.two,.formula-grid{grid-template-columns:1fr}.flow-branches{grid-template-columns:repeat(2,1fr)}.learning-path{grid-template-columns:repeat(2,1fr)}.guide-promo{align-items:flex-start;flex-direction:column}.guide-promo .btn{width:100%;justify-content:center}}
 @media(max-width:480px){.engineering-guide{padding-left:14px;padding-right:14px}.guide-hero{padding-top:26px}.flow-branches{grid-template-columns:1fr 1fr}.formula-card{padding:14px}.worked-example{padding:15px}}
+
+/* CEE advanced exam navigation and analytical report */
+.exam-utility{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 10px}.answer-progress,.question-time-report{font-size:12px;color:var(--muted)}
+.question-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:7px;padding:14px;background:#f1f5f7;border:1px solid var(--line);border-radius:12px;margin:12px 0 20px}
+.question-map-item{min-height:40px;border:1px solid #cbd6df;border-radius:8px;background:#fff;color:var(--navy);font:700 12px Vazirmatn;cursor:pointer}
+.question-map-item.answered{background:#e2f2ed;border-color:#80b9a8}.question-map-item.flagged{outline:2px solid #d69a39;outline-offset:1px}.question-map-item.current{background:var(--navy);color:#fff;border-color:var(--navy)}
+.report-analytics{margin:22px 0}.analytics-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.analytics-card h3{margin-top:0;color:var(--navy)}
+@media print{.topbar,footer,.results-actions,.exam-section,.practice,.about{display:none!important}body{background:#fff}.results{display:block!important}.review-item,.analytics-card{break-inside:avoid;border:1px solid #bbb}}
