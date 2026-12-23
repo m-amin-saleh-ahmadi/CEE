@@ -3,7 +3,7 @@ const letters = ["الف","ب","ج","د"];
 const disciplineName = "عمران";
 const qualificationNames = {calculation:"محاسبات",supervision:"نظارت",execution:"اجرا"};
 const ATTEMPT_KEY = "neb_civil_exam_attempts_v3";
-let bank=[],session=null,timerId=null,deadline=0,finished=false,startedAt=0;
+let bank=[],session=null,timerId=null,deadline=0,finished=false,startedAt=0,questionStartedAt=0;
 
 function readAttempts(){try{return JSON.parse(localStorage.getItem(ATTEMPT_KEY)||"{}");}catch{return {};}}
 function writeAttempts(data){localStorage.setItem(ATTEMPT_KEY,JSON.stringify(data));}
@@ -48,7 +48,7 @@ function startExam(){
  const count=$("question-count").value==="all"?pool.length:Number($("question-count").value);
  if(count>pool.length){$("setup-error").textContent="تعداد انتخابی از بانک این مبحث بیشتر است؛ «تمام پرسش‌های موجود» را انتخاب کنید.";return;}
  const duration=Math.max(1,Math.min(300,Number($("duration").value)||25));
- session={questions:shuffle(pool).slice(0,count),answers:{},index:0,qualification,topic,duration,penalty:Number($("penalty").value)};
+ session={questions:shuffle(pool).slice(0,count),answers:{},flagged:{},questionTimes:{},index:0,qualification,topic,duration,penalty:Number($("penalty").value)};
  finished=false;startedAt=performance.now();deadline=startedAt+duration*60000;
  $("exam-title").textContent="آزمون عمران — "+qualificationNames[qualification];
  $("results").classList.add("hidden");$("exam").classList.remove("hidden");$("practice").classList.add("hidden");
@@ -63,8 +63,9 @@ function updateTimer(){
  $("timer").parentElement.classList.toggle("warning",remain<=300);
  if(remain===0)finishExam(true);
 }
+function trackQuestionTime(){if(!session||finished||!questionStartedAt)return;const q=session.questions[session.index];session.questionTimes[q.id]=(session.questionTimes[q.id]||0)+Math.max(0,(performance.now()-questionStartedAt)/1000);questionStartedAt=performance.now();}
 function renderQuestion(){
- const q=session.questions[session.index],n=session.index;
+ const q=session.questions[session.index],n=session.index;questionStartedAt=performance.now();
  $("question-topic").textContent=q.topic+" · "+q.code;
  $("question-index").textContent="سؤال "+(n+1)+" از "+session.questions.length;
  $("progress-fill").style.width=((n+1)/session.questions.length*100)+"%";
@@ -75,19 +76,24 @@ function renderQuestion(){
  else{figure.classList.add("hidden");figure.textContent="";}
  $("options").innerHTML=q.options.map((o,i)=>'<label class="option '+(session.answers[q.id]===i?"selected":"")+'"><input type="radio" name="answer" value="'+i+'" '+(session.answers[q.id]===i?"checked":"")+'><span class="opt-letter">'+letters[i]+'</span><span>'+escapeHtml(o.text)+'</span></label>').join("");
  $("options").querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{
- session.answers[q.id]=Number(input.value);renderQuestion();
+ trackQuestionTime();session.answers[q.id]=Number(input.value);renderQuestion();
  }));
+
+ $("flag-question").textContent=session.flagged[q.id]?"★ علامت‌گذاری شده — لغو":"☆ علامت‌گذاری برای مرور";
+ $("answer-progress").textContent="پاسخ‌داده‌شده: "+Object.keys(session.answers).length+" از "+session.questions.length+" · نشان‌دار: "+Object.values(session.flagged).filter(Boolean).length;
+ $("question-map").innerHTML=session.questions.map((item,i)=>{const answered=session.answers[item.id]!==undefined,flagged=!!session.flagged[item.id];return '<button type="button" class="question-map-item '+(i===n?'current ':'')+(answered?'answered ':'')+(flagged?'flagged':'')+'" data-index="'+i+'">'+(i+1)+(flagged?' ★':'')+'</button>';}).join('');
+ $("question-map").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{trackQuestionTime();session.index=Number(b.dataset.index);renderQuestion();window.scrollTo({top:$("exam").offsetTop-80,behavior:"smooth"});}));
  $("prev-question").disabled=n===0;
  $("next-question").textContent=n===session.questions.length-1?"ثبت و پایان آزمون":"سؤال بعدی ←";
  $("next-question").classList.toggle("submit-btn",n===session.questions.length-1);
 }
 function moveNext(){
- if(session.index<session.questions.length-1){session.index++;renderQuestion();window.scrollTo({top:$("exam").offsetTop-80,behavior:"smooth"});}
+ if(session.index<session.questions.length-1){trackQuestionTime();session.index++;renderQuestion();window.scrollTo({top:$("exam").offsetTop-80,behavior:"smooth"});}
  else $("confirm-dialog").classList.remove("hidden");
 }
 function finishExam(auto=false){
  if(finished)return;
- $("confirm-dialog").classList.add("hidden");finished=true;clearInterval(timerId);
+ trackQuestionTime();$("confirm-dialog").classList.add("hidden");finished=true;clearInterval(timerId);
  const elapsed=Math.min(session.duration*60,Math.floor((performance.now()-startedAt)/1000));
  const attempts=readAttempts();attempts[session.qualification]=(attempts[session.qualification]||0)+1;
  writeAttempts(attempts);
@@ -100,9 +106,18 @@ function finishExam(auto=false){
  $("correct-count").textContent=correct;$("wrong-count").textContent=wrong;$("blank-count").textContent=blank;
  $("score-label").textContent=percent>=50?"عملکرد قابل قبول":"نیازمند مرور و تمرین بیشتر";
  $("result-summary").textContent=(auto?"زمان آزمون به پایان رسید. ":"")+"صلاحیت: "+qualificationNames[session.qualification]+" · نوبت آزمون شما: "+session.attemptNumber+" از ۱۰ · زمان مصرف‌شده: "+formatTime(elapsed);
- renderReview();$("results").scrollIntoView({behavior:"smooth"});
+ renderReview();renderAnalytics();$("results").scrollIntoView({behavior:"smooth"});
 }
 function formatTime(total){return Math.floor(total/60)+" دقیقه و "+(total%60)+" ثانیه";}
+function renderAnalytics(){
+ const groups={};
+ session.questions.forEach(q=>{const g=groups[q.topic]||(groups[q.topic]={total:0,correct:0,wrong:0,blank:0,time:0});g.total++;g.time+=session.questionTimes[q.id]||0;const a=session.answers[q.id];if(a===undefined)g.blank++;else if(a===q.answer)g.correct++;else g.wrong++;});
+ const rows=Object.entries(groups).map(([topic,g])=>'<tr><td>'+escapeHtml(topic)+'</td><td>'+g.total+'</td><td>'+g.correct+'</td><td>'+g.wrong+'</td><td>'+g.blank+'</td><td>'+formatTime(g.time)+'</td><td>'+((g.correct-g.wrong*session.penalty)/g.total*100).toFixed(1)+'٪</td></tr>').join('');
+ const flagged=session.questions.map((q,i)=>session.flagged[q.id]?'سؤال '+(i+1)+' — '+escapeHtml(q.topic):'').filter(Boolean);
+ const avg=session.elapsed/Math.max(1,session.questions.length);
+ $("report-analytics").innerHTML='<section class="analytics-card"><h3>تحلیل موضوعی کارنامه</h3><div class="solution-table-wrap"><table class="solution-table"><thead><tr><th>مبحث</th><th>تعداد</th><th>صحیح</th><th>غلط</th><th>سفید</th><th>زمان</th><th>درصد با نمره منفی</th></tr></thead><tbody>'+rows+'</tbody></table></div><p>میانگین زمان کل به‌ازای هر سؤال: '+formatTime(avg)+'</p><h4>سؤال‌های نشان‌دار</h4><ul>'+(flagged.length?flagged.map(x=>'<li>'+x+'</li>').join(''):'<li>موردی ثبت نشده است.</li>')+'</ul><p class="technical-caution">این تحلیل فقط عملکرد همین جلسه و طبقه‌بندی فعلی بانک را نشان می‌دهد؛ با نمونه کوچک، شاخص‌ها برآورد قطعی تسلط نیستند.</p></section>';
+}
+
 function renderReview(){
  const level=Math.min(10,session.attemptNumber);
  $("attempt-guidance").innerHTML='<div class="guidance-head"><span class="eyebrow">PROGRESSIVE LEARNING</span><h3>مرحله آموزشی '+level+' از ۱۰</h3><p>'+(level<10?"در این نوبت راهنمایی مرحله "+level+" نمایش داده می‌شود. با هر آزمون تکمیل‌شده، لایه بعدی فعال خواهد شد.":"دهمین آزمون ثبت شد؛ حل کامل، روابط، مراحل محاسبه و تحلیل همه گزینه‌ها اکنون باز است.")+'</p><div class="attempt-track"><span style="width:'+(level*10)+'%"></span></div></div>';
@@ -130,8 +145,10 @@ function renderFullSolution(q){
 }
 $("qualification").addEventListener("change",populateTopics);
 $("start-exam").addEventListener("click",startExam);
-$("prev-question").addEventListener("click",()=>{if(session&&session.index>0){session.index--;renderQuestion();window.scrollTo({top:$("exam").offsetTop-80,behavior:"smooth"});}});
+$("prev-question").addEventListener("click",()=>{if(session&&session.index>0){trackQuestionTime();session.index--;renderQuestion();window.scrollTo({top:$("exam").offsetTop-80,behavior:"smooth"});}});
 $("next-question").addEventListener("click",moveNext);
+$("flag-question").addEventListener("click",()=>{if(!session||finished)return;const id=session.questions[session.index].id;session.flagged[id]=!session.flagged[id];renderQuestion();});
+$("print-report").addEventListener("click",()=>window.print());
 $("cancel-finish").addEventListener("click",()=>$("confirm-dialog").classList.add("hidden"));
 $("confirm-finish").addEventListener("click",()=>finishExam(false));
 $("review-all").addEventListener("click",()=>$("review-list").scrollIntoView({behavior:"smooth"}));
