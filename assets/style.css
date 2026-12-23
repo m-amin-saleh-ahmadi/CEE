@@ -101,3 +101,14 @@
 .question-map-item.answered{background:#e2f2ed;border-color:#80b9a8}.question-map-item.flagged{outline:2px solid #d69a39;outline-offset:1px}.question-map-item.current{background:var(--navy);color:#fff;border-color:var(--navy)}
 .report-analytics{margin:22px 0}.analytics-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.analytics-card h3{margin-top:0;color:var(--navy)}
 @media print{.topbar,footer,.results-actions,.exam-section,.practice,.about{display:none!important}body{background:#fff}.results{display:block!important}.review-item,.analytics-card{break-inside:avoid;border:1px solid #bbb}}
+
+/* Progressive three-attempt learning gate */
+.unlock-milestones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.unlock-milestones span{font-size:12px;padding:6px 10px;border:1px solid var(--line,#dfe7ed);border-radius:8px;color:var(--muted,#687b8d);background:#fff}
+.unlock-milestones span.active{border-color:#168b7d;background:#e8f5f2;color:#12695f;font-weight:700}
+.guided-support{margin-top:16px;padding:18px;border:1px solid #d9e7ef;border-radius:13px;background:#f7fafc}
+.guided-support h4{margin:14px 0 7px}.guided-support p{line-height:1.9}
+.guided-support .solution-steps{padding-right:22px}
+.guided-support .solution-steps li{margin:8px 0}
+.guided-support .formula-row{background:#fff;border:1px solid #e3eaf0;border-radius:9px;padding:10px;margin:8px 0}
+.guided-support .formula-row code{display:block;direction:ltr;text-align:left;overflow-wrap:anywhere;margin:5px 0;font-size:14px}
