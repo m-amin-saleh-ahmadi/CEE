@@ -97,3 +97,40 @@ for (const q of questions) {
 }
 for (const token of ['function sourceLinksMarkup(q)', 'function calculatorMarkup(q,suffix="live")', 'function runQuestionCalculator(q,suffix="live")', 'calculatorMarkup(q,"review-"+i)', 'data-calc-run', 'question-source-list']) if (!app.includes(token) && !fs.readFileSync("assets/style.css","utf8").includes(token)) throw new Error("Missing per-question source/calculator integration: "+token);
 console.log("CEE per-question coverage passed: all questions have linked references, staged solutions, and calculators in live exam and review.");
+
+const appSource = fs.readFileSync("assets/app.js", "utf8");
+const registryStart = appSource.indexOf("const ENGINEERING_TOOLS = {");
+const registryEnd = appSource.indexOf("const QUESTION_TOOL_IDS =", registryStart);
+if (registryStart < 0 || registryEnd < 0) throw new Error("Engineering calculator registry missing");
+const registryCode = appSource.slice(registryStart, registryEnd).replace(/\nfunction toolSourceMarkup[\s\S]*$/, "");
+const toolSandbox = {};
+vm.runInNewContext(registryCode + "\nthis.tools=ENGINEERING_TOOLS;", toolSandbox);
+const tools = toolSandbox.tools;
+const expectedToolCoverage = {
+ "CIV-001":["axial","thermal","bending","torsion","rectSection","circleSection"],
+ "CIV-002":["beamUDL","beamCenter","cantilever","bending","rectSection","circleSection"],
+ "CIV-003":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement"],
+ "CIV-004":["wc","concreteVolume","rebarMass","compressiveStrength","rebarRatio"],
+ "CIV-005":["euler","axial","bending","torsion","rectSection","circleSection","beamUDL"],
+ "CIV-006":["circleSection","rectSection","triangle","trapezoid"]
+};
+for (const q of questions) {
+ const ids=expectedToolCoverage[q.id];
+ if (!ids || ids.some(id=>!tools[id])) throw new Error("Missing engineering calculator for "+q.id);
+ for (const id of ids) {
+  const t=tools[id];
+  if (!t.fields?.length || !t.formula || !t.method || !t.assumptions || !t.flow?.length || !t.diagram || !t.sources?.length || typeof t.compute!=="function") throw new Error("Incomplete engineering calculator "+id);
+  if (t.sources.some(s=>!/^https:\/\//.test(s[1]))) throw new Error("Invalid source URL for "+id);
+ }
+}
+const bench = (id,values)=>tools[id].compute(values);
+const near=(actual,expected,tol,label)=>{if(Math.abs(actual-expected)>tol)throw new Error(label+": "+actual+" != "+expected);};
+near(parseFloat(bench("axial",{P:100,L:2,A:1000,E:200}[2][1])),1,1e-6,"axial mm");
+near(parseFloat(bench("beamUDL",{w:12,L:6}[2][1])),54,1e-6,"beam UDL moment");
+near(parseFloat(bench("consolidation",{Tv:.197,Hdr:2,Cv:1e-7}[0][1])),91.2037,.001,"consolidation days");
+near(parseFloat(bench("wc",{water:180,cement:360}[0][1])),.5,1e-6,"w/c");
+near(parseFloat(bench("euler",{E:200,I:8e6,L:3,K:1,A:5000}[0][1])),1754.596,.01,"Euler kN");
+near(parseFloat(bench("manning",{b:8,y:2,z:2,n:.035,S:.001}[4][1])),27.3486,.001,"Manning Q");
+near(parseFloat(bench("darcy",{f:.02,L:100,D:.2,v:2}[0][1])),2.0387,.001,"Darcy head loss");
+near(parseFloat(bench("compressiveStrength",{P:500,d:150}[1][1])),28.294,.01,"concrete strength");
+console.log("Engineering calculator registry passed: all question-specific tools have methods, flowcharts, diagrams, assumptions and sources; numerical benchmarks passed.");
