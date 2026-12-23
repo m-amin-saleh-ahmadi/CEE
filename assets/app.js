@@ -73,7 +73,7 @@ function renderGrid(){
 }
 function finishExam(auto=false){
   if(finished)return;
-  if(!auto && !confirm("آزمون پایان یابد؟ پس از پایان، پاسخ‌ها قابل تغییر نیستند و پاسخ‌نامه نمایش داده می‌شود."))return;
+  $("confirm-dialog").classList.add("hidden");
   finished=true;clearInterval(timerId);$("exam").classList.add("hidden");$("results").classList.remove("hidden");$("practice").classList.remove("hidden");
   const qs=session.questions;let correct=0,wrong=0,blank=0;
   qs.forEach(q=>{const a=session.answers[q.id];if(a===undefined)blank++;else if(a===q.answer)correct++;else wrong++;});
@@ -98,7 +98,9 @@ $("start-exam").addEventListener("click",startExam);
 $("prev-question").addEventListener("click",()=>{if(session.index>0){session.index--;renderQuestion();renderGrid();}});
 $("next-question").addEventListener("click",()=>{if(session.index<session.questions.length-1){session.index++;renderQuestion();renderGrid();}else{$("question-grid").scrollIntoView({behavior:"smooth",block:"center"});}});
 $("mark-question").addEventListener("click",()=>{const id=session.questions[session.index].id;session.marked.has(id)?session.marked.delete(id):session.marked.add(id);renderQuestion();renderGrid();});
-$("finish-exam").addEventListener("click",()=>finishExam(false));
+$("finish-exam").addEventListener("click",()=>{if(!finished)$("confirm-dialog").classList.remove("hidden");});
+$("cancel-finish").addEventListener("click",()=>$("confirm-dialog").classList.add("hidden"));
+$("confirm-finish").addEventListener("click",()=>finishExam(true));
 $("review-all").addEventListener("click",()=>$("review-list").scrollIntoView({behavior:"smooth"}));
 $("new-exam").addEventListener("click",()=>{$("results").classList.add("hidden");$("practice").classList.remove("hidden");$("start").scrollIntoView({behavior:"smooth"});});
 loadBank();
