@@ -1,4 +1,4 @@
-name: NEB validation
+name: CEE scientific validation
 on:
   push:
     branches:
@@ -16,5 +16,5 @@ jobs:
           node-version: 20
       - name: Validate JavaScript syntax
         run: node --check assets/app.js
-      - name: Validate question bank and required files
+      - name: Validate question bank, scientific explanations and guide
         run: node tests/validate.js
