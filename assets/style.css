@@ -59,3 +59,5 @@
  .review-title{align-items:flex-start;flex-direction:column}
  .attempt-guidance{padding:15px}
 }
+
+.visual-flow{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:12px 0 20px}.flow-node{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#edf5f7;border:1px solid #d5e5e9;border-radius:8px;color:var(--navy);font-size:12px}.flow-node span{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-size:10px}.flow-arrow{text-align:center;color:var(--teal);font-weight:800;line-height:1.2}
