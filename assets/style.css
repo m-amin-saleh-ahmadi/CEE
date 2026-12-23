@@ -127,3 +127,14 @@
 .exam-flow-node span{display:grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#e5f1f0;color:#176f67;font-weight:800}.exam-flow-arrow{color:#168b7d;font-weight:800}
 .exam-calc-diagram{white-space:pre-wrap;direction:ltr;text-align:left;background:#fff;border:1px dashed #aebfcb;border-radius:9px;padding:14px;font:12px/1.7 monospace;overflow:auto}
 @media(max-width:520px){.exam-calculator{padding:13px}.exam-flow{display:grid;grid-template-columns:1fr}.exam-flow-arrow{text-align:center}.exam-calc-result-row{flex-direction:column;gap:2px}}
+
+/* Per-question methodology, citations and review calculators */
+.exam-method-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0 16px}
+.exam-method-stage{display:flex;align-items:center;gap:8px;padding:9px;background:#fff;border:1px solid #dce5eb;border-radius:8px;font-size:11px}
+.exam-method-stage span{display:grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:#e5f1f0;color:#176f67;font-weight:800}
+.exam-calc-sources{margin-top:14px;padding-top:10px;border-top:1px solid #dce5eb}
+.question-source-list{padding-inline-start:22px;margin:8px 0}
+.question-source-list li{margin:8px 0;font-size:12px}
+.question-source-list a{font-weight:800;color:#176f9b;text-decoration:underline;text-underline-offset:3px}
+.question-source-list p{margin:3px 0;color:#617487;font-size:11px}
+.review-item .exam-calculator{margin-top:16px}
