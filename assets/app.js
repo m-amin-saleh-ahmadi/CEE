@@ -65,26 +65,35 @@ function updateTimer(){
 }
 function trackQuestionTime(){if(!session||finished||!questionStartedAt)return;const q=session.questions[session.index];session.questionTimes[q.id]=(session.questionTimes[q.id]||0)+Math.max(0,(performance.now()-questionStartedAt)/1000);questionStartedAt=performance.now();}
 
-function calculatorMarkup(q){
- const c=q.examCalculator;if(!c)return "";
- const fields=c.inputs.map(([key,label,value])=>'<label class="exam-calc-field">'+escapeHtml(label)+'<input type="number" step="any" id="calc-'+key+'" data-calc-key="'+key+'" value="'+value+'"></label>').join("");
- const flow=c.flow.map((x,i)=>'<div class="exam-flow-node"><span>'+(i+1)+'</span>'+escapeHtml(x)+'</div>').join('<div class="exam-flow-arrow">↓</div>');
- return '<section class="exam-calculator" aria-label="ابزار محاسباتی مرتبط با سؤال"><div class="exam-calc-head"><span class="eyebrow">QUESTION-SPECIFIC ENGINEERING TOOL</span><h4>'+escapeHtml(c.name)+'</h4><p>'+escapeHtml(c.method)+'</p></div><div class="exam-calc-grid">'+fields+'</div><p class="exam-calc-formula" dir="ltr">'+escapeHtml(c.formula)+'</p><p class="exam-calc-units">'+escapeHtml(c.units)+'</p><button type="button" class="btn primary" id="run-question-calc">محاسبه و کنترل</button><div id="question-calc-output" class="exam-calc-output" aria-live="polite">مقادیر را بررسی و محاسبه را اجرا کنید.</div><div class="exam-calc-method"><h5>روش و توالی حل</h5><div class="exam-flow">'+flow+'</div><h5>شماتیک مفهومی</h5><pre class="exam-calc-diagram">'+escapeHtml(c.diagram)+'</pre></div><p class="technical-caution">این ابزار آموزشی است؛ نتیجه جایگزین کنترل شرایط مرزی، آیین‌نامه حاکم، ضرایب ایمنی و کنترل مهندس طراح نیست. مقدار پیش‌فرض صرفاً نمونه محاسباتی است و لزوماً داده واقعی سؤال نیست.</p></section>';
+
+function sourceLinksMarkup(q){
+ const items=q.sources||[];
+ if(!items.length)return '<p>'+escapeHtml((q.deepSolution||{}).source||q.reference||"منبع اختصاصی ثبت نشده است.")+'</p>';
+ return '<ul class="question-source-list">'+items.map(s=>'<li><a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title)+'</a><p>'+escapeHtml(s.relevance||"منبع مرتبط با روش حل سؤال.")+'</p></li>').join("")+'</ul>';
 }
-function runQuestionCalculator(q){
+function calculatorMarkup(q,suffix="live"){
+ const c=q.examCalculator;if(!c)return '<p class="technical-caution">برای این سؤال هنوز ماشین‌حساب اختصاصی تعریف نشده است.</p>';
+ const d=q.deepSolution||{};
+ const fields=c.inputs.map(([key,label,value])=>'<label class="exam-calc-field">'+escapeHtml(label)+'<input type="number" step="any" id="calc-'+suffix+'-'+key+'" data-calc-key="'+key+'" value="'+value+'"></label>').join("");
+ const flow=c.flow.map((x,i)=>'<div class="exam-flow-node"><span>'+(i+1)+'</span>'+escapeHtml(x)+'</div>').join('<div class="exam-flow-arrow">↓</div>');
+ const stages=(d.steps||[]).map((x,i)=>'<div class="exam-method-stage"><span>'+(i+1)+'</span><b>'+escapeHtml(x.title)+'</b></div>').join("");
+ return '<section class="exam-calculator" id="exam-calc-'+suffix+'" aria-label="ابزار محاسباتی اختصاصی سؤال"><div class="exam-calc-head"><span class="eyebrow">QUESTION-SPECIFIC ENGINEERING TOOL</span><h4>'+escapeHtml(c.name)+'</h4><p>'+escapeHtml(c.method)+'</p></div><div class="exam-calc-grid">'+fields+'</div><p class="exam-calc-formula" dir="ltr">'+escapeHtml(c.formula)+'</p><p class="exam-calc-units">'+escapeHtml(c.units)+'</p><button type="button" class="btn primary" data-calc-run="'+suffix+'">محاسبه و کنترل</button><div id="calc-output-'+suffix+'" class="exam-calc-output" aria-live="polite">ورودی‌ها را بررسی کنید و محاسبه را اجرا کنید.</div><div class="exam-calc-method"><h5>مراحل و روش حل مسئله</h5><div class="exam-method-stages">'+stages+'</div><h5>فلوچارت محاسباتی</h5><div class="exam-flow">'+flow+'</div><h5>شماتیک مفهومی</h5><pre class="exam-calc-diagram">'+escapeHtml(c.diagram)+'</pre></div><div class="exam-calc-sources"><h5>منابع تخصصی همین سؤال</h5>'+sourceLinksMarkup(q)+'</div><p class="technical-caution">ابزار آموزشی است؛ نتیجه جایگزین کنترل شرایط مرزی، آیین‌نامه حاکم، ضرایب ایمنی و کنترل مهندس طراح نیست. مقدار پیش‌فرض صرفاً نمونه آموزشی است.</p></section>';
+}
+function runQuestionCalculator(q,suffix="live"){
  const c=q.examCalculator;if(!c)return;
- const val=k=>{const el=document.querySelector('[data-calc-key="'+k+'"]');return el?Number(el.value):NaN;};
+ const root=$("exam-calc-"+suffix);if(!root)return;
+ const val=k=>{const el=root.querySelector('[data-calc-key="'+k+'"]');return el?Number(el.value):NaN;};
  const positive=keys=>keys.every(k=>Number.isFinite(val(k))&&val(k)>0);
  let lines=[];
  try{
   if(c.type==="axial"){if(!positive(["P","L","A","E"]))throw Error("همه ورودی‌ها باید عددی و مثبت باشند.");const P=val("P")*1000,L=val("L"),A=val("A"),E=val("E")*1000;lines=[["تنش محوری σ",(P/A).toFixed(4)+" MPa"],["کرنش ε",(P/A/E).toExponential(6)],["تغییر طول ΔL",(P*L/(A*E)).toFixed(6)+" mm"]];}
-  if(c.type==="beam"){if(!positive(["q","L"]))throw Error("q و L باید مثبت باشند.");const qv=val("q"),L=val("L");lines=[["بار کل W",(qv*L).toFixed(4)+" kN"],["واکنش RA = RB",(qv*L/2).toFixed(4)+" kN"],["محل لنگر بیشینه", (L/2).toFixed(4)+" m از تکیه‌گاه"],["لنگر بیشینه",(qv*L*L/8).toFixed(4)+" kN·m"]];}
+  if(c.type==="beam"){if(!positive(["q","L"]))throw Error("q و L باید مثبت باشند.");const qv=val("q"),L=val("L");lines=[["بار کل W",(qv*L).toFixed(4)+" kN"],["واکنش RA = RB",(qv*L/2).toFixed(4)+" kN"],["محل لنگر بیشینه",(L/2).toFixed(4)+" m از تکیه‌گاه"],["لنگر بیشینه",(qv*L*L/8).toFixed(4)+" kN·m"]];}
   if(c.type==="consolidation"){if(!positive(["Tv","Hdr","Cv"]))throw Error("Tv، Hdr و Cv باید مثبت باشند.");const t=val("Tv")*val("Hdr")**2/val("Cv");lines=[["زمان تحکیم t",(t/86400).toFixed(4)+" روز"],["زمان بر حسب ثانیه",t.toExponential(6)+" s"]];}
   if(c.type==="wc"){if(!positive(["water","cement"]))throw Error("جرم آب و سیمان باید مثبت باشد.");lines=[["نسبت آب به سیمان w/c",(val("water")/val("cement")).toFixed(4)],["درصد جرمی آب نسبت به سیمان",(100*val("water")/val("cement")).toFixed(2)+"٪"]];}
   if(c.type==="euler"){if(!positive(["E","I","L","K","A"]))throw Error("تمام ورودی‌ها باید مثبت باشند.");const E=val("E")*1000,I=val("I"),L=val("L"),K=val("K"),A=val("A"),P=Math.PI**2*E*I/(K*L)**2,r=Math.sqrt(I/A),lambda=K*L/r;lines=[["بار بحرانی ایده‌آل Pcr",(P/1000).toFixed(4)+" kN"],["شعاع ژیراسیون r",r.toFixed(4)+" mm"],["نسبت لاغری λ",lambda.toFixed(4)]];}
   if(c.type==="circle"){if(!positive(["d"]))throw Error("قطر باید مثبت باشد.");const d=val("d"),A=Math.PI*d*d/4,I=Math.PI*d**4/64,Z=I/(d/2),r=Math.sqrt(I/A);lines=[["مساحت A",A.toFixed(4)+" mm²"],["ممان دوم سطح I",I.toFixed(4)+" mm⁴"],["مدول مقطع Z",Z.toFixed(4)+" mm³"],["شعاع ژیراسیون r",r.toFixed(4)+" mm"]];}
-  $("question-calc-output").innerHTML='<b>نتایج محاسبه</b>'+lines.map(x=>'<div class="exam-calc-result-row"><span>'+escapeHtml(x[0])+'</span><strong dir="ltr">'+escapeHtml(x[1])+'</strong></div>').join("");
- }catch(e){$("question-calc-output").textContent=e.message;}
+  $("calc-output-"+suffix).innerHTML='<b>نتایج محاسبه</b>'+lines.map(x=>'<div class="exam-calc-result-row"><span>'+escapeHtml(x[0])+'</span><strong dir="ltr">'+escapeHtml(x[1])+'</strong></div>').join("");
+ }catch(e){$("calc-output-"+suffix).textContent=e.message;}
 }
 function renderQuestion(){
  const q=session.questions[session.index],n=session.index;questionStartedAt=performance.now();
@@ -96,7 +105,7 @@ function renderQuestion(){
  if(q.figureImage){figure.innerHTML='<div class="figure-caption">شماتیک سؤال</div><img src="'+escapeHtml(q.figureImage)+'" alt="'+escapeHtml(q.figureAlt||"شماتیک مهندسی")+'" loading="lazy">';figure.classList.remove("hidden");}
  else if(q.figure){figure.innerHTML='<div class="figure-caption">شماتیک سؤال</div><pre>'+escapeHtml(q.figure)+'</pre>';figure.classList.remove("hidden");}
  else{figure.classList.add("hidden");figure.textContent="";}
- const calcBox=$("question-support");calcBox.innerHTML=calculatorMarkup(q);calcBox.classList.remove("hidden");const calcButton=$("run-question-calc");if(calcButton)calcButton.addEventListener("click",()=>runQuestionCalculator(q));
+ const calcBox=$("question-support");calcBox.innerHTML=calculatorMarkup(q,"live");calcBox.classList.remove("hidden");const calcButton=calcBox.querySelector('[data-calc-run="live"]');if(calcButton)calcButton.addEventListener("click",()=>runQuestionCalculator(q,"live"));
  $("options").innerHTML=q.options.map((o,i)=>'<label class="option '+(session.answers[q.id]===i?"selected":"")+'"><input type="radio" name="answer" value="'+i+'" '+(session.answers[q.id]===i?"checked":"")+'><span class="opt-letter">'+letters[i]+'</span><span>'+escapeHtml(o.text)+'</span></label>').join("");
  $("options").querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{
  trackQuestionTime();session.answers[q.id]=Number(input.value);renderQuestion();
@@ -151,16 +160,17 @@ function renderReview(){
   const cls=chosen===undefined?"status-blank":chosen===q.answer?"status-correct":"status-wrong";
   const guide=(q.hints||[]).slice(0,guidanceLevel).map((h,j)=>'<div class="hint-step"><b>مرحله راهنمایی '+(j+1)+'</b><p>'+escapeHtml(h)+'</p></div>').join("");
   const full=fullUnlocked?renderFullSolution(q):renderGuidedSupport(q,attempt,guidanceLevel,guide);
-  return '<article class="review-item"><div class="review-title"><h3>سؤال '+(i+1)+' · '+escapeHtml(q.topic)+'</h3><span class="review-status '+cls+'">'+status+'</span></div><p class="review-question">'+escapeHtml(q.question)+'</p><div class="your-answer"><b>پاسخ ثبت‌شده شما:</b> '+(chosen===undefined?"بدون پاسخ":letters[chosen]+" — "+escapeHtml(q.options[chosen].text))+'</div><p class="question-time-report">زمان صرف‌شده: '+formatTime(session.questionTimes[q.id]||0)+(session.flagged[q.id]?" · نشان‌دار برای مرور":"")+'</p><section class="guidance-steps"><h4>راهنمایی مرحله‌ای این سؤال</h4>'+guide+'</section>'+full+'</article>';
+  return '<article class="review-item"><div class="review-title"><h3>سؤال '+(i+1)+' · '+escapeHtml(q.topic)+'</h3><span class="review-status '+cls+'">'+status+'</span></div><p class="review-question">'+escapeHtml(q.question)+'</p><div class="your-answer"><b>پاسخ ثبت‌شده شما:</b> '+(chosen===undefined?"بدون پاسخ":letters[chosen]+" — "+escapeHtml(q.options[chosen].text))+'</div><p class="question-time-report">زمان صرف‌شده: '+formatTime(session.questionTimes[q.id]||0)+(session.flagged[q.id]?" · نشان‌دار برای مرور":"")+'</p><section class="guidance-steps"><h4>راهنمایی مرحله‌ای این سؤال</h4>'+guide+'</section>'+full+calculatorMarkup(q,"review-"+i)+'</article>';
  }).join("");
+ session.questions.forEach((q,i)=>{const suffix="review-"+i;const btn=$("review-list").querySelector('[data-calc-run="'+suffix+'"]');if(btn)btn.addEventListener("click",()=>runQuestionCalculator(q,suffix));});
 }
 function renderGuidedSupport(q,attempt,guidanceLevel,guide){
  const d=q.deepSolution||{};
  const formulas=(d.formulas||[]).slice(0,attempt===1?1:(d.formulas||[]).length).map(x=>'<div class="formula-row"><b>'+escapeHtml(x.label)+'</b><code>'+escapeHtml(x.value)+'</code><p>'+escapeHtml(x.note||"")+'</p></div>').join("");
  const stages=(d.steps||[]).slice(0,attempt===1?2:Math.min(4,(d.steps||[]).length)).map((x,i)=>'<li><b>'+escapeHtml(x.title)+'</b><p>'+escapeHtml(x.detail)+'</p></li>').join("");
  const example=attempt>=2&&d.guidedExample?'<h4>مثال آموزشی مشابه با داده‌های متفاوت</h4><p>'+escapeHtml(d.guidedExample)+'</p>':'';
- const ref=d.source||q.reference||"منبع تخصصی مرتبط با موضوع سؤال؛ ویرایش و بند آزمون رسمی باید کنترل شود.";
- return '<section class="guided-support"><span class="unlock-label">راهنمایی مرحله‌ای · بدون افشای پاسخ نهایی</span><h4>۱. تشخیص روش حل و روابط کلیدی</h4>'+formulas+'<h4>۲. مسیر پیشنهادی حل</h4><ol class="solution-steps">'+stages+'</ol>'+example+'<h4>منابع و محل مطالعه</h4><p>'+escapeHtml(ref)+'</p><p class="technical-caution">'+(attempt===1?'در آزمون دوم، راهنمایی‌های بیشتری، مجموعه روابط و یک مثال عددی مشابه نمایش داده می‌شود.':'در آزمون سوم، حل کامل همین سؤال، جایگذاری داده‌های اصلی، پاسخ صحیح و تحلیل همه گزینه‌ها فعال می‌شود.')+'</p></section>';
+ const ref=sourceLinksMarkup(q);
+ return '<section class="guided-support"><span class="unlock-label">راهنمایی مرحله‌ای · بدون افشای پاسخ نهایی</span><h4>۱. تشخیص روش حل و روابط کلیدی</h4>'+formulas+'<h4>۲. مسیر پیشنهادی حل</h4><ol class="solution-steps">'+stages+'</ol>'+example+'<h4>منابع و محل مطالعه</h4>'+ref+'<p class="technical-caution">'+(attempt===1?'در آزمون دوم، راهنمایی‌های بیشتری، مجموعه روابط و یک مثال عددی مشابه نمایش داده می‌شود.':'در آزمون سوم، حل کامل همین سؤال، جایگذاری داده‌های اصلی، پاسخ صحیح و تحلیل همه گزینه‌ها فعال می‌شود.')+'</p></section>';
 }
 function renderFullSolution(q){
  const d=q.deepSolution||{};
@@ -174,7 +184,7 @@ function renderFullSolution(q){
  const worked=d.workedExample?'<h4>۴. مثال عددی مستقل و کنترل‌شده</h4><p>'+escapeHtml(d.workedExample)+'</p>':'';
  const decision=(d.decisionFlow||[]).map((x,i)=>'<div class="flow-node"><span>'+(i+1)+'</span><b>'+escapeHtml(x)+'</b></div>').join('<div class="flow-arrow">↓</div>');
  const errors=(d.commonErrors||[]).map(x=>'<li>'+escapeHtml(x)+'</li>').join('');
- return '<section class="full-solution"><span class="unlock-label">حل جامع فعال شد</span><h4>۱. مبانی و تشخیص مسئله</h4><p>'+escapeHtml(d.concept||q.solution)+'</p>'+why+assumptions+worked+'<h4>۵. روابط و فرمول‌های موردنیاز</h4>'+formulas+'<h4>۶. مراحل حل و جایگذاری</h4><ol class="solution-steps">'+steps+'</ol><h4>۷. جدول داده‌ها و کنترل واحدها</h4><div class="solution-table-wrap"><table class="solution-table">'+rows+'</table></div><h4>۸. فلوچارت مراحل حل</h4><div class="visual-flow">'+(decision||flow)+'</div><h4>۹. شماتیک مهندسی</h4>'+(d.diagramImage?'<img class="solution-image" src="'+escapeHtml(d.diagramImage)+'" alt="'+escapeHtml(d.diagramAlt||"نمودار فنی")+'" loading="lazy">':"")+'<pre class="solution-diagram">'+escapeHtml(d.diagram||"تعریف داده‌ها → انتخاب رابطه → جایگذاری → کنترل واحدها → نتیجه")+'</pre><h4>۱۰. نتیجه و کنترل مهندسی</h4><p>'+escapeHtml(d.check||q.solution)+'</p>'+(errors?'<h4>۱۱. خطاهای رایج و دام‌های گزینه‌ای</h4><ul class="error-list">'+errors+'</ul>':"")+'<h4>۱۲. تحلیل چهار گزینه</h4>'+options+'<h4>۱۳. منابع و ملاحظات</h4><p>'+escapeHtml(d.source||q.reference)+'</p><p class="technical-caution">'+escapeHtml(d.caution||"این حل آموزشی است؛ در پروژه واقعی، فرضیات، شرایط مرزی و ویرایش استاندارد حاکم باید کنترل شوند.")+'</p></section>'
+ return '<section class="full-solution"><span class="unlock-label">حل جامع فعال شد</span><h4>۱. مبانی و تشخیص مسئله</h4><p>'+escapeHtml(d.concept||q.solution)+'</p>'+why+assumptions+worked+'<h4>۵. روابط و فرمول‌های موردنیاز</h4>'+formulas+'<h4>۶. مراحل حل و جایگذاری</h4><ol class="solution-steps">'+steps+'</ol><h4>۷. جدول داده‌ها و کنترل واحدها</h4><div class="solution-table-wrap"><table class="solution-table">'+rows+'</table></div><h4>۸. فلوچارت مراحل حل</h4><div class="visual-flow">'+(decision||flow)+'</div><h4>۹. شماتیک مهندسی</h4>'+(d.diagramImage?'<img class="solution-image" src="'+escapeHtml(d.diagramImage)+'" alt="'+escapeHtml(d.diagramAlt||"نمودار فنی")+'" loading="lazy">':"")+'<pre class="solution-diagram">'+escapeHtml(d.diagram||"تعریف داده‌ها → انتخاب رابطه → جایگذاری → کنترل واحدها → نتیجه")+'</pre><h4>۱۰. نتیجه و کنترل مهندسی</h4><p>'+escapeHtml(d.check||q.solution)+'</p>'+(errors?'<h4>۱۱. خطاهای رایج و دام‌های گزینه‌ای</h4><ul class="error-list">'+errors+'</ul>':"")+'<h4>۱۲. تحلیل چهار گزینه</h4>'+options+'<h4>۱۳. منابع و ملاحظات</h4>'+sourceLinksMarkup(q)+'<p class="technical-caution">'+escapeHtml(d.caution||"این حل آموزشی است؛ در پروژه واقعی، فرضیات، شرایط مرزی و ویرایش استاندارد حاکم باید کنترل شوند.")+'</p></section>'
 }
 $("qualification").addEventListener("change",populateTopics);
 $("start-exam").addEventListener("click",startExam);
