@@ -112,15 +112,15 @@ const QUESTION_TOOL_IDS={
 function toolSourceMarkup(tool){
  return '<ul class="question-source-list">'+tool.sources.map(s=>'<li><a href="'+escapeHtml(s[1])+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s[0])+'</a></li>').join("")+'</ul>';
 }
-function oneToolMarkup(id,suffix){
+function oneToolMarkup(id,suffix,index){
  const t=ENGINEERING_TOOLS[id];if(!t)return "";
  const fields=t.fields.map(f=>'<label class="exam-calc-field">'+escapeHtml(f[1])+' <small>('+escapeHtml(f[2])+')</small><input type="number" step="any" id="calc-'+suffix+'-'+id+'-'+f[0]+'" data-tool-field="'+f[0]+'" value="'+f[3]+'" min="'+f[4]+'"></label>').join("");
  const flow=t.flow.map((x,i)=>'<div class="exam-flow-node"><span>'+(i+1)+'</span>'+escapeHtml(x)+'</div>').join('<div class="exam-flow-arrow">↓</div>');
- return '<details class="engineering-tool-card" '+(id===QUESTION_TOOL_IDS[suffix.split("-")[0]]?.[0]?'open':'')+'><summary><span class="tool-group">'+escapeHtml(t.group)+'</span><b>'+escapeHtml(t.title)+'</b></summary><div class="engineering-tool-body"><p>'+escapeHtml(t.method)+'</p><div class="exam-calc-grid">'+fields+'</div><p class="exam-calc-formula" dir="ltr">'+escapeHtml(t.formula)+'</p><button type="button" class="btn primary" data-tool-run="'+id+'" data-tool-suffix="'+suffix+'">محاسبه</button><div id="calc-output-'+suffix+'-'+id+'" class="exam-calc-output" aria-live="polite">ورودی‌ها را بررسی و محاسبه را اجرا کنید.</div><h5>روش و فلوچارت</h5><div class="exam-flow">'+flow+'</div><h5>شماتیک</h5><pre class="exam-calc-diagram">'+escapeHtml(t.diagram)+'</pre><p class="technical-caution">'+escapeHtml(t.assumptions)+'</p><h5>منابع علمی و تخصصی</h5>'+toolSourceMarkup(t)+'</div></details>';
+ return '<details class="engineering-tool-card" '+(index===0?'open':'')+'><summary><span class="tool-group">'+escapeHtml(t.group)+'</span><b>'+escapeHtml(t.title)+'</b></summary><div class="engineering-tool-body"><p>'+escapeHtml(t.method)+'</p><div class="exam-calc-grid">'+fields+'</div><p class="exam-calc-formula" dir="ltr">'+escapeHtml(t.formula)+'</p><button type="button" class="btn primary" data-tool-run="'+id+'" data-tool-suffix="'+suffix+'">محاسبه</button><div id="calc-output-'+suffix+'-'+id+'" class="exam-calc-output" aria-live="polite">ورودی‌ها را بررسی و محاسبه را اجرا کنید.</div><h5>روش و فلوچارت</h5><div class="exam-flow">'+flow+'</div><h5>شماتیک</h5><pre class="exam-calc-diagram">'+escapeHtml(t.diagram)+'</pre><p class="technical-caution">'+escapeHtml(t.assumptions)+'</p><h5>منابع علمی و تخصصی</h5>'+toolSourceMarkup(t)+'</div></details>';
 }
 function calculatorMarkup(q,suffix="live"){
  const ids=QUESTION_TOOL_IDS[q.id]||[];
- const cards=ids.map(id=>oneToolMarkup(id,suffix)).join("");
+ const cards=ids.map((id,index)=>oneToolMarkup(id,suffix,index)).join("");
  return '<section class="exam-calculator" aria-label="مجموعه ماشین‌حساب‌های مهندسی متناسب با سؤال"><div class="exam-calc-head"><span class="eyebrow">ENGINEERING CALCULATION TOOLKIT</span><h4>ماشین‌حساب‌ها و ابزارهای محاسباتی مرتبط با این سؤال</h4><p>ابزارها بر اساس مبحث سؤال انتخاب شده‌اند؛ هر ابزار روش، فرضیات، فلوچارت، شماتیک و منابع مستقل دارد.</p></div><div class="engineering-tool-list">'+cards+'</div><p class="technical-caution">خروجی‌ها آموزشی و مقدماتی‌اند. برای طراحی اجرایی باید نسخه آیین‌نامه، ضرایب بار و مقاومت، شرایط مرزی، پایداری، جزئیات و کنترل‌های مستقل اعمال شود.</p></section>';
 }
 function runQuestionCalculator(toolId,suffix){
