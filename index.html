@@ -40,7 +40,7 @@
           <label>رشته آزمون<select id="discipline"><option value="civil">عمران</option></select></label>
           <label>صلاحیت<select id="qualification"><option value="supervision">نظارت</option><option value="execution">اجرا</option><option value="calculation">محاسبات</option></select></label>
           <label>مبحث / موضوع<select id="topic"><option value="all">همه مباحث موجود</option></select></label>
-          <label>تعداد پرسش<select id="question-count"><option value="all">تمام پرسش‌های موجود</option><option value="10">۱۰ پرسش</option><option value="20">۲۰ پرسش</option><option value="30">۳۰ پرسش</option></select></label>
+          <label>تعداد پرسش<select id="question-count"><option value="all">تمام پرسش‌های موجود</option><option value="3">۳ پرسش</option><option value="5">۵ پرسش</option></select></label>
           <label>مدت آزمون (دقیقه)<input id="duration" type="number" min="1" max="300" value="25"></label>
           <label>نمره منفی<select id="penalty"><option value="0">بدون نمره منفی</option><option value="0.333333">یک‌سوم نمره سؤال</option><option value="0.25">یک‌چهارم نمره سؤال</option></select></label>
         </div>
@@ -59,7 +59,6 @@
           <div id="options" class="options"></div><div id="question-support" class="question-support hidden"></div>
           <div class="question-controls"><button class="btn ghost" id="prev-question">قبلی</button><span class="page-note">هر صفحه فقط یک سؤال</span><button class="btn primary" id="next-question">بعدی <span>←</span></button></div>
         </article>
-        <aside class="question-nav"><div class="nav-head"><b>پاسخ‌برگ</b><small id="answered-count">۰ پاسخ</small></div><div id="question-grid" class="question-grid"></div><div class="legend"><span><i class="legend-answered"></i> پاسخ‌داده</span><span><i class="legend-marked"></i> نشان‌دار</span><span><i class="legend-current"></i> جاری</span></div><button class="btn submit-btn" id="finish-exam">پایان و ثبت آزمون</button></aside>
       </div>
     </section>
 
