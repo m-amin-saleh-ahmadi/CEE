@@ -112,7 +112,7 @@ const expectedToolCoverage = {
  "CIV-003":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement","soilPhase","dryUnitWeight"],
  "CIV-004":["wc","concreteVolume","rebarMass","compressiveStrength","rebarRatio"],
  "CIV-005":["euler","axial","bending","shearAverage","torsion","rectSection","circleSection","beamUDL","beamDeflection"],
- "CIV-006":["circleSection","rectSection","triangle","trapezoid","unitConversion"]
+ "CIV-006":["circleSection","rectSection","triangle","trapezoid","unitConversion","probability"]
 };
 for (const q of questions) {
  const ids=expectedToolCoverage[q.id];
@@ -123,7 +123,7 @@ for (const q of questions) {
   if (t.sources.some(s=>!/^https:\/\//.test(s[1]))) throw new Error("Invalid source URL for "+id);
  }
 }
-if (Object.keys(tools).length < 30) throw new Error("Engineering calculator library must contain at least 30 distinct tools");
+if (Object.keys(tools).length < 35) throw new Error("Engineering calculator library must contain at least 30 distinct tools");
 for (const [id,t] of Object.entries(tools)) {
  const defaults=Object.fromEntries(t.fields.map(f=>[f[0],f[3]]));
  const out=t.compute(defaults);
