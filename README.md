@@ -1,9 +1,9 @@
-# NEB — Civil Engineering Exam
+# CEE — Civil Engineering Exam
 
-**نام نمایشی:** NEB | آزمون تخصصی عمران نظام مهندسی  
+**نام نمایشی:** CEE | آزمون تخصصی عمران نظام مهندسی  
 **رشته:** عمران فقط  
 **صلاحیت‌ها:** محاسبات، نظارت، اجرا  
-**وب‌سایت:** https://m-amin-saleh-ahmadi.github.io/NEB/
+**وب‌سایت:** https://m-amin-saleh-ahmadi.github.io/CEE/
 
 سامانه مستقل آمادگی آزمون‌های نظام مهندسی ساختمان ایران.
 
