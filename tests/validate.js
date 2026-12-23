@@ -46,9 +46,10 @@ for (const token of ['id="axial"', 'id="beam"', 'id="euler"', 'id="stress"', 'id
 if (!fs.readFileSync("index.html", "utf8").includes("calculators.html")) throw new Error("Calculators are not linked from homepage");
 console.log("CEE calculator validation passed: 10 scientific calculators, formulas, output regions and navigation.");
 
-const calcScriptMatch = calculators.match(/<script>([\\s\\S]*?)<\\/script>/);
-if (!calcScriptMatch) throw new Error("Calculator JavaScript block is missing");
-const calcScript = calcScriptMatch[1];
+const scriptStart = calculators.indexOf("<script>");
+const scriptEnd = calculators.indexOf("</script>", scriptStart + 8);
+if (scriptStart < 0 || scriptEnd < 0) throw new Error("Calculator JavaScript block is missing");
+const calcScript = calculators.slice(scriptStart + 8, scriptEnd);
 new vm.Script(calcScript, { filename: "calculators-inline.js" });
 const values = {
  axP:100, axL:2, axA:1000, axE:200,
