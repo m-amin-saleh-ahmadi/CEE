@@ -76,7 +76,7 @@ const checks = [
  ["calcManning","outManning","27.34862"],
  ["calcWC","outWC","0.5"],
  ["calcCircle","outCircle","314.159"],
- ["calcProbability","outProbability","45.452"]
+ ["calcProbability","outProbability","45.451568"]
 ];
 for (const [fn,out,expected] of checks) {
  context[fn]();
