@@ -117,7 +117,6 @@ $("qualification").addEventListener("change",populateTopics);
 $("start-exam").addEventListener("click",startExam);
 $("prev-question").addEventListener("click",()=>{if(session&&session.index>0){session.index--;renderQuestion();window.scrollTo({top:$("exam").offsetTop-80,behavior:"smooth"});}});
 $("next-question").addEventListener("click",moveNext);
-$("finish-exam").addEventListener("click",()=>{if(!finished)$("confirm-dialog").classList.remove("hidden");});
 $("cancel-finish").addEventListener("click",()=>$("confirm-dialog").classList.add("hidden"));
 $("confirm-finish").addEventListener("click",()=>finishExam(false));
 $("review-all").addEventListener("click",()=>$("review-list").scrollIntoView({behavior:"smooth"}));
