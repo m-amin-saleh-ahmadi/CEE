@@ -112,3 +112,18 @@
 .guided-support .solution-steps li{margin:8px 0}
 .guided-support .formula-row{background:#fff;border:1px solid #e3eaf0;border-radius:9px;padding:10px;margin:8px 0}
 .guided-support .formula-row code{display:block;direction:ltr;text-align:left;overflow-wrap:anywhere;margin:5px 0;font-size:14px}
+
+/* Question-specific engineering calculators */
+.exam-calculator{margin:18px 0;padding:20px;background:#f7fafc;border:1px solid #d6e2eb;border-radius:14px}
+.exam-calc-head h4{margin:5px 0;color:var(--navy);font-size:18px}.exam-calc-head p,.exam-calc-units{font-size:12px;color:#5d7081}
+.exam-calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.exam-calc-field{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#506174;font-weight:700}
+.exam-calc-field input{width:100%;height:42px;padding:8px 10px;border:1px solid #cbd8e2;border-radius:8px;background:#fff;font:13px Vazirmatn;color:var(--ink)}
+.exam-calc-formula{padding:12px;background:#10263f;color:#fff;border-radius:8px;overflow-x:auto;text-align:center;font:600 14px/2 monospace}
+.exam-calc-units{margin:7px 0 12px}.exam-calc-output{margin:12px 0;padding:12px;background:#fff;border:1px solid #dce5eb;border-radius:9px;font-size:12px}
+.exam-calc-result-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #edf1f4}.exam-calc-result-row:last-child{border:0}
+.exam-calc-method{margin-top:16px}.exam-calc-method h5{margin:12px 0 8px;color:var(--navy)}
+.exam-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.exam-flow-node{display:flex;align-items:center;gap:7px;padding:8px 10px;background:#fff;border:1px solid #dce5eb;border-radius:8px;font-size:11px;flex:1 1 170px}
+.exam-flow-node span{display:grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#e5f1f0;color:#176f67;font-weight:800}.exam-flow-arrow{color:#168b7d;font-weight:800}
+.exam-calc-diagram{white-space:pre-wrap;direction:ltr;text-align:left;background:#fff;border:1px dashed #aebfcb;border-radius:9px;padding:14px;font:12px/1.7 monospace;overflow:auto}
+@media(max-width:520px){.exam-calculator{padding:13px}.exam-flow{display:grid;grid-template-columns:1fr}.exam-flow-arrow{text-align:center}.exam-calc-result-row{flex-direction:column;gap:2px}}
