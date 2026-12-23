@@ -138,3 +138,23 @@
 .question-source-list a{font-weight:800;color:#176f9b;text-decoration:underline;text-underline-offset:3px}
 .question-source-list p{margin:3px 0;color:#617487;font-size:11px}
 .review-item .exam-calculator{margin-top:16px}
+
+/* Comprehensive question-specific engineering calculator shelves */
+.engineering-tool-list{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.engineering-tool-card{border:1px solid #d5e0e8;border-radius:12px;background:#fff;overflow:hidden}
+.engineering-tool-card>summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;padding:13px 15px}
+.engineering-tool-card>summary::-webkit-details-marker{display:none}
+.engineering-tool-card>summary:after{content:"＋";margin-inline-start:auto;color:#267b75;font-weight:900}
+.engineering-tool-card[open]>summary:after{content:"−"}
+.engineering-tool-card>summary b{font-size:13px}
+.tool-group{font-size:10px;color:#176f67;background:#e8f4f1;padding:4px 7px;border-radius:20px;white-space:nowrap}
+.engineering-tool-body{padding:0 14px 14px;border-top:1px solid #e8eef2}
+.engineering-tool-body>p{font-size:12px;line-height:1.8;color:#526477}
+.engineering-tool-body h5{margin:14px 0 7px;font-size:12px}
+.engineering-tool-body .exam-calc-grid{margin:10px 0}
+.engineering-tool-body .exam-calc-formula{display:block;overflow-x:auto;background:#f3f7fa;padding:10px;border-radius:8px;font-size:12px}
+.engineering-tool-body .exam-flow{margin:8px 0}
+.engineering-tool-body .exam-calc-diagram{white-space:pre-wrap;direction:ltr;text-align:left;background:#f7f9fb;border:1px dashed #b9c9d4;padding:12px;border-radius:8px;font-size:12px;line-height:1.7;overflow-x:auto}
+.exam-calc-field small{font-size:10px;color:#607488}
+.review-item .engineering-tool-card{margin-top:8px}
+@media(min-width:900px){.engineering-tool-list{grid-template-columns:1fr 1fr}.engineering-tool-card[open]{grid-column:1/-1}}
