@@ -141,3 +141,8 @@ near(parseFloat(bench("manning",{b:8,y:2,z:2,n:.035,S:.001})[4][1]),27.3486,.001
 near(parseFloat(bench("darcy",{f:.02,L:100,D:.2,v:2})[0][1]),2.0387,.001,"Darcy head loss");
 near(parseFloat(bench("compressiveStrength",{P:500,d:150})[1][1]),28.294,.01,"concrete strength");
 console.log("Engineering calculator registry passed: all question-specific tools have methods, flowcharts, diagrams, assumptions and sources; numerical benchmarks passed.");
+
+const libraryPage=fs.readFileSync("engineering-library.html","utf8");
+if (!libraryPage.includes("۴۹ ابزار محاسباتی") || !libraryPage.includes("ACI 318") || !libraryPage.includes("AISC 360") || !libraryPage.includes("Eurocode 7") || !libraryPage.includes("FHWA") || !libraryPage.includes("USACE") || !libraryPage.includes("BIPM") || !libraryPage.includes("پروتکل اجباری کنترل کیفیت")) throw new Error("Comprehensive engineering reference page is incomplete");
+if (!fs.readFileSync("calculators.html","utf8").includes("engineering-library.html")) throw new Error("Core calculator page must link to the comprehensive engineering library");
+console.log("Comprehensive engineering library and standards reference page passed.");
