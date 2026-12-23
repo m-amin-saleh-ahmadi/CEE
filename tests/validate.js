@@ -73,7 +73,7 @@ const checks = [
  ["calcStress","outStress","110 kPa"],
  ["calcConsolidation","outConsolidation","91.203"],
  ["calcHydro","outHydro","147.099"],
- ["calcManning","outManning","27.349"],
+ ["calcManning","outManning","27.34862"],
  ["calcWC","outWC","0.5"],
  ["calcCircle","outCircle","314.159"],
  ["calcProbability","outProbability","45.452"]
