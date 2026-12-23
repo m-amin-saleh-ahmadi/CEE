@@ -18,7 +18,7 @@ for (const q of questions) {
 }
 const app = fs.readFileSync("assets/app.js", "utf8");
 for (const token of ["performance.now()", "ATTEMPT_KEY", "renderFullSolution", "renderGuidedSupport", "fullUnlocked=attempt>=3", "guidanceLevel=attempt===1?3:attempt===2?7:9", "session.attemptNumber", "moveNext", "decisionFlow", "commonErrors", "workedExample", "question-map", "questionTimes", "renderAnalytics", "print-report", "const full=renderFullSolution(q)"]) if (!app.includes(token)) throw new Error("Missing exam feature: " + token);
-for (const path of ["index.html", "guide.html", "advanced-methodology.html", "resources.html", "assets/style.css", "assets/app.js", "data/questions.json"]) if (!fs.existsSync(path) || fs.statSync(path).size === 0) throw new Error("Missing site file: " + path);
+for (const path of ["index.html", "guide.html", "advanced-methodology.html", "calculators.html", "resources.html", "assets/style.css", "assets/app.js", "data/questions.json"]) if (!fs.existsSync(path) || fs.statSync(path).size === 0) throw new Error("Missing site file: " + path);
 const html = fs.readFileSync("index.html", "utf8");
 if (!html.includes('id="bank-overview"') || !html.includes('id="bank-total"')) throw new Error("Missing live question-bank dashboard");
 if (!app.includes('bank-calculation') || !app.includes('bank-supervision') || !app.includes('bank-execution')) throw new Error("Missing qualification bank metrics");
@@ -37,3 +37,10 @@ for (const token of ["ΣFₓ", "Pcr", "σ′ = σ − u", "Tᵥ", "h_f", "viewBo
 }
 if (!fs.readFileSync("index.html", "utf8").includes("advanced-methodology.html")) throw new Error("Advanced methodology is not linked from homepage");
 console.log("CEE advanced methodology validation passed: derivations, equations, engineering topics, SVG schematics and source links.");
+
+const calculators = fs.readFileSync("calculators.html", "utf8");
+for (const token of ['id="axial"', 'id="beam"', 'id="euler"', 'id="stress"', 'id="consolidation"', 'id="hydro"', 'id="manning"', 'id="concrete"', 'id="section"', 'id="probability"', 'function calcAxial()', 'function calcBeam()', 'function calcEuler()', 'function calcStress()', 'function calcConsolidation()', 'function calcHydro()', 'function calcManning()', 'function calcWC()', 'function calcCircle()', 'function calcProbability()', 'aria-live="polite"', 'IEEE-754']) {
+ if (!calculators.includes(token)) throw new Error("Missing calculator feature: " + token);
+}
+if (!fs.readFileSync("index.html", "utf8").includes("calculators.html")) throw new Error("Calculators are not linked from homepage");
+console.log("CEE calculator validation passed: 10 scientific calculators, formulas, output regions and navigation.");
