@@ -183,7 +183,19 @@
         "محاسبه ΔL و کنترل واحد"
       ],
       "diagram": "P → |════════ عضو منشوری ════════| ← واکنش\n       L ، A ، E ؛ تغییر طول ΔL"
-    }
+    },
+    "sources": [
+      {
+        "title": "Hibbeler — Mechanics of Materials, 11th ed. (Pearson)",
+        "url": "https://www.pearson.com/en-us/subject-catalog/p/mechanics-of-materials/P200000003409/9780137605613",
+        "relevance": "تنش، کرنش، بار محوری و تغییر طول اعضا."
+      },
+      {
+        "title": "Gere & Goodno — Mechanics of Materials (Cengage)",
+        "url": "https://www.cengage.com/c/mechanics-of-materials-9e-goodno-gere/9781337093347",
+        "relevance": "بارگذاری محوری، قانون هوک و روابط تغییرشکل."
+      }
+    ]
   },
   {
     "id": "CIV-002",
@@ -365,7 +377,19 @@
         "محاسبه Mmax در x=L/2"
       ],
       "diagram": "       q ↓↓↓↓↓↓↓↓↓↓↓↓↓\n A ▲ ───────────────── ○ B\n   ↑RA       L          ↑RB"
-    }
+    },
+    "sources": [
+      {
+        "title": "Hibbeler — Structural Analysis, 11th ed. (Pearson)",
+        "url": "https://www.pearson.com/en-us/subject-catalog/p/structural-analysis/P200000009697/9780138110062",
+        "relevance": "تحلیل تیرهای معین، واکنش تکیه‌گاهی و نمودارهای برش و لنگر."
+      },
+      {
+        "title": "Hibbeler — Structural Analysis, SI Units, 10th ed. (Pearson)",
+        "url": "https://www.pearson.com/en-gb/subject-catalog/p/Hibbeler-Structural-Analysis-in-SI-Units-10th-Edition/P200000004455/9781292247137",
+        "relevance": "نسخه SI و روش‌های تحلیل تیرها و قاب‌ها."
+      }
+    ]
   },
   {
     "id": "CIV-003",
@@ -542,7 +566,19 @@
         "محاسبه t و تبدیل ثانیه به روز"
       ],
       "diagram": "سطح زهکشی ↑\n┌──────────────┐\n│ لایه رسی     │  Hdr = H (یک‌طرفه)\n│              │  یا H/2 (دوطرفه)\n└──────────────┘\nسطح نفوذناپذیر / زهکشی"
-    }
+    },
+    "sources": [
+      {
+        "title": "Terzaghi, Peck & Mesri — Soil Mechanics in Engineering Practice (Wiley)",
+        "url": "https://www.wiley.com/en-us/Soil%2BMechanics%2Bin%2BEngineering%2BPractice%2C%2B3rd%2BEdition-p-9780471086581",
+        "relevance": "تحکیم، زهکشی و نشست خاک."
+      },
+      {
+        "title": "Das & Sobhan — Principles of Geotechnical Engineering",
+        "url": "https://www.cengage.com/c/principles-of-geotechnical-engineering-9e-das-sobhan/9781337705025/",
+        "relevance": "تحکیم یک‌بعدی، ضریب تحکیم و عامل زمان."
+      }
+    ]
   },
   {
     "id": "CIV-004",
@@ -713,7 +749,19 @@
         "مقایسه با مشخصات طرح و دوام"
       ],
       "diagram": "آب مؤثر Ww ─┐\n             ├─→ w/c = Ww/Wc\nسیمان Wc ────┘"
-    }
+    },
+    "sources": [
+      {
+        "title": "ACI — How is the water-cementitious material ratio expressed?",
+        "url": "https://www.concrete.org/frequentlyaskedquestions/faqid/756.aspx",
+        "relevance": "تعریف w/cm و لحاظ رطوبت آزاد سنگدانه‌ها و آب اختلاط."
+      },
+      {
+        "title": "American Cement Association — Applications of Cement",
+        "url": "https://www.cement.org/cement-concrete/applications-of-cement/",
+        "relevance": "نقش نسبت آب به سیمان در مقاومت، تخلخل و دوام بتن."
+      }
+    ]
   },
   {
     "id": "CIV-005",
@@ -910,7 +958,19 @@
         "محاسبه Pcr و مقایسه با مقاومت طراحی"
       ],
       "diagram": "  ستون فشاری P\n      ↓\n   │     │  L\n   │     │\n   )     (  شکل کمانش ایده‌آل\n  تکیه‌گاه‌ها → تعیین K"
-    }
+    },
+    "sources": [
+      {
+        "title": "Hibbeler — Mechanics of Materials, 11th ed. (Pearson)",
+        "url": "https://www.pearson.com/en-us/subject-catalog/p/mechanics-of-materials/P200000003409/9780137605613",
+        "relevance": "کمانش ستون‌ها، بار بحرانی، طول مؤثر و لاغری."
+      },
+      {
+        "title": "AISC — Steel Construction Manual, 16th ed.",
+        "url": "https://www.aisc.org/aisc/publications/steel-construction-manual",
+        "relevance": "طراحی اعضای فشاری فولادی و اطلاعات طراحی سازه‌های فولادی."
+      }
+    ]
   },
   {
     "id": "CIV-006",
@@ -1067,6 +1127,18 @@
         "محاسبه Z و شعاع ژیراسیون r"
       ],
       "diagram": "       ↑ y\n    .─────.\n  /    •    \\  d\n  \\         /\n    '─────'\nمرکز سطح •"
-    }
+    },
+    "sources": [
+      {
+        "title": "Engineering Statics — Open and Interactive, Chapter 10",
+        "url": "https://engineeringstatics.org/Chapter_10-moments-of-inertia.html",
+        "relevance": "مساحت، ممان دوم سطح و خواص هندسی مقاطع."
+      },
+      {
+        "title": "Hibbeler — Statics and Mechanics of Materials (Pearson)",
+        "url": "https://www.pearson.com/en-us/subject-catalog/p/statics-and-mechanics-of-materials/P200000008861",
+        "relevance": "خواص هندسی سطوح، مرکز سطح و ممان دوم سطح."
+      }
+    ]
   }
 ]
