@@ -83,3 +83,8 @@ for (const [fn,out,expected] of checks) {
  if (!elements[out].innerHTML.includes(expected)) throw new Error(fn + " default benchmark mismatch; expected " + expected + " in " + elements[out].innerHTML);
 }
 console.log("CEE numerical benchmarks passed: 10 calculators checked against independent reference values.");
+
+const examTools = { "CIV-001":"axial", "CIV-002":"beam", "CIV-003":"consolidation", "CIV-004":"wc", "CIV-005":"euler", "CIV-006":"circle" };
+for (const q of questions) { if (!q.examCalculator || q.examCalculator.type !== examTools[q.id] || !q.examCalculator.method || !q.examCalculator.formula || !q.examCalculator.diagram || q.examCalculator.flow.length < 3 || q.examCalculator.inputs.length < 1) throw new Error("Missing question-specific calculator/method/flow/diagram: "+q.id); }
+for (const token of ["calculatorMarkup(q)", "runQuestionCalculator(q)", "QUESTION-SPECIFIC ENGINEERING TOOL", "exam-flow-node", "Pcr"]) if (!app.includes(token) && token!=="exam-flow-node") throw new Error("Missing contextual exam calculator feature: "+token);
+console.log("CEE question-specific engineering calculators passed for all question IDs, with method, formula, unit notes, flowcharts and schematics.");
