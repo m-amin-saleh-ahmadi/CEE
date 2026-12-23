@@ -17,11 +17,13 @@ for (const q of questions) {
   if (!q.deepSolution || !q.deepSolution.diagramImage || !fs.existsSync(q.deepSolution.diagramImage) || !Array.isArray(q.deepSolution.formulas) || !q.deepSolution.formulas.length || !Array.isArray(q.deepSolution.steps) || q.deepSolution.steps.length < 3 || !Array.isArray(q.deepSolution.table) || !q.deepSolution.diagram || !q.deepSolution.source) throw new Error("Incomplete detailed solution: " + q.id);
 }
 const app = fs.readFileSync("assets/app.js", "utf8");
-for (const token of ["performance.now()", "ATTEMPT_KEY", "renderFullSolution", "session.attemptNumber", "moveNext"]) if (!app.includes(token)) throw new Error("Missing exam feature: " + token);
-for (const path of ["index.html", "assets/style.css", "assets/app.js", "data/questions.json"]) if (!fs.existsSync(path) || fs.statSync(path).size === 0) throw new Error("Missing site file: " + path);
+for (const token of ["performance.now()", "ATTEMPT_KEY", "renderFullSolution", "session.attemptNumber", "moveNext", "decisionFlow", "commonErrors", "workedExample"]) if (!app.includes(token)) throw new Error("Missing exam feature: " + token);
+for (const path of ["index.html", "guide.html", "assets/style.css", "assets/app.js", "data/questions.json"]) if (!fs.existsSync(path) || fs.statSync(path).size === 0) throw new Error("Missing site file: " + path);
 const html = fs.readFileSync("index.html", "utf8");
 if (!html.includes('id="bank-overview"') || !html.includes('id="bank-total"')) throw new Error("Missing live question-bank dashboard");
 if (!app.includes('bank-calculation') || !app.includes('bank-supervision') || !app.includes('bank-execution')) throw new Error("Missing qualification bank metrics");
 if (!html.includes('value="calculation"') || !html.includes('value="supervision"') || !html.includes('value="execution"')) throw new Error("Missing civil exam qualification");
 if (html.includes('value="architecture"') || html.includes('value="mechanical"') || html.includes('value="electrical"')) throw new Error("Other disciplines must not be selectable");
-console.log("NEB validation passed: civil-only bank, " + questions.length + " questions, 3 qualifications, 9 progressive hints and full solutions.");
+if (!fs.readFileSync("index.html","utf8").includes("guide.html")) throw new Error("Scientific guide is not linked from the homepage");
+for (const q of questions) { const d=q.deepSolution||{}; if (!d.why || !d.assumptions || !d.workedExample || !Array.isArray(d.decisionFlow) || d.decisionFlow.length<3 || !Array.isArray(d.commonErrors) || !d.commonErrors.length) throw new Error("Missing scientific explanation fields: "+q.id); }
+console.log("CEE validation passed: civil-only bank, " + questions.length + " questions, 3 qualifications, progressive hints, expanded scientific solutions and guide.");
