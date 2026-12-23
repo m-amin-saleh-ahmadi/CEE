@@ -119,15 +119,25 @@ function renderAnalytics(){
 }
 
 function renderReview(){
- const level=Math.min(10,session.attemptNumber);
- $("attempt-guidance").innerHTML='<div class="guidance-head"><span class="eyebrow">PROGRESSIVE LEARNING</span><h3>مرحله آموزشی '+level+' از ۱۰</h3><p>'+(level<10?"در این نوبت "+level+" لایه راهنمایی مرحله‌ای فعال است؛ حل تشریحی کامل نیز پس از پایان همین آزمون در دسترس خواهد بود.":"سطح راهنمایی مرحله‌ای به سقف ۱۰ رسیده است؛ حل کامل همه پرسش‌ها نمایش داده می‌شود.")+'</p><div class="attempt-track"><span style="width:'+(level*10)+'%"></span></div></div>';
+ const attempt=session.attemptNumber;
+ const fullUnlocked=attempt>=3;
+ const guidanceLevel=attempt===1?3:attempt===2?7:9;
+ $("attempt-guidance").innerHTML='<div class="guidance-head"><span class="eyebrow">PROGRESSIVE LEARNING</span><h3>'+(fullUnlocked?'حل تشریحی جامع فعال شد':'راهنمای آموزشی مرحله '+attempt+' از ۳')+'</h3><p>'+(fullUnlocked?'از این نوبت، پاسخ تشریحی کامل همه سؤال‌ها شامل تحلیل گزینه‌ها، محاسبات و منابع در دسترس است.':'در این مرحله ابتدا با راهنمایی‌های تدریجی، فرمول‌ها و مثال مشابه مسئله را حل کنید. پاسخ نهایی و تشریح کامل پس از تکمیل سومین آزمون این صلاحیت باز می‌شود.')+'</p><div class="attempt-track"><span style="width:'+Math.min(100,attempt/3*100)+'%"></span></div><div class="unlock-milestones"><span class="'+(attempt>=1?'active':'')+'">آزمون اول: تشخیص و سرنخ‌ها</span><span class="'+(attempt>=2?'active':'')+'">آزمون دوم: فرمول و مثال</span><span class="'+(fullUnlocked?'active':'')+'">آزمون سوم: حل جامع</span></div></div>';
  $("review-list").innerHTML=session.questions.map((q,i)=>{
- const chosen=session.answers[q.id],status=chosen===undefined?"بی‌پاسخ":chosen===q.answer?"صحیح":"غلط";
- const cls=chosen===undefined?"status-blank":chosen===q.answer?"status-correct":"status-wrong";
- const guide=(q.hints||[]).slice(0,Math.min(9,level)).map((h,j)=>'<div class="hint-step"><b>راهنمای '+(j+1)+'</b><p>'+escapeHtml(h)+'</p></div>').join("");
- const full=renderFullSolution(q);
- return '<article class="review-item"><div class="review-title"><h3>سؤال '+(i+1)+' · '+escapeHtml(q.topic)+'</h3><span class="review-status '+cls+'">'+status+'</span></div><p class="review-question">'+escapeHtml(q.question)+'</p><div class="your-answer"><b>پاسخ شما:</b> '+(chosen===undefined?"بدون پاسخ":letters[chosen]+" — "+escapeHtml(q.options[chosen].text))+'</div><p class="question-time-report">زمان صرف‌شده: '+formatTime(session.questionTimes[q.id]||0)+(session.flagged[q.id]?" · نشان‌دار برای مرور":"")+'</p><div class="guidance-steps"><h4>راهنمایی مرحله‌ای این سؤال</h4>'+guide+'</div>'+full+'</article>';
+  const chosen=session.answers[q.id],status=chosen===undefined?"بی‌پاسخ":chosen===q.answer?"صحیح":"غلط";
+  const cls=chosen===undefined?"status-blank":chosen===q.answer?"status-correct":"status-wrong";
+  const guide=(q.hints||[]).slice(0,guidanceLevel).map((h,j)=>'<div class="hint-step"><b>مرحله راهنمایی '+(j+1)+'</b><p>'+escapeHtml(h)+'</p></div>').join("");
+  const full=fullUnlocked?renderFullSolution(q):renderGuidedSupport(q,attempt,guidanceLevel,guide);
+  return '<article class="review-item"><div class="review-title"><h3>سؤال '+(i+1)+' · '+escapeHtml(q.topic)+'</h3><span class="review-status '+cls+'">'+status+'</span></div><p class="review-question">'+escapeHtml(q.question)+'</p><div class="your-answer"><b>پاسخ ثبت‌شده شما:</b> '+(chosen===undefined?"بدون پاسخ":letters[chosen]+" — "+escapeHtml(q.options[chosen].text))+'</div><p class="question-time-report">زمان صرف‌شده: '+formatTime(session.questionTimes[q.id]||0)+(session.flagged[q.id]?" · نشان‌دار برای مرور":"")+'</p><section class="guidance-steps"><h4>راهنمایی مرحله‌ای این سؤال</h4>'+guide+'</section>'+full+'</article>';
  }).join("");
+}
+function renderGuidedSupport(q,attempt,guidanceLevel,guide){
+ const d=q.deepSolution||{};
+ const formulas=(d.formulas||[]).slice(0,attempt===1?1:(d.formulas||[]).length).map(x=>'<div class="formula-row"><b>'+escapeHtml(x.label)+'</b><code>'+escapeHtml(x.value)+'</code><p>'+escapeHtml(x.note||"")+'</p></div>').join("");
+ const stages=(d.steps||[]).slice(0,attempt===1?2:Math.min(4,(d.steps||[]).length)).map((x,i)=>'<li><b>'+escapeHtml(x.title)+'</b><p>'+escapeHtml(x.detail)+'</p></li>').join("");
+ const example=attempt>=2&&d.guidedExample?'<h4>مثال آموزشی مشابه با داده‌های متفاوت</h4><p>'+escapeHtml(d.guidedExample)+'</p>':'';
+ const ref=d.source||q.reference||"منبع تخصصی مرتبط با موضوع سؤال؛ ویرایش و بند آزمون رسمی باید کنترل شود.";
+ return '<section class="guided-support"><span class="unlock-label">راهنمایی مرحله‌ای · بدون افشای پاسخ نهایی</span><h4>۱. تشخیص روش حل و روابط کلیدی</h4>'+formulas+'<h4>۲. مسیر پیشنهادی حل</h4><ol class="solution-steps">'+stages+'</ol>'+example+'<h4>منابع و محل مطالعه</h4><p>'+escapeHtml(ref)+'</p><p class="technical-caution">'+(attempt===1?'در آزمون دوم، راهنمایی‌های بیشتری، مجموعه روابط و یک مثال عددی مشابه نمایش داده می‌شود.':'در آزمون سوم، حل کامل همین سؤال، جایگذاری داده‌های اصلی، پاسخ صحیح و تحلیل همه گزینه‌ها فعال می‌شود.')+'</p></section>';
 }
 function renderFullSolution(q){
  const d=q.deepSolution||{};
