@@ -86,7 +86,7 @@ console.log("CEE numerical benchmarks passed: 10 calculators checked against ind
 
 const examTools = { "CIV-001":"axial", "CIV-002":"beam", "CIV-003":"consolidation", "CIV-004":"wc", "CIV-005":"euler", "CIV-006":"circle" };
 for (const q of questions) { if (!q.examCalculator || q.examCalculator.type !== examTools[q.id] || !q.examCalculator.method || !q.examCalculator.formula || !q.examCalculator.diagram || q.examCalculator.flow.length < 3 || q.examCalculator.inputs.length < 1) throw new Error("Missing question-specific calculator/method/flow/diagram: "+q.id); }
-for (const token of ["calculatorMarkup(q,suffix=", "runQuestionCalculator(q,suffix=", "QUESTION-SPECIFIC ENGINEERING TOOL", "exam-flow-node", "Pcr"]) if (!app.includes(token) && token!=="exam-flow-node") throw new Error("Missing contextual exam calculator feature: "+token);
+for (const token of ["calculatorMarkup(q,suffix=", "runQuestionCalculator(toolId,suffix)", "ENGINEERING CALCULATION TOOLKIT", "exam-flow-node", "Pcr"]) if (!app.includes(token) && token!=="exam-flow-node") throw new Error("Missing contextual exam calculator feature: "+token);
 console.log("CEE question-specific engineering calculators passed for all question IDs, with method, formula, unit notes, flowcharts and schematics.");
 
 const expectedSources = {"CIV-001":2,"CIV-002":2,"CIV-003":2,"CIV-004":2,"CIV-005":2,"CIV-006":2};
@@ -95,7 +95,7 @@ for (const q of questions) {
  if (!q.examCalculator || !q.examCalculator.inputs?.length || !q.examCalculator.flow?.length || !q.examCalculator.formula || !q.examCalculator.method) throw new Error("Missing per-question calculator for "+q.id);
  if (!q.deepSolution?.steps || q.deepSolution.steps.length < 4) throw new Error("Missing staged solution for "+q.id);
 }
-for (const token of ['function sourceLinksMarkup(q)', 'function calculatorMarkup(q,suffix="live")', 'function runQuestionCalculator(q,suffix="live")', 'calculatorMarkup(q,"review-"+i)', 'data-calc-run', 'question-source-list']) if (!app.includes(token) && !fs.readFileSync("assets/style.css","utf8").includes(token)) throw new Error("Missing per-question source/calculator integration: "+token);
+for (const token of ['function sourceLinksMarkup(q)', 'function calculatorMarkup(q,suffix="live")', 'function runQuestionCalculator(toolId,suffix)', 'calculatorMarkup(q,"review-"+i)', 'data-tool-run', 'question-source-list']) if (!app.includes(token) && !fs.readFileSync("assets/style.css","utf8").includes(token)) throw new Error("Missing per-question source/calculator integration: "+token);
 console.log("CEE per-question coverage passed: all questions have linked references, staged solutions, and calculators in live exam and review.");
 
 const appSource = fs.readFileSync("assets/app.js", "utf8");
