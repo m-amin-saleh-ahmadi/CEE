@@ -1,0 +1,17 @@
+name: Shared security and supply-chain checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    uses: m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/.github/workflows/reusable-security.yml@main
+    with:
+      languages: javascript-typescript,python
