@@ -173,3 +173,18 @@
 :where(button,a,input,select,textarea):focus-visible{outline:2px solid #1b9b8a;outline-offset:3px}
 @media(max-width:760px){.hero{padding:26px 18px!important;grid-template-columns:1fr!important;gap:18px!important}.hero h1{font-size:clamp(28px,8vw,40px)!important}.grid,.grid2,.grid3,.twocol{grid-template-columns:1fr!important}.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:12px 16px}.topbar nav{gap:10px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* CEE — English product shell; Persian exam source text remains readable RTL */
+body{font-family:Inter,"DM Sans",system-ui,sans-serif;line-height:1.72}
+:where(.topbar,.hero-panel,.exam-card,.question-card,.engineering-tool-card,.discipline,.panel,.stat){border-radius:16px}
+:where(.hero){position:relative;isolation:isolate;box-shadow:0 24px 68px rgba(16,38,63,.18)}
+:where(.exam-card,.question-card,.engineering-tool-card,.discipline,.panel,.stat){box-shadow:0 12px 34px rgba(16,38,63,.09)}
+:where(.exam-card,.question-card,.engineering-tool-card,.discipline):hover{transform:translateY(-3px)}
+:where(button,.btn,a[role=button]){min-height:42px;font-family:Inter,"DM Sans",system-ui,sans-serif}
+:where(input,select,textarea){min-height:42px}
+:where(pre,.formula,code){max-width:100%;overflow-x:auto}
+:where(table){border-collapse:separate;border-spacing:0}
+:where(.site-network-nav){font-family:Inter,system-ui,sans-serif;letter-spacing:.01em}
+:where(.exam-question,.question-stem,.answer-explanation,.persian-source,[data-source-lang=fa]){direction:rtl;text-align:right;font-family:Vazirmatn,Tahoma,sans-serif}
+@media(max-width:760px){main{padding-inline:14px!important}.hero{padding:34px 18px!important;gap:18px!important}.section{padding:42px 0 18px!important}.site-network-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.site-network-nav a{white-space:nowrap}}
