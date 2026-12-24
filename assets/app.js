@@ -153,7 +153,7 @@ function runQuestionCalculator(toolId,suffix){
  const root=document.querySelector('[data-tool-suffix="'+suffix+'"][data-tool-run="'+toolId+'"]')?.closest(".engineering-tool-card");
  if(!root)return;
  const v={};
- for(const f of t.fields){const el=root.querySelector('[data-tool-field="'+f[0]+'"]');v[f[0]]=el?Number(el.value):NaN;if(!Number.isFinite(v[f[0]])||v[f[0]]<f[4]){const out=$("calc-output-"+suffix+"-"+toolId);out.textContent="Input ""+f[1]+"" is invalid; enter a numeric value within the permitted range.";return;}}
+ for(const f of t.fields){const el=root.querySelector('[data-tool-field="'+f[0]+'"]');v[f[0]]=el?Number(el.value):NaN;if(!Number.isFinite(v[f[0]])||v[f[0]]<f[4]){const out=$("calc-output-"+suffix+"-"+toolId);out.textContent="Invalid input for "+f[1]+": enter a numeric value within the permitted range.";return;}}
  try{
   const result=t.compute(v);
   $("calc-output-"+suffix+"-"+toolId).innerHTML='<b>نتایج Calculate</b>'+result.map(x=>'<div class="exam-calc-result-row"><span>'+escapeHtml(x[0])+'</span><strong dir="ltr">'+escapeHtml(x[1])+'</strong></div>').join("");
