@@ -188,3 +188,12 @@ body{font-family:Inter,"DM Sans",system-ui,sans-serif;line-height:1.72}
 :where(.site-network-nav){font-family:Inter,system-ui,sans-serif;letter-spacing:.01em}
 :where(.exam-question,.question-stem,.answer-explanation,.persian-source,[data-source-lang=fa]){direction:rtl;text-align:right;font-family:Vazirmatn,Tahoma,sans-serif}
 @media(max-width:760px){main{padding-inline:14px!important}.hero{padding:34px 18px!important;gap:18px!important}.section{padding:42px 0 18px!important}.site-network-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.site-network-nav a{white-space:nowrap}}
+
+
+/* English site chrome; retain RTL only for original Persian examination sources */
+html{direction:ltr}
+body{font-family:Inter,"DM Sans",system-ui,sans-serif}
+.topbar,.site-network-nav,footer{direction:ltr}
+.topbar nav{direction:ltr}
+:where(.hero,.hero-copy,.section-heading,.section-head,.exam-setup,.exam-controls){text-align:left}
+:where(.question-stem,.answer-explanation,.persian-source,[data-source-lang=fa]){direction:rtl;text-align:right;font-family:Vazirmatn,Tahoma,sans-serif}
