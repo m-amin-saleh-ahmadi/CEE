@@ -58,9 +58,9 @@
           <label>مدت آزمون (دقیقه)<input id="duration" type="number" min="1" max="300" value="25"></label>
           <label>Negative marking<select id="penalty"><option value="0">No negative marking</option><option value="0.333333">یک‌سوم نمره سؤال</option><option value="0.25">یک‌چهارم نمره سؤال</option></select></label>
         </div>
-        <div class="setup-bottom"><p>تنظیمات زمان و نمره منفی را مطابق دفترچه همان نوبت آزمون بررسی کنید؛ قالب آزمون ممکن است تغییر کند.</p><button class="btn primary" id="start-exam">ساخت جلسه آزمون <span>←</span></button></div>
+        <div class="setup-bottom"><p>Verify duration and negative-marking rules against the official notice for the relevant examination session; formats may change.</p><button class="btn primary" id="start-exam">ساخت جلسه آزمون <span>←</span></button></div>
         <p class="form-error" id="setup-error" role="alert"></p>
-        <div class="bank-overview" id="bank-overview"><div class="bank-overview-head"><div><span class="eyebrow">LIVE QUESTION BANK</span><h3>Current Question Bank Status</h3></div><span class="bank-status">محتوای تألیفی و آموزشی</span></div><div class="bank-metrics"><div><b id="bank-total">—</b><small>Unique questions</small></div><div><b id="bank-calculation">—</b><small>قابل استفاده در محاسبات</small></div><div><b id="bank-supervision">—</b><small>قابل استفاده در نظارت</small></div><div><b id="bank-execution">—</b><small>قابل استفاده در اجرا</small></div></div><p id="bank-note">آمار پس از بارگذاری فایل بانک به‌روزرسانی می‌شود.</p></div>
+        <div class="bank-overview" id="bank-overview"><div class="bank-overview-head"><div><span class="eyebrow">LIVE QUESTION BANK</span><h3>Current Question Bank Status</h3></div><span class="bank-status">محتوای تألیفی و آموزشی</span></div><div class="bank-metrics"><div><b id="bank-total">—</b><small>Unique questions</small></div><div><b id="bank-calculation">—</b><small>Available for Design</small></div><div><b id="bank-supervision">—</b><small>Available for Supervision</small></div><div><b id="bank-execution">—</b><small>Available for Execution</small></div></div><p id="bank-note">آمار پس از بارگذاری فایل بانک به‌روزرسانی می‌شود.</p></div>
       </div>
     </section>
 
@@ -85,15 +85,15 @@
     </section>
 
     <section class="section" id="practice">
-      <div class="section-heading"><div><span class="eyebrow">TOPIC-BASED PRACTICE</span><h2>تمرین بر اساس مبحث</h2></div><span class="section-note">عمران · محاسبات، نظارت و اجرا</span></div>
+      <div class="section-heading"><div><span class="eyebrow">TOPIC-BASED PRACTICE</span><h2>Topic-Based Practice</h2></div><span class="section-note">عمران · محاسبات، نظارت و اجرا</span></div>
       <div class="practice-grid" id="topic-cards"></div>
     </section>
 
     <section class="section about" id="about"><div class="guide-promo"><div><span class="eyebrow">ENGINEERING REFERENCE</span><h2>از فرمول تا تصمیم مهندسی</h2><p>راهنمای مستقل شامل مبانی، روابط، مثال عددی مرحله‌ای، کنترل واحد، شماتیک و فلوچارت حل مسئله.</p></div><a class="btn primary" href="guide.html">مطالعه راهنمای علمی CEE ←</a></div>
       <span class="eyebrow">HOW IT WORKS</span><h2>تمرین شبیه آزمون، تحلیل فراتر از نمره</h2>
-      <div class="about-grid"><div><b>۰۱ / شبیه‌سازی</b><p>زمان‌سنج، پاسخ‌برگ، جابه‌جایی بین پرسش‌ها و امکان علامت‌گذاری برای بازبینی.</p></div><div><b>۰۲ / تصحیح</b><p>محاسبه تعداد صحیح، غلط و سفید با اعمال نمره منفی انتخاب‌شده برای همان جلسه.</p></div><div><b>۰۳ / یادگیری</b><p>نمایش پاسخ صحیح، استدلال آموزشی و توضیح مستقل علت رد هر گزینه نادرست.</p></div></div>
-      <div class="content-policy"><b>Current Content Scope</b><p>این نسخه فقط رشته عمران و سه صلاحیت محاسبات، نظارت و اجرا را پوشش می‌دهد. بانک فعلی مجموعه‌ای محدود از پرسش‌های تألیفی است و هنوز بانک جامع سؤالات ادوار یا پوشش کامل مباحث مقررات ملی محسوب نمی‌شود. برای آزمون رسمی، منابع، ویرایش‌ها، اصلاحیه‌ها، تعداد سؤال، زمان و نمره منفی باید از دفترچه همان دوره استخراج شوند.</p></div>
-      <p class="disclaimer">این وب‌سایت ابزار کمک‌آموزشی مستقل است و وابستگی یا تأیید رسمی از سوی سازمان نظام مهندسی ساختمان ندارد. پرسش‌های فعلی تألیفی و نمونه آموزشی‌اند، نه سؤالات رسمی ادوار آزمون. پیش از استفاده حرفه‌ای، ویرایش لازم‌الاجرای مقررات ملی، استانداردها و دفترچه رسمی هر دوره باید کنترل شود. شمارنده دفعات آزمون و سطح راهنمایی در حافظه مرورگر همین دستگاه نگهداری می‌شود.</p>
+      <div class="about-grid"><div><b>۰۱ / شبیه‌سازی</b><p>زمان‌سنج، پاسخ‌برگ، جابه‌جایی بین پرسش‌ها و امکان علامت‌گذاری برای بازبینی.</p></div><div><b>۰۲ / تصحیح</b><p>Correct, incorrect and unanswered counts with the selected negative-marking rule.</p></div><div><b>۰۳ / یادگیری</b><p>Correct answer, educational reasoning and an explanation for each incorrect option.</p></div></div>
+      <div class="content-policy"><b>Current Content Scope</b><p>This release covers Civil Engineering only, across Design, Supervision and Execution. The current bank contains a limited set of original practice questions; it is not a comprehensive archive of past examinations or all National Building Regulations topics. For an official examination, verify references, editions, amendments, question count, duration and negative marking against the relevant official notice.</p></div>
+      <p class="disclaimer">This is an independent educational tool and is not affiliated with or endorsed by the Building Engineering Organization. Current questions are original educational examples, not official past-exam questions. Before professional use, check the applicable editions of national regulations, standards and official examination notices. Exam-attempt counts and guidance settings are stored locally in this browser.</p>
     </section>
   </main>
   <div class="confirm-overlay hidden" id="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
