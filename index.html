@@ -8,7 +8,7 @@
   <title>CEE | Civil Engineering Professional Examination</title>
   <meta name="application-name" content="CEE Civil Engineering Exam">
   <meta name="robots" content="index,follow">
-  <meta property="og:title" content="CEE | آزمون تخصصی عمران نظام مهندسی">
+  <meta property="og:title" content="CEE | آزمون تخصصی Civil Engineering نظام مهندسی">
   <meta property="og:description" content="Civil engineering examination practice across Design, Supervision and Execution.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,15 +35,15 @@
       <div class="hero-copy">
         <span class="eyebrow">ENGINEERING EXAM PREPARATION</span>
         <h1>Prepare for the examination<br><em>with structured practice and realistic timing.</em></h1>
-        <p>محیط تخصصی تمرین و شبیه‌سازی آزمون نظام مهندسی عمران در سه صلاحیت محاسبات، نظارت و اجرا؛ با بانک موضوعی، آزمون زمان‌دار، گزارش عملکرد و پاسخ‌نامه آموزشی مرحله‌ای.</p>
-        <div class="hero-actions"><a class="btn primary" href="#start">شروع آزمون آزمایشی <span>←</span></a><a class="btn ghost" href="#practice">Topic-Based Practice</a><a class="btn ghost" href="guide.html">Formula Guide & Worked Solutions</a><a class="btn ghost" href="advanced-methodology.html">Advanced Methodology</a><a class="btn ghost" href="calculators.html">Specialist Calculators</a><a class="btn ghost" href="resources.html">Resources & Exam Archive</a><a class="btn ghost" href="worked-examples.html">مثال‌های حل‌شده گام‌به‌گام، فلوچارت، منابع و محاسبات تعاملی</a></div>
-        <div class="hero-meta"><span>● آزمون زمان‌دار دقیق</span><span>● یک سؤال در هر صفحه</span><span>● آموزش مرحله‌ای تا آزمون دهم</span></div>
+        <p>A specialist practice and simulation environment for Civil Engineering professional examinations across Design, Supervision and Execution, with topic-based questions, timed tests, performance reports and step-by-step learning feedback.</p>
+        <div class="hero-actions"><a class="btn primary" href="#start">شروع آزمون آزمایشی <span>←</span></a><a class="btn ghost" href="#practice">Topic-Based Practice</a><a class="btn ghost" href="guide.html">Formula Guide & Worked Solutions</a><a class="btn ghost" href="advanced-methodology.html">Advanced Methodology</a><a class="btn ghost" href="calculators.html">Specialist Calculators</a><a class="btn ghost" href="resources.html">Resources & Exam Archive</a><a class="btn ghost" href="worked-examples.html">مثال‌های حل‌شده گام‌به‌گام، فلوچارت، منابع و Design تعاملی</a></div>
+        <div class="hero-meta"><span>● Timed examination</span><span>● One question per page</span><span>● Progressive practice through test 10</span></div>
       </div>
       <div class="hero-panel">
-        <div class="panel-top"><span>EXAM SIMULATOR</span><span class="live-dot">آماده اجرا</span></div>
-        <div class="mock-clock">02:30:00</div><div class="clock-label">زمان نمونه قابل تنظیم</div>
-        <div class="mock-stats"><div><b>۴</b><small>گزینه برای هر پرسش</small></div><div><b>∞</b><small>قابلیت توسعه بانک</small></div></div>
-        <div class="progress-track"><span></span></div><small class="panel-foot">پاسخ‌نامه تشریحی پس از پایان آزمون</small>
+        <div class="panel-top"><span>EXAM SIMULATOR</span><span class="live-dot">Ready to run</span></div>
+        <div class="mock-clock">02:30:00</div><div class="clock-label">Configurable practice duration</div>
+        <div class="mock-stats"><div><b>۴</b><small>Options for each question</small></div><div><b>∞</b><small>Expandable question bank</small></div></div>
+        <div class="progress-track"><span></span></div><small class="panel-foot">Detailed answer review after submission</small>
       </div>
     </section>
 
@@ -51,16 +51,16 @@
       <div class="section-heading"><div><span class="eyebrow">START A SESSION</span><h2>Exam Setup</h2></div><span class="section-note">Configure your examination session</span></div>
       <div class="setup-card">
         <div class="form-grid">
-          <label>Examination discipline<select id="discipline"><option value="civil">عمران</option></select></label>
-          <label>Track<select id="qualification"><option value="calculation">محاسبات</option><option value="supervision">نظارت</option><option value="execution">اجرا</option></select></label>
+          <label>Examination discipline<select id="discipline"><option value="civil">Civil Engineering</option></select></label>
+          <label>Track<select id="qualification"><option value="calculation">Design</option><option value="supervision">Supervision</option><option value="execution">Execution</option></select></label>
           <label>Subject / Topic<select id="topic"><option value="all">All available topics</option></select></label>
-          <label>Number of questions<select id="question-count"><option value="all">All available questions</option><option value="3">۳ پرسش</option><option value="5">۵ پرسش</option></select></label>
-          <label>مدت آزمون (دقیقه)<input id="duration" type="number" min="1" max="300" value="25"></label>
+          <label>Number of questions<select id="question-count"><option value="all">All available questions</option><option value="3">3 questions</option><option value="5">5 questions</option></select></label>
+          <label>Duration (minutes)<input id="duration" type="number" min="1" max="300" value="25"></label>
           <label>Negative marking<select id="penalty"><option value="0">No negative marking</option><option value="0.333333">یک‌سوم نمره سؤال</option><option value="0.25">یک‌چهارم نمره سؤال</option></select></label>
         </div>
         <div class="setup-bottom"><p>Verify duration and negative-marking rules against the official notice for the relevant examination session; formats may change.</p><button class="btn primary" id="start-exam">ساخت جلسه آزمون <span>←</span></button></div>
         <p class="form-error" id="setup-error" role="alert"></p>
-        <div class="bank-overview" id="bank-overview"><div class="bank-overview-head"><div><span class="eyebrow">LIVE QUESTION BANK</span><h3>Current Question Bank Status</h3></div><span class="bank-status">محتوای تألیفی و آموزشی</span></div><div class="bank-metrics"><div><b id="bank-total">—</b><small>Unique questions</small></div><div><b id="bank-calculation">—</b><small>Available for Design</small></div><div><b id="bank-supervision">—</b><small>Available for Supervision</small></div><div><b id="bank-execution">—</b><small>Available for Execution</small></div></div><p id="bank-note">آمار پس از بارگذاری فایل بانک به‌روزرسانی می‌شود.</p></div>
+        <div class="bank-overview" id="bank-overview"><div class="bank-overview-head"><div><span class="eyebrow">LIVE QUESTION BANK</span><h3>Current Question Bank Status</h3></div><span class="bank-status">Original educational content</span></div><div class="bank-metrics"><div><b id="bank-total">—</b><small>Unique questions</small></div><div><b id="bank-calculation">—</b><small>Available for Design</small></div><div><b id="bank-supervision">—</b><small>Available for Supervision</small></div><div><b id="bank-execution">—</b><small>Available for Execution</small></div></div><p id="bank-note">Statistics update after the question bank is loaded.</p></div>
       </div>
     </section>
 
@@ -68,30 +68,30 @@
       <div class="exam-toolbar"><div><span class="eyebrow">EXAM IN PROGRESS</span><h2 id="exam-title">Mock Exam</h2></div><div class="timer-wrap"><small>Time Remaining</small><strong id="timer">25:00</strong></div></div>
       <div class="exam-layout single-page">
         <article class="question-card">
-          <div class="question-meta"><span id="question-topic">مبحث</span><span id="question-index">پرسش ۱ از ۱۰</span></div><div class="question-progress"><span id="progress-fill"></span></div>
+          <div class="question-meta"><span id="question-topic">Topic</span><span id="question-index">Question 1 of 10</span></div><div class="question-progress"><span id="progress-fill"></span></div>
           <h3 id="question-text"></h3>
           <div id="question-figure" class="question-figure hidden"></div>
-          <div id="options" class="options"></div><div class="exam-utility"><button class="btn ghost" id="flag-question" type="button">☆ علامت‌گذاری برای مرور</button><span id="answer-progress" class="answer-progress">پاسخ‌داده‌شده: ۰</span></div><div id="question-map" class="question-map" aria-label="پاسخ‌برگ سؤال‌ها"></div><div id="question-support" class="question-support hidden"></div>
-          <div class="question-controls"><button class="btn ghost" id="prev-question">Previous</button><span class="page-note">هر صفحه فقط یک سؤال</span><button class="btn primary" id="next-question">بعدی <span>←</span></button></div>
+          <div id="options" class="options"></div><div class="exam-utility"><button class="btn ghost" id="flag-question" type="button">☆ علامت‌گذاری برای مرور</button><span id="answer-progress" class="answer-progress">Answered: 0</span></div><div id="question-map" class="question-map" aria-label="پاسخ‌برگ سؤال‌ها"></div><div id="question-support" class="question-support hidden"></div>
+          <div class="question-controls"><button class="btn ghost" id="prev-question">Previous</button><span class="page-note">One question per page</span><button class="btn primary" id="next-question">بعدی <span>←</span></button></div>
         </article>
       </div>
     </section>
 
     <section class="results hidden" id="results">
       <div class="results-head"><span class="eyebrow">SESSION REPORT</span><h2>Exam Performance Report</h2><p id="result-summary"></p></div>
-      <div class="score-grid"><div class="score-main"><small>Final Score</small><strong id="score-percent">۰٪</strong><span id="score-label">Exam Result</span></div><div><small>Correct</small><b id="correct-count">۰</b></div><div><small>Incorrect</small><b id="wrong-count">۰</b></div><div><small>Unanswered</small><b id="blank-count">۰</b></div></div>
+      <div class="score-grid"><div class="score-main"><small>Final Score</small><strong id="score-percent">0%</strong><span id="score-label">Exam Result</span></div><div><small>Correct</small><b id="correct-count">۰</b></div><div><small>Incorrect</small><b id="wrong-count">۰</b></div><div><small>Unanswered</small><b id="blank-count">۰</b></div></div>
       <div class="results-actions"><button class="btn primary" id="review-all">View Detailed Solutions</button><button class="btn ghost" id="print-report">Print / Save Report</button><button class="btn ghost" id="new-exam">New Exam</button></div><div class="report-analytics" id="report-analytics"></div>
       <div class="attempt-guidance" id="attempt-guidance"></div><div id="review-list" class="review-list"></div>
     </section>
 
     <section class="section" id="practice">
-      <div class="section-heading"><div><span class="eyebrow">TOPIC-BASED PRACTICE</span><h2>Topic-Based Practice</h2></div><span class="section-note">عمران · محاسبات، نظارت و اجرا</span></div>
+      <div class="section-heading"><div><span class="eyebrow">TOPIC-BASED PRACTICE</span><h2>Topic-Based Practice</h2></div><span class="section-note">Civil Engineering · Design، Supervision و Execution</span></div>
       <div class="practice-grid" id="topic-cards"></div>
     </section>
 
-    <section class="section about" id="about"><div class="guide-promo"><div><span class="eyebrow">ENGINEERING REFERENCE</span><h2>از فرمول تا تصمیم مهندسی</h2><p>راهنمای مستقل شامل مبانی، روابط، مثال عددی مرحله‌ای، کنترل واحد، شماتیک و فلوچارت حل مسئله.</p></div><a class="btn primary" href="guide.html">مطالعه راهنمای علمی CEE ←</a></div>
-      <span class="eyebrow">HOW IT WORKS</span><h2>تمرین شبیه آزمون، تحلیل فراتر از نمره</h2>
-      <div class="about-grid"><div><b>۰۱ / شبیه‌سازی</b><p>زمان‌سنج، پاسخ‌برگ، جابه‌جایی بین پرسش‌ها و امکان علامت‌گذاری برای بازبینی.</p></div><div><b>۰۲ / تصحیح</b><p>Correct, incorrect and unanswered counts with the selected negative-marking rule.</p></div><div><b>۰۳ / یادگیری</b><p>Correct answer, educational reasoning and an explanation for each incorrect option.</p></div></div>
+    <section class="section about" id="about"><div class="guide-promo"><div><span class="eyebrow">ENGINEERING REFERENCE</span><h2>From Equations to Engineering Decisions</h2><p>A standalone guide to fundamentals, equations, worked numerical examples, unit checks, schematics and problem-solving flowcharts.</p></div><a class="btn primary" href="guide.html">Explore the CEE Technical Guide →</a></div>
+      <span class="eyebrow">HOW IT WORKS</span><h2>Exam-like practice with learning beyond the score</h2>
+      <div class="about-grid"><div><b>01 / Simulation</b><p>Timer, question navigator, flexible navigation and review flags.</p></div><div><b>02 / Marking</b><p>Correct, incorrect and unanswered counts with the selected negative-marking rule.</p></div><div><b>03 / Learning</b><p>Correct answer, educational reasoning and an explanation for each incorrect option.</p></div></div>
       <div class="content-policy"><b>Current Content Scope</b><p>This release covers Civil Engineering only, across Design, Supervision and Execution. The current bank contains a limited set of original practice questions; it is not a comprehensive archive of past examinations or all National Building Regulations topics. For an official examination, verify references, editions, amendments, question count, duration and negative marking against the relevant official notice.</p></div>
       <p class="disclaimer">This is an independent educational tool and is not affiliated with or endorsed by the Building Engineering Organization. Current questions are original educational examples, not official past-exam questions. Before professional use, check the applicable editions of national regulations, standards and official examination notices. Exam-attempt counts and guidance settings are stored locally in this browser.</p>
     </section>
