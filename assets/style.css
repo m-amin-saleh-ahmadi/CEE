@@ -158,3 +158,18 @@
 .exam-calc-field small{font-size:10px;color:#607488}
 .review-item .engineering-tool-card{margin-top:8px}
 @media(min-width:900px){.engineering-tool-list{grid-template-columns:1fr 1fr}.engineering-tool-card[open]{grid-column:1/-1}}
+
+
+/* CEE visual refinement — engineering education and worked-example library */
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #d5e0e8;box-shadow:0 18px 48px #10263f18}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,38,63,.97),rgba(16,38,63,.86) 58%,rgba(16,38,63,.66)),url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=85") center/cover}
+.hero h1,.hero p,.hero .eyebrow{color:#fff!important}
+.hero p{opacity:.9}
+:where(.exam-card,.question-card,.engineering-tool-card,.discipline,.panel,.stat){border-radius:14px;box-shadow:0 8px 26px rgba(16,38,63,.07);transition:transform .2s,border-color .2s,box-shadow .2s}
+:where(.exam-card,.question-card,.engineering-tool-card,.discipline):hover{transform:translateY(-2px);border-color:#1b9b8a}
+:where(.formula,.exam-calc-diagram,pre){overflow-x:auto;max-width:100%}
+:where(table){border-collapse:separate;border-spacing:0}
+:where(th){position:sticky;top:0;z-index:1}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid #1b9b8a;outline-offset:3px}
+@media(max-width:760px){.hero{padding:26px 18px!important;grid-template-columns:1fr!important;gap:18px!important}.hero h1{font-size:clamp(28px,8vw,40px)!important}.grid,.grid2,.grid3,.twocol{grid-template-columns:1fr!important}.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:12px 16px}.topbar nav{gap:10px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
