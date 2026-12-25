@@ -219,9 +219,9 @@ function renderAnalytics(){
 
 function renderReview(){
  const attempt=session.attemptNumber;
- const fullUnlocked=attempt>=3;
- const guidanceLevel=attempt===1?3:attempt===2?7:9;
- $("attempt-guidance").innerHTML='<div class="guidance-head"><span class="eyebrow">PROGRESSIVE LEARNING</span><h3>'+(fullUnlocked?'Full worked solutions unlocked':'Learning guidance — stage '+attempt+' of 3')+'</h3><p>'+(fullUnlocked?'From this attempt onward, complete worked solutions for all questions—including option analysis, calculations and references—are available.':'At this stage, solve each problem using progressive hints, formulas and a similar worked example. Final answers and complete solutions unlock after the third examination attempt for this qualification.')+'</p><div class="attempt-track"><span style="width:'+Math.min(100,attempt/3*100)+'%"></span></div><div class="unlock-milestones"><span class="'+(attempt>=1?'active':'')+'">Attempt 1: Identify the problem and clues</span><span class="'+(attempt>=2?'active':'')+'">Attempt 2: Formula and example</span><span class="'+(fullUnlocked?'active':'')+'">Attempt 3: Full solution</span></div></div>';
+ const fullUnlocked=attempt>=10;
+ const guidanceLevel=attempt===1?2:attempt===2?5:9;
+ $("attempt-guidance").innerHTML='<div class="guidance-head"><span class="eyebrow">PROGRESSIVE LEARNING</span><h3>'+(fullUnlocked?'Full worked solutions unlocked':'Learning guidance — attempt '+attempt+' of 10')+'</h3><p>'+(fullUnlocked?'From this attempt onward, complete worked solutions for all questions—including option analysis, calculations, unit checks, references and engineering schematics—are available.':'Progressive hints, formulas and similar worked examples are provided during the first nine completed attempts. Complete worked solutions, final answers and analysis of every option unlock on attempt 10 for this qualification.')+'</p><div class="attempt-track"><span style="width:'+Math.min(100,attempt/10*100)+'%"></span></div><div class="unlock-milestones"><span class="'+(attempt>=1?'active':'')+'">Attempt 1: Identify the problem and clues</span><span class="'+(attempt>=2?'active':'')+'">Attempt 2: Formula and similar example</span><span class="'+(attempt>=3?'active':'')+'">Attempts 3–9: Extended guidance</span><span class="'+(fullUnlocked?'active':'')+'">Attempt 10: Full worked solution</span></div></div>';
  $("review-list").innerHTML=session.questions.map((q,i)=>{
   const chosen=session.answers[q.id],status=chosen===undefined?"Unanswered":chosen===q.answer?"Correct":"Incorrect";
   const cls=chosen===undefined?"status-blank":chosen===q.answer?"status-correct":"status-wrong";
@@ -233,11 +233,11 @@ function renderReview(){
 }
 function renderGuidedSupport(q,attempt,guidanceLevel,guide){
  const d=q.deepSolution||{};
- const formulas=(d.formulas||[]).slice(0,attempt===1?1:(d.formulas||[]).length).map(x=>'<div class="formula-row"><b>'+escapeHtml(x.label)+'</b><code>'+escapeHtml(x.value)+'</code><p>'+escapeHtml(x.note||"")+'</p></div>').join("");
- const stages=(d.steps||[]).slice(0,attempt===1?2:Math.min(4,(d.steps||[]).length)).map((x,i)=>'<li><b>'+escapeHtml(x.title)+'</b><p>'+escapeHtml(x.detail)+'</p></li>').join("");
+ const formulas=(d.formulas||[]).slice(0,attempt===1?1:attempt===2?Math.min(2,(d.formulas||[]).length):(d.formulas||[]).length).map(x=>'<div class="formula-row"><b>'+escapeHtml(x.label)+'</b><code>'+escapeHtml(x.value)+'</code><p>'+escapeHtml(x.note||"")+'</p></div>').join("");
+ const stages=(d.steps||[]).slice(0,attempt===1?2:attempt===2?Math.min(3,(d.steps||[]).length):Math.min(4,(d.steps||[]).length)).map((x,i)=>'<li><b>'+escapeHtml(x.title)+'</b><p>'+escapeHtml(x.detail)+'</p></li>').join("");
  const example=attempt>=2&&d.guidedExample?'<h4>Similar worked example with different data</h4><p>'+escapeHtml(d.guidedExample)+'</p>':'';
  const ref=sourceLinksMarkup(q);
- return '<section class="guided-support"><span class="unlock-label">Progressive guidance · final answer withheld</span><h4>1. Identify the solution method and key equations</h4>'+formulas+'<h4>2. Recommended solution path</h4><ol class="solution-steps">'+stages+'</ol>'+example+'<h4>References and further reading</h4>'+ref+'<p class="technical-caution">'+(attempt===1?'In attempt 2, additional hints, a set of equations and a similar numerical example will be shown.':'In attempt 3, the complete solution, substitution of original values, correct answer and analysis of all options will be unlocked.')+'</p></section>';
+ return '<section class="guided-support"><span class="unlock-label">Progressive guidance · final answer withheld</span><h4>1. Identify the solution method and key equations</h4>'+formulas+'<h4>2. Recommended solution path</h4><ol class="solution-steps">'+stages+'</ol>'+example+'<h4>References and further reading</h4>'+ref+'<p class="technical-caution">'+(attempt===1?'In attempt 2, additional hints, a set of equations and a similar numerical example will be shown.':'Complete worked solutions, original-value substitution, the correct answer and analysis of all options unlock after 10 completed attempts for this qualification.')+'</p></section>';
 }
 function renderFullSolution(q){
  const d=q.deepSolution||{};
