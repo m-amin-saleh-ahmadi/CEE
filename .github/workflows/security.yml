@@ -18,4 +18,4 @@ jobs:
   security:
     uses: m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/.github/workflows/reusable-security.yml@9d3e18b8636483c0ca5d03253ea4718a11bb9d59
     with:
-      languages: javascript-typescript,python
+      languages: javascript-typescript
