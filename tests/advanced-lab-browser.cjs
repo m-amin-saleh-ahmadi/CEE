@@ -22,6 +22,14 @@ const assert = require('node:assert/strict');
     const calcText=await page.locator('#calcResult').innerText();
     assert.ok(!calcText.includes('Input error'),'Calculator rejected valid demonstration inputs: '+calcText);
     await page.locator('#runTopsis').click();
+    await page.locator('#runAHP').click();
+    assert.match(await page.locator('#ahpResult').innerText(),/CR/);
+    await page.locator('#runEntropy').click();
+    assert.match(await page.locator('#entropyResult').innerText(),/Normalized weights/);
+    await page.locator('#runPareto').click();
+    assert.match(await page.locator('#paretoResult').innerText(),/non-dominated/);
+    await page.locator('#runVikor').click();
+    assert.equal(await page.locator('#vikorResult tbody tr').count(),3);
     assert.equal(await page.locator('#topsisResult tbody tr').count(),3);
     assert.ok(await page.locator('#mapView').count());
     if(await page.evaluate(()=>!!window.L)){
