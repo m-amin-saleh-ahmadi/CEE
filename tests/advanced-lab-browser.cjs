@@ -14,11 +14,22 @@ const assert = require('node:assert/strict');
     assert.match(await page.locator('#loopOut').innerText(),/signed loop gain|Balancing polarity|Reinforcing polarity/i);
     await page.locator('#stockBtn').click();
     assert.match(await page.locator('#stockOut').innerText(),/125/);
-    await page.locator('#graphBtn').click();
+    await page.locator('#edges').fill('<img src=x onerror=alert(1)>-B;B-C');
+     await page.locator('#graphBtn').click();
+     assert.equal(await page.locator('#graphOut img').count(),0,'Network node labels must render as text');
     assert.equal(await page.locator('#graphOut table tr').count(),6);
    }else{
     await page.waitForSelector('#calcSelect');
     await page.locator('#runCalc').click();
+     // Currency label XSS regression: only AAL and NPV consume the custom label.
+     const calcOptions=await page.locator('#calcSelect option').evaluateAll(os=>os.map(o=>o.value));
+     const currencyCalc=calcOptions.includes('aal')?'aal':(calcOptions.includes('npv')?'npv':null);
+     if(currencyCalc){
+       await page.locator('#calcSelect').selectOption(currencyCalc);
+       await page.locator('#currency').fill('<img src=x onerror=alert(1)>');
+       await page.locator('#runCalc').click();
+       assert.equal(await page.locator('#calcResult img').count(),0,'User currency label must render as text');
+     }
     const calcText=await page.locator('#calcResult').innerText();
     assert.ok(!calcText.includes('Input error'),'Calculator rejected valid demonstration inputs: '+calcText);
     await page.locator('#runTopsis').click();
