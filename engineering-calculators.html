@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CEE · Civil Engineering Computational Suite: Structural mechanics · materials · hydraulics · engineering statistics. Transparent, unit-aware engineering screening calculators with formulas and references.">
+<title>CEE · Civil Engineering Computational Suite | Engineering Calculators</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#263b55;--text:#e8f0fa;--muted:#a9bbcf;--accent:#69c5c0;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#09111d,#102238);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header,main,footer{max-width:1180px;margin:auto;padding:22px}header{padding-top:38px}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;margin:.3rem 0}h2{font-size:1.25rem}p{color:var(--muted)}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.toolbar input{flex:1;min-width:220px}
+input{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#091524;color:var(--text);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:rgba(18,30,48,.94);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 30px #0002}
+.card h2{margin:0 0 6px}.id{font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+label{display:block;color:var(--muted);font-size:.82rem}label input{margin-top:5px}
+button{border:0;border-radius:9px;padding:10px 16px;background:var(--accent);color:#082026;font-weight:750;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.result{margin-top:13px;border-top:1px solid var(--line);padding-top:12px;min-height:84px}.value{font-size:1.35rem;font-weight:800;color:#b9f4dc}.formula{font-family:ui-monospace,monospace;color:#d7e6f5;background:#0a1625;padding:8px;border-radius:8px;overflow-wrap:anywhere}
+.note{font-size:.84rem}.error{color:#ffb1a8}.meta{font-size:.82rem;color:var(--muted)}.notice{border-left:3px solid var(--warn);padding:10px 14px;background:#1e2630;border-radius:8px}
+a{color:#9edbd8}footer{border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:560px){header,main,footer{padding:16px}.card{padding:14px}}
+</style></head>
+<body><header><div class="eyebrow">M.A.S.A. Engineering Intelligence · Scientific workbench</div>
+<h1>CEE · Civil Engineering Computational Suite</h1><p>Structural mechanics · materials · hydraulics · engineering statistics</p>
+<div class="toolbar"><input id="search" type="search" placeholder="Search calculators by name or ID…" aria-label="Search calculators"><span class="meta">12 interactive calculators · SI-first inputs where applicable</span></div>
+<div class="notice"><strong>Engineering-use notice.</strong> These are transparent screening and educational calculations, not a substitute for project-specific code checks, calibrated models, certified inspection, peer review or approval by the responsible professional. Confirm units, assumptions, boundary conditions and current jurisdictional requirements.</div>
+</header><main><section class="grid" id="grid" aria-live="polite"></section>
+<section class="card" style="margin-top:20px"><h2>Methodology, standards & technical references</h2><p>Use the current adopted edition and verify licensing/availability. A standard's citation here does not imply full implementation of every clause.</p><ul><li><a href="https://www.asce.org/publications-and-news/codes-and-standards" target="_blank" rel="noopener">ASCE Codes & Standards</a></li><li><a href="https://www.concrete.org/tools/318buildingcodeportal.aspx" target="_blank" rel="noopener">ACI Concrete Code Portal</a></li><li><a href="https://www.publications.usace.army.mil/USACE-Publications/Engineer-Manuals/" target="_blank" rel="noopener">USACE Engineer Manuals</a></li></ul>
+<p class="meta">Calculation engine: deterministic client-side methods. Each result displays its equation and limitations. No user inputs are transmitted to a server.</p></section></main>
+<footer><p>© 2026 · CEE · Civil Engineering Computational Suite · <a href="index.html">Return to site home</a></p></footer>
+<script src="assets/js/advanced-lab-engine.js"></script>
+<script>
+"use strict";
+const calculators=[{"id":"beam","title":"Simply supported beam maximum moment","fields":[["w","Uniform load (kN/m)",10],["L","Span (m)",6]]},{"id":"deflection","title":"Simply supported beam maximum deflection","fields":[["w","Uniform load (kN/m)",5],["L","Span (m)",5],["E","Elastic modulus (kN/m²)",200000000],["I","Second moment of area (m⁴)",0.00008]]},{"id":"concrete","title":"Rectangular concrete volume","fields":[["L","Length (m)",10],["b","Width (m)",0.3],["h","Depth (m)",0.5]]},{"id":"rebar","title":"Approximate reinforcing-bar mass per metre","fields":[["d","Nominal bar diameter (mm)",16]]},{"id":"manning","title":"Manning uniform-flow discharge","fields":[["n","Manning roughness n",0.03],["area","Flow area (m²)",4],["radius","Hydraulic radius (m)",0.8],["slope","Energy slope (m/m)",0.001]]},{"id":"rational","title":"Rational-method peak runoff","fields":[["runoff","Runoff coefficient C",0.65],["intensity","Rainfall intensity (mm/h)",60],["area","Catchment area (ha)",25]]},{"id":"npv","title":"Net present value and benefit–cost ratio","fields":[["cost","Initial cost",100000],["benefit","Annual benefit",25000],["rate","Discount rate (%)",8],["years","Analysis period (years)",10]]},{"id":"ci","title":"Mean and 95% confidence interval","fields":[["mean","Sample mean",10],["sd","Standard deviation",2],["n","Sample size n",30]]},{"id":"samplesize","title":"Sample size for estimating a mean","fields":[["z","Z critical value",1.96],["sd","Expected standard deviation σ",2],["error","Target margin of error E",0.5]]},{"id":"cv","title":"Coefficient of variation","fields":[["mean","Mean",10],["sd","Standard deviation",2]]},{"id":"poisson","title":"Poisson probability of ≥1 event","fields":[["rate","Annual event rate λ",0.1],["years","Time horizon (years)",10]]},{"id":"aal","title":"Average annualized loss (single-event screening)","fields":[["annualProbability","Annual probability (0–1)",0.02],["loss","Loss per event",1000000]]}];
+const grid=document.getElementById("grid");
+function render(list){
+ grid.innerHTML="";
+ list.forEach(c=>{
+  const card=document.createElement("article");card.className="card";card.dataset.search=(c.id+" "+c.title).toLowerCase();
+  const h=document.createElement("div");h.className="id";h.textContent=c.id;
+  const title=document.createElement("h2");title.textContent=c.title;
+  const form=document.createElement("form");form.noValidate=true;
+  const fields=document.createElement("div");fields.className="fields";
+  c.fields.forEach(([key,label,initial])=>{
+   const wrap=document.createElement("label");wrap.textContent=label;
+   const input=document.createElement("input");input.type="number";input.step="any";input.name=key;input.value=initial;input.required=true;input.setAttribute("aria-label",label);
+   wrap.appendChild(input);fields.appendChild(wrap);
+  });
+  const button=document.createElement("button");button.type="submit";button.textContent="Calculate";
+  const result=document.createElement("div");result.className="result";result.setAttribute("aria-live","polite");result.textContent="Enter values and calculate to display the result, governing equation and assumptions.";
+  form.append(fields,button,result);form.addEventListener("submit",e=>{
+   e.preventDefault();try{
+    if(!window.MASALabEngine)throw new Error("Calculation engine could not be loaded.");
+    const values=Object.fromEntries(new FormData(form).entries());
+    const r=window.MASALabEngine.calculate(c.id,values);
+    result.replaceChildren();
+    const v=document.createElement("div");v.className="value";
+    const main=Number(r.value);v.textContent=(Number.isFinite(main)?main.toLocaleString(undefined,{maximumFractionDigits:6}):String(r.value))+" "+(r.unit||"");
+    const f=document.createElement("div");f.className="formula";f.textContent=r.formula||"";
+    const n=document.createElement("p");n.className="note";n.textContent=r.notes||"";
+    result.append(v,f,n);
+    if(r.lower!==undefined&&r.upper!==undefined){const ci=document.createElement("p");ci.className="meta";ci.textContent="95% interval: "+r.lower.toFixed(5)+" to "+r.upper.toFixed(5);result.append(ci);}
+    if(r.theoretical!==undefined){const t=document.createElement("p");t.className="meta";t.textContent="Theoretical volume: "+r.theoretical.toFixed(3)+" L · Theoretical coverage: "+r.coverage.toFixed(2)+" m²/L";result.append(t);}
+    if(r.benefitCostRatio!==undefined&&r.benefitCostRatio!==null){const b=document.createElement("p");b.className="meta";b.textContent="Present-value benefit/cost ratio: "+r.benefitCostRatio.toFixed(4);result.append(b);}
+   }catch(err){result.textContent=err.message;result.classList.add("error");}
+  });
+  card.append(h,title,form);grid.append(card);
+ });
+}
+render(calculators);
+document.getElementById("search").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase();render(calculators.filter(c=>(c.id+" "+c.title).toLowerCase().includes(q)));
+});
+</script></body></html>
