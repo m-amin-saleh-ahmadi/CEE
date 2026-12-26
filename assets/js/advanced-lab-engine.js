@@ -57,5 +57,36 @@
     for(const line of lines.slice(1)){if(!line.trim())continue;const cells=line.split(",").map(x=>x.trim().replace(/^["']|["']$/g,""));const y=Number(cells[lat]),x=Number(cells[lon]);if(Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(y)<=90&&Math.abs(x)<=180){const p={};headers.forEach((h,i)=>p[h]=cells[i]??"");features.push({type:"Feature",geometry:{type:"Point",coordinates:[x,y]},properties:p});}}
     return {type:"FeatureCollection",features};
   }
-  const api={calculate,topsis,parseCsv,phi}; if(typeof module!=="undefined"&&module.exports) module.exports=api; root.MASALabEngine=api;
+  function ahpWeights(a){
+    if(!Array.isArray(a)||a.length<2||a.some(r=>!Array.isArray(r)||r.length!==a.length))throw new Error("AHP matrix must be square with at least two criteria");
+    const n=a.length;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=Number(a[i][j]);if(!Number.isFinite(x)||x<=0)throw new Error("AHP comparisons must be positive");if(Math.abs(x*Number(a[j][i])-1)>0.03)throw new Error("AHP matrix must be reciprocal (aᵢⱼ ≈ 1/aⱼᵢ)");}
+    const gm=a.map(r=>Math.pow(r.reduce((p,x)=>p*Number(x),1),1/n)),sum=gm.reduce((x,y)=>x+y,0),w=gm.map(x=>x/sum);
+    const aw=a.map(r=>r.reduce((s,x,j)=>s+Number(x)*w[j],0)),lambda=aw.reduce((s,x,i)=>s+x/w[i],0)/n,ci=n>1?(lambda-n)/(n-1):0,ri={1:0,2:0,3:.58,4:.90,5:1.12,6:1.24,7:1.32,8:1.41,9:1.45,10:1.49}[n]??1.49,cr=ri?ci/ri:0;
+    return {weights:w,lambdaMax:lambda,consistencyIndex:ci,consistencyRatio:cr,consistent:cr<=.1};
+  }
+  function entropyWeights(matrix,directions){
+    if(!Array.isArray(matrix)||matrix.length<2||!Array.isArray(matrix[0]))throw new Error("Entropy weighting needs a rectangular matrix");
+    const n=matrix[0].length,m=matrix.length;if(n<2||matrix.some(r=>r.length!==n||r.some(x=>!Number.isFinite(Number(x)))))throw new Error("Matrix must be rectangular and numeric");
+    if(directions.length!==n)throw new Error("Directions must match criteria");
+    const k=1/Math.log(m),d=[];
+    for(let j=0;j<n;j++){const col=matrix.map(r=>Number(r[j])),lo=Math.min(...col),hi=Math.max(...col),range=hi-lo;const norm=col.map(x=>range===0?0:(directions[j]==="cost"?(hi-x)/range:(x-lo)/range));const total=norm.reduce((a,b)=>a+b,0);const probs=total===0?norm.map(()=>1/m):norm.map(x=>x/total);const ent=-k*probs.reduce((s,p)=>s+(p>0?p*Math.log(p):0),0);d.push(Math.max(0,1-ent));}
+    const total=d.reduce((a,b)=>a+b,0);return total===0?d.map(()=>1/n):d.map(x=>x/total);
+  }
+  function paretoFront(matrix,directions){
+    if(!Array.isArray(matrix)||matrix.length<2||!Array.isArray(matrix[0]))throw new Error("Pareto analysis needs a matrix");
+    const n=matrix[0].length;if(directions.length!==n||matrix.some(r=>r.length!==n||r.some(x=>!Number.isFinite(Number(x)))))throw new Error("Matrix/directions mismatch");
+    const dominates=(a,b)=>{let strict=false;for(let j=0;j<n;j++){const x=Number(a[j]),y=Number(b[j]);if(directions[j]==="cost"?x>y:x<y)return false;if(x!==y)strict=true;}return strict;};
+    return matrix.map((_,i)=>i+1).filter(i=>!matrix.some((r,j)=>j!==i-1&&dominates(r,matrix[i-1])));
+  }
+  function vikor(matrix,weights,directions,v=.5){
+    if(!Array.isArray(matrix)||matrix.length<2||!Array.isArray(matrix[0]))throw new Error("VIKOR needs a decision matrix");
+    const m=matrix.length,n=matrix[0].length;if(weights.length!==n||directions.length!==n||matrix.some(r=>r.length!==n||r.some(x=>!Number.isFinite(Number(x)))))throw new Error("Matrix, weights and directions must match");
+    let w=weights.map(Number);if(w.some(x=>!Number.isFinite(x)||x<0)||w.reduce((a,b)=>a+b,0)<=0)throw new Error("Invalid weights");const ws=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/ws);v=Math.max(0,Math.min(1,Number(v)));
+    const best=[],worst=[];for(let j=0;j<n;j++){const c=matrix.map(r=>Number(r[j]));best[j]=directions[j]==="cost"?Math.min(...c):Math.max(...c);worst[j]=directions[j]==="cost"?Math.max(...c):Math.min(...c);}
+    const rows=matrix.map((r,i)=>{const gaps=r.map((x,j)=>best[j]===worst[j]?0:w[j]*(best[j]-Number(x))/(best[j]-worst[j])*(directions[j]==="cost"?-1:1));const S=gaps.reduce((a,b)=>a+b,0),R=Math.max(...gaps);return{alternative:i+1,S,R};});
+    const smin=Math.min(...rows.map(x=>x.S)),smax=Math.max(...rows.map(x=>x.S)),rmin=Math.min(...rows.map(x=>x.R)),rmax=Math.max(...rows.map(x=>x.R));
+    return rows.map(x=>({...x,Q:v*(smax===smin?0:(x.S-smin)/(smax-smin))+(1-v)*(rmax===rmin?0:(x.R-rmin)/(rmax-rmin))})).sort((a,b)=>a.Q-b.Q);
+  }
+  const api={calculate,topsis,parseCsv,phi,ahpWeights,entropyWeights,paretoFront,vikor}; if(typeof module!=="undefined"&&module.exports) module.exports=api; root.MASALabEngine=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
