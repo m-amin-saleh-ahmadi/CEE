@@ -46,3 +46,5 @@ test('VIKOR returns a complete ordered ranking',()=>{
  assert.equal(r.length,3);
  assert.ok(r[0].Q<=r[1].Q&&r[1].Q<=r[2].Q);
 });
+
+test('VIKOR outputs non-negative normalized regrets',()=>{const r=E.vikor([[9,2],[6,5],[7,4]],[.5,.5],['benefit','cost']);assert.ok(r.every(x=>x.S>=0&&x.R>=0&&x.Q>=0&&x.Q<=1));});
