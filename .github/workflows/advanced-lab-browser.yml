@@ -25,9 +25,9 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Serve static pages
         run: |
-          python3 -m http.server 4173 --directory ${{ vars.ADVANCED_LAB_SERVE_DIR || '.' }} > /tmp/advanced-lab-server.log 2>&1 &
+          python3 -m http.server 4173 --directory . > /tmp/advanced-lab-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break || sleep 1; done
       - name: Exercise calculators, TOPSIS and map import
         env:
-          PAGE_PATHS: ${{ "advanced-civil-lab.html" }}
+          PAGE_PATHS: 'advanced-civil-lab.html'
         run: node tests/advanced-lab-browser.cjs
