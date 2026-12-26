@@ -129,7 +129,10 @@ const QUESTION_TOOL_IDS={
  "CIV-003":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement","soilPhase","dryUnitWeight","seepage","slopeFS"],
  "CIV-004":["wc","concreteVolume","rebarMass","compressiveStrength","rebarRatio","rcFlexure"],
  "CIV-005":["euler","axial","bending","shearAverage","beamShear","principalStress","vonMises","torsion","rectSection","circleSection","hollowCircleSection","beamUDL","beamDeflection","steelTension"],
- "CIV-006":["circleSection","rectSection","triangle","trapezoid","unitConversion","probability","stoppingSight","horizontalCurve","surveyPolar","orifice","pumpPower","criticalDepth"]
+ "CIV-006":["circleSection","rectSection","triangle","trapezoid","unitConversion","probability","stoppingSight","horizontalCurve","surveyPolar","orifice","pumpPower","criticalDepth"],
+ "CIV-007":["wc","concreteVolume","rebarMass","compressiveStrength","rebarRatio","rcFlexure"],
+ "CIV-008":["euler","axial","bending","shearAverage","beamShear","principalStress","vonMises","torsion","rectSection","circleSection","hollowCircleSection","beamUDL","beamDeflection","steelTension"],
+ "CIV-009":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement","soilPhase","dryUnitWeight","seepage","slopeFS"]
 };
 function toolSourceMarkup(tool){
  return '<ul class="question-source-list">'+tool.sources.map(s=>'<li><a href="'+escapeHtml(s[1])+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s[0])+'</a></li>').join("")+'</ul>';
