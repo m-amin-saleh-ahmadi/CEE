@@ -1,0 +1,38 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ const paths=(process.env.PAGE_PATHS||'advanced-engineering-lab.html').split(',').filter(Boolean);
+ try{
+  for(const path of paths){
+   const page=await browser.newPage();
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const response=await page.goto('http://127.0.0.1:4173/'+path,{waitUntil:'domcontentloaded'});
+   assert.ok(response&&response.ok(),'Page did not load: '+path);
+   if(path.includes('advanced-systems-lab')){
+    await page.locator('#loop').click();
+    assert.match(await page.locator('#loopOut').innerText(),/signed loop gain|Balancing polarity|Reinforcing polarity/i);
+    await page.locator('#stockBtn').click();
+    assert.match(await page.locator('#stockOut').innerText(),/125/);
+    await page.locator('#graphBtn').click();
+    assert.equal(await page.locator('#graphOut table tr').count(),6);
+   }else{
+    await page.waitForSelector('#calcSelect');
+    await page.locator('#runCalc').click();
+    const calcText=await page.locator('#calcResult').innerText();
+    assert.ok(!calcText.includes('Input error'),'Calculator rejected valid demonstration inputs: '+calcText);
+    await page.locator('#runTopsis').click();
+    assert.equal(await page.locator('#topsisResult tbody tr').count(),3);
+    assert.ok(await page.locator('#mapView').count());
+    if(await page.evaluate(()=>!!window.L)){
+      const sample={type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:[13.4,52.5]},properties:{name:'Smoke test',tag:'safe text'}}]};
+      await page.locator('#spatialFile').setInputFiles({name:'sample.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(sample))});
+      await page.waitForFunction(()=>document.querySelector('#mapStatus')?.textContent.includes('Loaded 1 features'),null,{timeout:10000});
+    }
+   }
+   assert.deepEqual(errors,[],'Uncaught browser errors on '+path);
+   await page.close();
+   process.stdout.write('PASS '+path+'\n');
+  }
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1)});
