@@ -81,10 +81,12 @@
   }
   function vikor(matrix,weights,directions,v=.5){
     if(!Array.isArray(matrix)||matrix.length<2||!Array.isArray(matrix[0]))throw new Error("VIKOR needs a decision matrix");
-    const m=matrix.length,n=matrix[0].length;if(weights.length!==n||directions.length!==n||matrix.some(r=>r.length!==n||r.some(x=>!Number.isFinite(Number(x)))))throw new Error("Matrix, weights and directions must match");
-    let w=weights.map(Number);if(w.some(x=>!Number.isFinite(x)||x<0)||w.reduce((a,b)=>a+b,0)<=0)throw new Error("Invalid weights");const ws=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/ws);v=Math.max(0,Math.min(1,Number(v)));
+    const m=matrix.length,n=matrix[0].length;
+    if(weights.length!==n||directions.length!==n||matrix.some(r=>r.length!==n||r.some(x=>!Number.isFinite(Number(x)))))throw new Error("Matrix, weights and directions must match");
+    let w=weights.map(Number);if(w.some(x=>!Number.isFinite(x)||x<0)||w.reduce((a,b)=>a+b,0)<=0)throw new Error("Invalid weights");
+    const ws=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/ws);v=Math.max(0,Math.min(1,Number(v)));
     const best=[],worst=[];for(let j=0;j<n;j++){const c=matrix.map(r=>Number(r[j]));best[j]=directions[j]==="cost"?Math.min(...c):Math.max(...c);worst[j]=directions[j]==="cost"?Math.max(...c):Math.min(...c);}
-    const rows=matrix.map((r,i)=>{const gaps=r.map((x,j)=>best[j]===worst[j]?0:w[j]*(best[j]-Number(x))/(best[j]-worst[j])*(directions[j]==="cost"?-1:1));const S=gaps.reduce((a,b)=>a+b,0),R=Math.max(...gaps);return{alternative:i+1,S,R};});
+    const rows=matrix.map((r,i)=>{const gaps=r.map((x,j)=>{const range=Math.abs(best[j]-worst[j]);return range===0?0:w[j]*(directions[j]==="cost"?Number(x)-best[j]:best[j]-Number(x))/range;});return{alternative:i+1,S:gaps.reduce((a,b)=>a+b,0),R:Math.max(...gaps)};});
     const smin=Math.min(...rows.map(x=>x.S)),smax=Math.max(...rows.map(x=>x.S)),rmin=Math.min(...rows.map(x=>x.R)),rmax=Math.max(...rows.map(x=>x.R));
     return rows.map(x=>({...x,Q:v*(smax===smin?0:(x.S-smin)/(smax-smin))+(1-v)*(rmax===rmin?0:(x.R-rmin)/(rmax-rmin))})).sort((a,b)=>a.Q-b.Q);
   }
