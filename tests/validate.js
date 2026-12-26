@@ -84,12 +84,12 @@ for (const [fn,out,expected] of checks) {
 }
 console.log("CEE numerical benchmarks passed: 10 calculators checked against independent reference values.");
 
-const examTools = { "CIV-001":"axial", "CIV-002":"beam", "CIV-003":"consolidation", "CIV-004":"wc", "CIV-005":"euler", "CIV-006":"circle" };
+const examTools = { "CIV-001":"axial", "CIV-002":"beam", "CIV-003":"consolidation", "CIV-004":"wc", "CIV-005":"euler", "CIV-006":"circle", "CIV-007":"wc", "CIV-008":"euler", "CIV-009":"consolidation" };
 for (const q of questions) { if (!q.examCalculator || q.examCalculator.type !== examTools[q.id] || !q.examCalculator.method || !q.examCalculator.formula || !q.examCalculator.diagram || q.examCalculator.flow.length < 3 || q.examCalculator.inputs.length < 1) throw new Error("Missing question-specific calculator/method/flow/diagram: "+q.id); }
 for (const token of ["calculatorMarkup(q,suffix=", "runQuestionCalculator(toolId,suffix)", "ENGINEERING CALCULATION TOOLKIT", "exam-flow-node", "Pcr"]) if (!app.includes(token) && token!=="exam-flow-node") throw new Error("Missing contextual exam calculator feature: "+token);
 console.log("CEE question-specific engineering calculators passed for all question IDs, with method, formula, unit notes, flowcharts and schematics.");
 
-const expectedSources = {"CIV-001":2,"CIV-002":2,"CIV-003":2,"CIV-004":2,"CIV-005":2,"CIV-006":2};
+const expectedSources = {"CIV-001":2,"CIV-002":2,"CIV-003":2,"CIV-004":2,"CIV-005":2,"CIV-006":2,"CIV-007":2,"CIV-008":2,"CIV-009":2};
 for (const q of questions) {
  if (!q.sources || q.sources.length < expectedSources[q.id] || q.sources.some(s=>!/^https:\/\//.test(s.url)||!s.title||!s.relevance)) throw new Error("Missing linked, relevant references for "+q.id);
  if (!q.examCalculator || !q.examCalculator.inputs?.length || !q.examCalculator.flow?.length || !q.examCalculator.formula || !q.examCalculator.method) throw new Error("Missing per-question calculator for "+q.id);
@@ -112,7 +112,10 @@ const expectedToolCoverage = {
  "CIV-003":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement","soilPhase","dryUnitWeight","seepage","slopeFS"],
  "CIV-004":["wc","concreteVolume","rebarMass","compressiveStrength","rebarRatio","rcFlexure"],
  "CIV-005":["euler","axial","bending","shearAverage","beamShear","principalStress","vonMises","torsion","rectSection","circleSection","hollowCircleSection","beamUDL","beamDeflection","steelTension"],
- "CIV-006":["circleSection","rectSection","triangle","trapezoid","unitConversion","probability","stoppingSight","horizontalCurve","surveyPolar","orifice","pumpPower","criticalDepth"]
+ "CIV-006":["circleSection","rectSection","triangle","trapezoid","unitConversion","probability","stoppingSight","horizontalCurve","surveyPolar","orifice","pumpPower","criticalDepth"],
+ "CIV-007":["wc","concreteVolume","rebarMass","compressiveStrength","rebarRatio","rcFlexure"],
+ "CIV-008":["euler","axial","bending","shearAverage","beamShear","principalStress","vonMises","torsion","rectSection","circleSection","hollowCircleSection","beamUDL","beamDeflection","steelTension"],
+ "CIV-009":["effectiveStress","porePressure","consolidation","rankine","bearing","settlement","soilPhase","dryUnitWeight","seepage","slopeFS"]
 };
 for (const q of questions) {
  const ids=expectedToolCoverage[q.id];
