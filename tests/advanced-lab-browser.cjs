@@ -36,6 +36,16 @@ const assert = require('node:assert/strict');
       const sample={type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:[13.4,52.5]},properties:{name:'Smoke test',tag:'safe text'}}]};
       await page.locator('#spatialFile').setInputFiles({name:'sample.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(sample))});
       await page.waitForFunction(()=>document.querySelector('#mapStatus')?.textContent.includes('Loaded 1 features'),null,{timeout:10000});
+      if(await page.locator('#loadUSGS').count()){
+        const usgs={type:'FeatureCollection',metadata:{generated:1700000000000},features:[{type:'Feature',geometry:{type:'Point',coordinates:[-122.5,37.7,8]},properties:{mag:4.2,place:'Smoke test earthquake',time:1700000000000}}]};
+        await page.route('https://earthquake.usgs.gov/**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(usgs)}));
+        await page.locator('#loadUSGS').click();
+        await page.waitForFunction(()=>document.querySelector('#mapStatus')?.textContent.includes('USGS earthquake feed'));
+        const eonet={events:[{id:'EONET-TEST',title:'Smoke test event',categories:[{title:'Wildfires'}],sources:[{id:'TEST'}],link:'https://eonet.gsfc.nasa.gov/',geometry:[{date:'2026-01-01',type:'Point',coordinates:[12,50]}]}]};
+        await page.route('https://eonet.gsfc.nasa.gov/api/v3/events**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(eonet)}));
+        await page.locator('#loadEONET').click();
+        await page.waitForFunction(()=>document.querySelector('#mapStatus')?.textContent.includes('NASA EONET v3'));
+      }
     }
    }
    assert.deepEqual(errors,[],'Uncaught browser errors on '+path);
