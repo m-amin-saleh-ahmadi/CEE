@@ -27,3 +27,22 @@ test('invalid inputs fail closed',()=>{
  assert.throws(()=>E.calculate('wft',{dft:100,vs:120}));
  assert.throws(()=>E.topsis([[1,2],[3,4]],[0,0],['benefit','cost']));
 });
+test('AHP reciprocal matrix returns weights and consistency ratio',()=>{
+ const r=E.ahpWeights([[1,2],[0.5,1]]);
+ assert.ok(Math.abs(r.weights[0]-2/3)<1e-8);
+ assert.equal(r.consistencyRatio,0);
+ assert.equal(r.consistent,true);
+});
+test('Entropy weights are normalized',()=>{
+ const w=E.entropyWeights([[1,3],[2,2],[3,1]],['benefit','benefit']);
+ assert.ok(Math.abs(w.reduce((a,b)=>a+b,0)-1)<1e-10);
+ assert.ok(w.every(x=>x>=0));
+});
+test('Pareto front excludes dominated alternatives',()=>{
+ assert.deepEqual(E.paretoFront([[9,4],[8,5],[6,7]],['benefit','cost']),[1]);
+});
+test('VIKOR returns a complete ordered ranking',()=>{
+ const r=E.vikor([[9,2],[6,5],[7,4]],[.5,.5],['benefit','cost']);
+ assert.equal(r.length,3);
+ assert.ok(r[0].Q<=r[1].Q&&r[1].Q<=r[2].Q);
+});
