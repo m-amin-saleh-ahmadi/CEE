@@ -168,6 +168,6 @@ for (const expected of ["Mmax = 81.00", "54.00 kN", "1.79 mm"]) if (!workedResul
 console.log("CEE worked-examples page passed: beam reactions, maximum moment and deflection match the independent worked example.");
 
 
-for (const token of ['masa-cee-share','masa:result-ready','source_site: "cee"','topic_performance:topicSummary','negative_marking_per_wrong']) {
+for (const token of ['masa-cee-share','masa:result-ready','source_site:"cee"','topic_performance:topicSummary','negative_marking_per_wrong']) {
   if (!app.includes(token)) throw new Error("Missing CEE federation exchange feature: " + token);
 }
