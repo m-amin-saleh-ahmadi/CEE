@@ -208,7 +208,26 @@ function finishExam(auto=false){
  $("correct-count").textContent=correct;$("wrong-count").textContent=wrong;$("blank-count").textContent=blank;
  $("score-label").textContent=percent>=50?"Acceptable performance":"Further review and practice recommended";
  $("result-summary").textContent=(auto?"Time limit reached. ":"")+"Qualification: "+qualificationNames[session.qualification]+" · Attempt: "+session.attemptNumber+" of 10 · Time used: "+formatTime(elapsed);
- renderReview();renderAnalytics();$("results").scrollIntoView({behavior:"smooth"});
+ renderReview();renderAnalytics();
+ const shareButton=document.createElement("button");
+ shareButton.type="button";shareButton.id="masa-cee-share";shareButton.className="btn primary";
+ shareButton.textContent="Prepare exam report for local M.A.S.A. network sharing";
+ shareButton.style.margin="12px 0";
+ shareButton.addEventListener("click",()=>{
+  const topicSummary={};
+  session.questions.forEach(q=>{const row=topicSummary[q.topic]||(topicSummary[q.topic]={questions:0,correct:0,incorrect:0,blank:0});row.questions++;const answer=session.answers[q.id];if(answer===undefined)row.blank++;else if(answer===q.answer)row.correct++;else row.incorrect++;});
+  window.dispatchEvent(new CustomEvent("masa:result-ready",{detail:{
+   record_id:"cee-"+session.qualification+"-"+session.attemptNumber+"-"+Date.now(),source_site:"cee",
+   units:{score:"percent",time:"second",question_count:"count"},
+   method:"CEE local mock-examination scoring and topic performance analysis",
+   assumptions:["This is an independent educational mock examination, not an official examination result","The question bank and qualification settings may not represent the current official exam format","Performance is based only on the current session and the available question sample"],
+   data:{qualification:qualificationNames[session.qualification],attempt:session.attemptNumber,elapsed_seconds:session.elapsed,question_count:session.questions.length,correct,incorrect:wrong,unanswered:blank,negative_marking_per_wrong:session.penalty,net_score:raw,score_percent:Number(percent.toFixed(2)),topic_performance:topicSummary},
+   provenance:{sources:[{uri:location.href,id:"cee-local-question-bank"}]},validation_status:"pending"
+  }}));
+  shareButton.textContent="Prepared — confirm sharing in the M.A.S.A. exchange panel";
+ });
+ const resultsNode=$("results");resultsNode.prepend(shareButton);
+ $("results").scrollIntoView({behavior:"smooth"});
 }
 function formatTime(total){return Math.floor(total/60)+" min "+(total%60)+" sec";}
 function renderAnalytics(){
