@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "node_id": "cee",
+  "kind": "specialist-site",
+  "repository": "m-amin-saleh-ahmadi/CEE",
+  "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+  "parent": "applied-domain",
+  "domain": "applied-engineering-and-professional-practice",
+  "scope": "Iranian Building Engineering professional examination learning for civil engineering design, supervision and execution tracks.",
+  "non_scope": [
+    "Official or exhaustive archive of examination papers unless verified",
+    "Professional engineering approval",
+    "QC project inspection database"
+  ],
+  "capabilities": [
+    "timed mock examinations",
+    "question bank and topic practice",
+    "per-option explanations",
+    "formula and equation reference",
+    "engineering calculators",
+    "advanced methodology and worked examples",
+    "attempt analytics and learning feedback"
+  ],
+  "children": [
+    "design-calculations",
+    "supervision",
+    "execution",
+    "question-bank",
+    "timed-exams",
+    "worked-solutions",
+    "equations-and-methodology",
+    "engineering-calculators"
+  ],
+  "inputs": [
+    "verified regulation editions and clauses",
+    "authored practice questions",
+    "engineering equations with assumptions",
+    "reviewed technical references",
+    "learner attempt data stored locally"
+  ],
+  "outputs": [
+    "exam reports",
+    "topic-level learning diagnostics",
+    "worked solutions",
+    "formula references",
+    "educational calculator results"
+  ],
+  "lateral_routes": [
+    {
+      "target": "rd",
+      "rationale": "civil engineering methods and research explanations",
+      "mode": "curated-reference-or-reviewed-handoff"
+    },
+    {
+      "target": "qc",
+      "rationale": "generalised materials and inspection concepts",
+      "mode": "curated-reference-or-reviewed-handoff"
+    },
+    {
+      "target": "risk",
+      "rationale": "risk and systems-thinking educational examples",
+      "mode": "curated-reference-or-reviewed-handoff"
+    },
+    {
+      "target": "mhrp",
+      "rationale": "DRR and resilience learning context",
+      "mode": "curated-reference-or-reviewed-handoff"
+    }
+  ],
+  "flow_roles": {
+    "inbound": [
+      "curated educational material",
+      "verified standards references",
+      "authored practice questions"
+    ],
+    "outbound": [
+      "learning reports",
+      "worked examples",
+      "topic coverage feedback"
+    ],
+    "feedback": [
+      "validation findings",
+      "method or source corrections",
+      "versioned review outcomes"
+    ]
+  },
+  "governance": {
+    "deployment": "independent GitHub Pages workflow",
+    "shared_navigation": "discovery-only",
+    "cross_site_writes": "not enabled by navigation",
+    "secrets": "never commit credentials or tokens",
+    "approval": "required for public or social publication"
+  },
+  "validation": {
+    "status": "describe-per-module",
+    "scientific_validation": "must be documented per method; repository structure tests are not scientific validation"
+  }
+}

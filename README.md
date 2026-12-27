@@ -71,3 +71,10 @@
 - ورودی‌های عددی با واحد صریح، کنترل مقادیر نامعتبر، نمایش خروجی و روابط حاکم، فرضیات و هشدار دامنه اعتبار.
 - محاسبات در مرورگر انجام می‌شوند و داده‌های ورودی به سرور ارسال نمی‌شوند.
 - این ماشین‌حساب‌ها ابزار آموزشی و کنترل مقدماتی‌اند؛ محاسبات طراحی باید با مدل کامل، ضوابط حاکم و بازبینی مستقل تأیید شوند.
+
+
+## Fractal federation node
+
+This repository is an autonomous specialist node in the M.A.S.A. fractal federation. Its machine-readable boundary and interfaces are documented in [`data/masa-node.json`](data/masa-node.json). The shared root architecture is [Fractal Federation Architecture](https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/blob/main/docs/FRACTAL_FEDERATION_ARCHITECTURE.md), with the [network flow model](https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/blob/main/data/fractal-flow-model.json).
+
+The node keeps its specialist scope, local calculations, tests and deployment independent. Shared navigation is discovery-only; data transfers require an explicit adapter or a reviewed, provenance-preserving hand-off. No navigation link grants write access or publication approval.
