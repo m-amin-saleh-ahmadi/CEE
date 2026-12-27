@@ -56,4 +56,5 @@ function addGeo(g){if(layer)map.removeLayer(layer);layer=L.geoJSON(g,{onEachFeat
 $('spatialFile').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;const t=await f.text();let g;if(/\.csv$/i.test(f.name))g=MASALabEngine.parseCsv(t);else{g=JSON.parse(t);if(g.type!=='FeatureCollection'&&g.type!=='Feature')throw new Error('Expected GeoJSON Feature or FeatureCollection')}addGeo(g)}catch(err){$('mapStatus').textContent='Import error: '+err.message}});
 $('clearLayer').addEventListener('click',()=>{if(layer)map.removeLayer(layer);layer=null;$('mapStatus').textContent='Imported layer cleared.'});
 $('sourceList').innerHTML=CFG.sources.map(s=>'<a class="source" href="'+s[1]+'" target="_blank" rel="noopener"><b>'+s[0]+'</b><small>Official / technical gateway ↗</small></a>').join('');
-</script></body></html>
+</script><script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-domain-explorer.js" defer></script>
+</body></html>
