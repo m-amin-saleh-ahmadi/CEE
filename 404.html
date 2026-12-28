@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0b1725">
+<meta name="description" content="The requested page was not found. Return to CEE or explore the M.A.S.A. engineering network.">
+<title>404 · CEE | M.A.S.A. Engineering Network</title>
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#102238;--line:#29465b;--text:#eaf2f8;--muted:#a9bdcc;--cyan:#72d4dc;--teal:#57c6b6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#1b3d52 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;grid-template-rows:auto 1fr auto}
+a{color:inherit}.network{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:#091726eF}.brand{font-weight:850;letter-spacing:.13em;color:var(--cyan);text-decoration:none}.links{display:flex;gap:7px;flex-wrap:wrap}.links a{font-size:12px;text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:#c9d9e5}.links a:hover,.links a[aria-current=page]{background:#17384b;border-color:#4b91a6;color:#fff}
+main{width:min(920px,calc(100% - 32px));margin:auto;padding:64px 0}.panel{border:1px solid #31546b;border-radius:20px;padding:clamp(24px,5vw,52px);background:linear-gradient(135deg,#112a40,#0e1e30);box-shadow:0 24px 80px #0004}.code{font:700 clamp(64px,12vw,112px)/1 ui-monospace,monospace;letter-spacing:-.08em;color:var(--cyan)}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.18em;color:var(--teal);text-transform:uppercase}.panel h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:16px 0 10px}.panel p{max-width:680px;color:var(--muted);margin:0 0 14px}.requested{overflow-wrap:anywhere;border:1px dashed #416178;background:#0a1a2a;border-radius:10px;padding:11px 14px;color:#c9d9e5;font:12px ui-monospace,monospace}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:750;border:1px solid #4d9fb0;background:#17465a;color:#effcff}.button.secondary{background:#102438;border-color:var(--line);color:#d5e2eb}.hint{font-size:12px!important;margin-top:20px!important}.foot{padding:18px;text-align:center;border-top:1px solid var(--line);color:#829aab;font-size:11px}
+:focus-visible{outline:3px solid #f0c46a;outline-offset:3px}
+@media(max-width:640px){.network{align-items:flex-start}.links{width:100%}.links a{padding:7px 9px}.panel{border-radius:14px}}
+</style>
+</head>
+<body>
+<header class="network">
+  <a class="brand" href="https://m-amin-saleh-ahmadi.github.io/" aria-label="M.A.S.A. Fractal Core">M.A.S.A. · FRACTAL</a>
+  <nav class="links" aria-label="M.A.S.A. specialist websites">
+      <a href="https://m-amin-saleh-ahmadi.github.io/">Fractal</a>
+      <a href="https://m-amin-saleh-ahmadi.github.io/R-D/">R&D</a>
+      <a href="https://m-amin-saleh-ahmadi.github.io/Risk/">Risk</a>
+      <a href="https://m-amin-saleh-ahmadi.github.io/QC/">QC</a>
+      <a href="https://m-amin-saleh-ahmadi.github.io/CEE/" aria-current="page">CEE</a>
+      <a href="https://m-amin-saleh-ahmadi.github.io/MHRP/">MHRP</a>
+      <a href="https://m-amin-saleh-ahmadi.github.io/network/tree.html">Network Tree</a>
+  </nav>
+</header>
+<main>
+  <section class="panel" aria-labelledby="title">
+    <div class="code" aria-hidden="true">404</div>
+    <div class="eyebrow">Civil Engineering Examination</div>
+    <h1 id="title">This page could not be found.</h1>
+    <p>Iranian civil engineering examination learning: design, supervision and execution.</p>
+    <p class="requested" id="requested-path">Requested path: loading…</p>
+    <div class="actions">
+      <a class="button" href="./">Return to CEE home</a>
+      <a class="button secondary" href="https://m-amin-saleh-ahmadi.github.io/sites.html">Explore all websites</a>
+      <a class="button secondary" href="https://m-amin-saleh-ahmadi.github.io/network/tree.html">Open network tree</a>
+      <button class="button secondary" type="button" id="back">Go back</button>
+    </div>
+    <p class="hint">The network is federated: each specialist site remains independent, while the central directory provides shared discovery and navigation. No automatic redirect is applied, so the original address remains visible for diagnosis.</p>
+  </section>
+</main>
+<footer class="foot">M.A.S.A. Engineering Intelligence · CEE · GitHub Pages</footer>
+<script>
+(function(){
+  var path=document.getElementById("requested-path");
+  if(path) path.textContent="Requested path: "+window.location.pathname+window.location.search;
+  var back=document.getElementById("back");
+  if(back) back.addEventListener("click",function(){
+    if(window.history.length>1) window.history.back();
+    else window.location.href="./";
+  });
+})();
+</script>
+</body>
+</html>
