@@ -26,7 +26,8 @@
       ],
       "physics": [
         "elasticity_1d",
-        "euler_bernoulli_beam_1d"
+        "euler_bernoulli_beam_1d",
+        "wave_equation_1d"
       ],
       "learning_mode": "hybrid-pinn-for-validated-physical-problems"
     },
@@ -49,7 +50,10 @@
         "regression",
         "reliability_analysis"
       ],
-      "physics": [],
+      "physics": [
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d"
+      ],
       "learning_mode": "statistical-until-constitutive-model-and-soil-data-are-specified"
     },
     {
@@ -78,7 +82,10 @@
   "physics_plugins": [
     "elasticity_1d",
     "euler_bernoulli_beam_1d",
-    "shallow_water_2d"
+    "shallow_water_2d",
+    "wave_equation_1d",
+    "terzaghi_consolidation_1d",
+    "darcy_seepage_2d"
   ],
   "governance": {
     "training_status": "framework-and-tests-only",
