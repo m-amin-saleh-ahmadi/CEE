@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "site_id": "cee",
+  "site_name": "CEE",
+  "role": "civil-engineering-examination-and-learning",
+  "modules": [
+    {
+      "id": "adaptive-exam",
+      "name": "Adaptive exam and learner diagnostics",
+      "statistical": [
+        "item_difficulty",
+        "item_discrimination",
+        "response_time_analysis",
+        "knowledge_mastery_estimation"
+      ],
+      "physics": [],
+      "learning_mode": "statistical"
+    },
+    {
+      "id": "structural-analysis",
+      "name": "Structural mechanics and analysis",
+      "statistical": [
+        "parameter_estimation",
+        "regression",
+        "uncertainty_analysis"
+      ],
+      "physics": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d"
+      ],
+      "learning_mode": "hybrid-pinn-for-validated-physical-problems"
+    },
+    {
+      "id": "hydraulics",
+      "name": "Hydraulics and open-channel engineering",
+      "statistical": [
+        "parameter_estimation",
+        "uncertainty_analysis"
+      ],
+      "physics": [
+        "shallow_water_2d"
+      ],
+      "learning_mode": "hybrid-pinn-when-data-and-boundaries-exist"
+    },
+    {
+      "id": "geotechnical",
+      "name": "Geotechnical engineering",
+      "statistical": [
+        "regression",
+        "reliability_analysis"
+      ],
+      "physics": [],
+      "learning_mode": "statistical-until-constitutive-model-and-soil-data-are-specified"
+    },
+    {
+      "id": "construction-execution",
+      "name": "Construction execution and quality",
+      "statistical": [
+        "process_control",
+        "forecasting",
+        "anomaly_detection"
+      ],
+      "physics": [],
+      "learning_mode": "statistical"
+    }
+  ],
+  "statistical_core": [
+    "ridge_regression",
+    "binary_logistic",
+    "regression_metrics",
+    "gaussian_nll",
+    "conformal_calibration",
+    "leakage_guard"
+  ],
+  "physics_plugins": [
+    "elasticity_1d",
+    "euler_bernoulli_beam_1d",
+    "shallow_water_2d"
+  ],
+  "governance": {
+    "training_status": "framework-and-tests-only",
+    "trained_weights": false,
+    "field_validated": false,
+    "automatic_promotion": false,
+    "server_side_event_bus": false
+  }
+}
