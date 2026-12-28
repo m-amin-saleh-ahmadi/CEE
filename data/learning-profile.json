@@ -70,7 +70,10 @@
     "regression_metrics",
     "gaussian_nll",
     "conformal_calibration",
-    "leakage_guard"
+    "leakage_guard",
+    "ewma",
+    "zscore_outlier_detection",
+    "rolling_mean_forecast"
   ],
   "physics_plugins": [
     "elasticity_1d",
