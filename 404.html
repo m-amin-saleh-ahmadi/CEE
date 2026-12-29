@@ -14,7 +14,7 @@ function values(){const v={};for(const id of Object.keys(defaults)){v[id]=Number
 function calculate(){try{const v=values();let lines=[];
 
 
-if(v.w<0||v.L<=0||v.Z<=0||v.E<=0||v.I<=0)throw Error("Load must be ≥0; span, section modulus, E and I must be >0.");const M=v.w*v.L*v.L/8;const stress=(M*1e6)/(v.Z*1e-9)/1e6;const delta=(5*(v.w*1000)*Math.pow(v.L,4))/(384*(v.E*1e9)*(v.I*1e-12))*1000;lines=[["Maximum sagging moment",fmt(M)+" kN·m"],["Extreme-fibre elastic stress",fmt(stress)+" MPa"],["Midspan deflection",fmt(delta)+" mm"]];
+if(v.w<0||v.L<=0||v.Z<=0||v.E<=0||v.I<=0)throw Error("Load must be ≥0; span, section modulus, E and I must be >0.");const M=v.w*v.L*v.L/8;const stress=(M*1e6)/v.Z;const delta=(5*(v.w*1000)*Math.pow(v.L,4))/(384*(v.E*1e9)*(v.I*1e-12))*1000;lines=[["Maximum sagging moment",fmt(M)+" kN·m"],["Extreme-fibre elastic stress",fmt(stress)+" MPa"],["Midspan deflection",fmt(delta)+" mm"]];
 
 
 
