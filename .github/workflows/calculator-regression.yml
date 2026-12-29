@@ -1,0 +1,20 @@
+name: Civil calculator scientific regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'calculators.html'
+      - 'tests/calculator-regression.cjs'
+      - '.github/workflows/calculator-regression.yml'
+  push:
+    branches: [main]
+jobs:
+  numerical-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run civil calculator numerical and boundary tests
+        run: node tests/calculator-regression.cjs
