@@ -18,3 +18,5 @@ jobs:
           node-version: 20
       - name: Run civil calculator numerical and boundary tests
         run: node tests/calculator-regression.cjs
+      - name: Run analytical reference and dimensional-scaling assurance
+        run: node tests/scientific-assurance.test.cjs
