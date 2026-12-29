@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const html=fs.readFileSync('calculators.html','utf8');
-const match=html.match(/<script>\\s*([\\s\\S]*?)<\\/script>/i);
+const match=html.match(/<script>\s*([\s\S]*?)<\/script>/i);
 assert.ok(match,'Inline calculator script must exist');
 const elements=new Map();
 const document={getElementById(id){if(!elements.has(id))elements.set(id,{value:'',innerHTML:'',addEventListener(){}});return elements.get(id);}};
@@ -13,19 +13,19 @@ vm.createContext(sandbox);
 vm.runInContext(match[1],sandbox,{filename:'CEE/calculators.html:inline-script'});
 const set=(id,value)=>{document.getElementById(id).value=String(value);};
 const htmlOut=id=>document.getElementById(id).innerHTML;
-const numeric=(id,pattern)=>{const s=htmlOut(id);const m=s.match(pattern||/<strong>(?:[^0-9+\\-]*)([+\\-]?[0-9,]+(?:\\.[0-9]+)?)/);assert.ok(m,'Missing numeric output for '+id+': '+s);return Number(m[1].replaceAll(',',''));};
+const numeric=(id,pattern)=>{const s=htmlOut(id);const m=s.match(pattern||/<strong>(?:[^0-9+\-]*)([+\-]?[0-9,]+(?:\.[0-9]+)?)/);assert.ok(m,'Missing numeric output for '+id+': '+s);return Number(m[1].replaceAll(',',''));};
 function inputs(values){for(const [k,v] of Object.entries(values))set(k,v);}
 function near(a,b,t=1e-8,label='value'){assert.ok(Math.abs(a-b)<=t, label+': '+a+' != '+b);}
 function axial(P=100,L=2,A=1000,E=200){inputs({axP:P,axL:L,axA:A,axE:E});sandbox.calcAxial();return numeric('outAxial');}
-function beam(w=10,L=6){inputs({bmW:w,bmL:L});sandbox.calcBeam();return numeric('outBeam',/Mmax = ([0-9,]+(?:\\.[0-9]+)?)/);}
-function euler(E=200,I=8000000,L=3,K=1,A=5000){inputs({euE:E,euI:I,euL:L,euK:K,euA:A});sandbox.calcEuler();return numeric('outEuler',/Pcr = ([0-9,]+(?:\\.[0-9]+)?)/);}
-function stress(s=200,u=80){inputs({stTotal:s,stU:u});sandbox.calcStress();return numeric('outStress',/σ′ = ([+\\-]?[0-9,]+(?:\\.[0-9]+)?)/);}
+function beam(w=10,L=6){inputs({bmW:w,bmL:L});sandbox.calcBeam();return numeric('outBeam',/Mmax = ([0-9,]+(?:\.[0-9]+)?)/);}
+function euler(E=200,I=8000000,L=3,K=1,A=5000){inputs({euE:E,euI:I,euL:L,euK:K,euA:A});sandbox.calcEuler();return numeric('outEuler',/Pcr = ([0-9,]+(?:\.[0-9]+)?)/);}
+function stress(s=200,u=80){inputs({stTotal:s,stU:u});sandbox.calcStress();return numeric('outStress',/σ′ = ([+\-]?[0-9,]+(?:\.[0-9]+)?)/);}
 function consolidation(Tv=.197,H=2,Cv=1e-6){inputs({coTv:Tv,coH:H,coCv:Cv});sandbox.calcConsolidation();return numeric('outConsolidation');}
-function hydro(rho=1000,h=0,H=3,b=2){inputs({hyRho:rho,hyH:h,hyHeight:H,hyB:b});sandbox.calcHydro();return numeric('outHydro',/F = ([0-9,]+(?:\\.[0-9]+)?)/);}
-function manning(b=8,y=2,z=2,n=.035,S=.001){inputs({maB:b,maY:y,maZ:z,maN:n,maS:S});sandbox.calcManning();return numeric('outManning',/Q = ([0-9,]+(?:\\.[0-9]+)?)/);}
-function wc(w=180,c=360){inputs({wcWater:w,wcCement:c});sandbox.calcWC();return numeric('outWC',/w\\/c = ([0-9,]+(?:\\.[0-9]+)?)/);}
-function circle(d=100){set('ciD',d);sandbox.calcCircle();return numeric('outCircle',/A = ([0-9,]+(?:\\.[0-9]+)?)/);}
-function probability(T=50,n=30){inputs({prT:T,prN:n});sandbox.calcProbability();return numeric('outProbability',/<strong>([0-9,]+(?:\\.[0-9]+)?) %/);}
+function hydro(rho=1000,h=0,H=3,b=2){inputs({hyRho:rho,hyH:h,hyHeight:H,hyB:b});sandbox.calcHydro();return numeric('outHydro',/F = ([0-9,]+(?:\.[0-9]+)?)/);}
+function manning(b=8,y=2,z=2,n=.035,S=.001){inputs({maB:b,maY:y,maZ:z,maN:n,maS:S});sandbox.calcManning();return numeric('outManning',/Q = ([0-9,]+(?:\.[0-9]+)?)/);}
+function wc(w=180,c=360){inputs({wcWater:w,wcCement:c});sandbox.calcWC();return numeric('outWC',/w\/c = ([0-9,]+(?:\.[0-9]+)?)/);}
+function circle(d=100){set('ciD',d);sandbox.calcCircle();return numeric('outCircle',/A = ([0-9,]+(?:\.[0-9]+)?)/);}
+function probability(T=50,n=30){inputs({prT:T,prN:n});sandbox.calcProbability();return numeric('outProbability',/<strong>([0-9,]+(?:\.[0-9]+)?) %/);}
 near(axial(),1,1e-9,'axial extension in mm');
 near(axial(-100),-1,1e-9,'axial compression sign');
 near(axial(200),2,1e-9,'axial force linearity');
