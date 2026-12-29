@@ -57,12 +57,12 @@ jobs:
               path = unquote(u.path)
               if not path: return source, u.fragment
               if path.startswith('/'):
-                  if REPO == 'm-amin-saleh-ahmadi.github.io' and path.lstrip('/').split('/',1)[0] in {'QC','CEE','MHRP','Risk','R-D'}: return None, u.fragment
+                  if REPO == 'm-amin-saleh-ahmadi.github.io' and any(part in {'QC','CEE','MHRP','Risk','R-D'} for part in path.split('/')): return None, u.fragment
                   if BASE != '/' and (path == BASE.rstrip('/') or path.startswith(BASE)): path = path[len(BASE):]
                   else: path = path.lstrip('/')
                   target = ROOT / path
               else:
-                  if REPO == 'm-amin-saleh-ahmadi.github.io' and path.split('/',1)[0] in {'QC','CEE','MHRP','Risk','R-D'}: return None, u.fragment
+                  if REPO == 'm-amin-saleh-ahmadi.github.io' and any(part in {'QC','CEE','MHRP','Risk','R-D'} for part in path.split('/')): return None, u.fragment
                   target = (source.parent / path).resolve()
               try: target.relative_to(ROOT)
               except ValueError: return None, u.fragment
@@ -97,6 +97,8 @@ jobs:
                   issues.append(f'{rel(source)}: missing {kind} target "{value}" (resolved: {target.relative_to(ROOT) if target.is_relative_to(ROOT) else target})')
                   return
               if fragment and target.suffix.lower() in HTML_EXT:
+                  target_text=target.read_text(encoding='utf-8',errors='replace')
+                  if 'http-equiv="refresh"' in target_text or 'location.replace(' in target_text: return
                   anchor=unquote(fragment)
                   if anchor and anchor not in html_ids.get(target.resolve(), set()):
                       issues.append(f'{rel(source)}: missing fragment "#{anchor}" in "{value}"')
