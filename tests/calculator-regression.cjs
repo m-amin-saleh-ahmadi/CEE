@@ -35,6 +35,7 @@ set('stTotal',200);set('stU',80);sandbox.calcStress();assert.match(out('outStres
 set('coTv',.197);set('coH',2);set('coCv',.000001);sandbox.calcConsolidation();assert.match(out('outConsolidation'),/روز/);
 set('wcWater',180);set('wcCement',400);sandbox.calcWC();assert.match(out('outWC'),/w\/c = 0.45/);
 set('ciD',100);sandbox.calcCircle();assert.match(out('outCircle'),/A =/);assert.match(out('outCircle'),/r=d\/4 = 25/);
-\nset('hyRho', 1000); set('hyH', 0); set('hyHeight', 3); set('hyB', 2); sandbox.calcHydro();
+
+set('hyRho', 1000); set('hyH', 0); set('hyHeight', 3); set('hyB', 2); sandbox.calcHydro();
 assert.match(out('outHydro'), /F =/);
 console.log('CEE calculator numerical and boundary regressions passed.');
