@@ -43,7 +43,7 @@ near(consolidation(),.197*4/1e-6/86400,1e-8,'Terzaghi time factor');
 near(consolidation(.394),2*consolidation(),1e-8,'consolidation Tv scaling');
 near(consolidation(.197,4),4*consolidation(),1e-8,'consolidation drainage-path square scaling');
 near(consolidation(.197,2,2e-6),consolidation()/2,1e-8,'consolidation Cv inverse scaling');
-near(hydro(),1000*9.80665*3*3/2/1000,1e-8,'hydrostatic resultant on vertical rectangle');
+near(hydro(),1000*9.80665*1.5*6/1000,1e-8,'hydrostatic resultant on vertical rectangle');
 near(hydro(1000,1,3,2),1000*9.80665*2.5*6/1000,1e-8,'hydrostatic force at submerged depth');
 near(manning(),(1/.035)*((8+2*2)*2)*((((8+2*2)*2)/(8+2*2*Math.sqrt(5)))**(2/3))*Math.sqrt(.001),1e-8,'trapezoidal Manning discharge');
 near(manning(8,2,2,.035,.004),2*manning(),1e-8,'Manning square-root slope scaling');
