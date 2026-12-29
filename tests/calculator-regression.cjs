@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const html = fs.readFileSync('calculators.html', 'utf8');
-const match = html.match(/<script>\\s*([\\s\\S]*?)<\\/script>/i);
+const match = html.match(/<script>\s*([\s\S]*?)<\/script>/i);
 assert.ok(match, 'Expected inline calculator script');
 const elements = new Map();
 const document = { getElementById(id) { if (!elements.has(id)) elements.set(id, { value: '', innerHTML: '', addEventListener() {} }); return elements.get(id); } };
