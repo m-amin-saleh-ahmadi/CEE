@@ -1,0 +1,128 @@
+name: Link and asset integrity audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-integrity-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      SITE_BASE_PATH: ${{ vars.SITE_BASE_PATH || '/' }}
+      REPOSITORY_NAME: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit local HTML links, fragments, scripts, stylesheets and CSS assets
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+          from html.parser import HTMLParser
+
+          ROOT = Path('.').resolve()
+          BASE = os.environ.get('SITE_BASE_PATH', '/').strip()
+          if not BASE.startswith('/'): BASE = '/' + BASE
+          BASE = BASE.rstrip('/') + '/' if BASE != '/' else '/'
+          REPO = os.environ.get('REPOSITORY_NAME', '')
+          SKIP_DIRS = {'.git', 'node_modules', '.next', 'out', 'dist', 'build', 'coverage', 'vendor'}
+          HTML_EXT = {'.html', '.htm'}
+          issues, checked = [], 0
+
+          def files():
+              for p in ROOT.rglob('*'):
+                  if any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts): continue
+                  if p.is_file() and p.suffix.lower() in HTML_EXT | {'.css', '.js', '.mjs'}: yield p
+
+          ALL = list(files())
+          HTML = [p for p in ALL if p.suffix.lower() in HTML_EXT]
+          def rel(p): return p.relative_to(ROOT).as_posix()
+          def local_path(raw, source):
+              u = urlsplit(raw.strip())
+              if u.scheme or u.netloc or not raw.strip() or raw.strip().startswith(('data:', 'blob:', 'javascript:', 'mailto:', 'tel:')): return None, u.fragment
+              path = unquote(u.path)
+              if not path: return source, u.fragment
+              if path.startswith('/'):
+                  if BASE != '/' and (path == BASE.rstrip('/') or path.startswith(BASE)):
+                      path = path[len(BASE):]
+                  elif BASE == '/' and REPO == 'm-amin-saleh-ahmadi.github.io':
+                      first = path.lstrip('/').split('/',1)[0]
+                      if first in {'QC','CEE','MHRP','Risk','R-D'}: return None, u.fragment
+                      path = path.lstrip('/')
+                  else: path = path.lstrip('/')
+                  target = ROOT / path
+              else: target = (source.parent / path).resolve()
+              try: target.relative_to(ROOT)
+              except ValueError: return None, u.fragment
+              if target.is_dir(): target = target / 'index.html'
+              elif not target.suffix: 
+                  choices = [target.with_suffix('.html'), target / 'index.html']
+                  target = next((x for x in choices if x.exists()), target)
+              return target, u.fragment
+
+          class Parser(HTMLParser):
+              def __init__(self): super().__init__(); self.refs=[]; self.ids=set()
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if a.get('id'): self.ids.add(a['id'])
+                  if a.get('name'): self.ids.add(a['name'])
+                  for key in ('href','src','poster'):
+                      if a.get(key): self.refs.append((key,a[key]))
+              def handle_startendtag(self, tag, attrs): self.handle_starttag(tag,attrs)
+
+          html_ids={}
+          for p in HTML:
+              try:
+                  parser=Parser(); parser.feed(p.read_text(encoding='utf-8',errors='replace')); html_ids[p.resolve()]=parser.ids
+              except Exception as e: issues.append(f'{rel(p)}: HTML parse failure: {e}')
+
+          def check_ref(source, value, kind):
+              global checked
+              checked += 1
+              target, fragment = local_path(value, source)
+              if target is None: return
+              if not target.exists():
+                  issues.append(f'{rel(source)}: missing {kind} target "{value}" (resolved: {target.relative_to(ROOT) if target.is_relative_to(ROOT) else target})')
+                  return
+              if fragment and target.suffix.lower() in HTML_EXT:
+                  anchor=unquote(fragment)
+                  if anchor and anchor not in html_ids.get(target.resolve(), set()):
+                      issues.append(f'{rel(source)}: missing fragment "#{anchor}" in "{value}"')
+
+          for p in HTML:
+              parser=Parser(); parser.feed(p.read_text(encoding='utf-8',errors='replace'))
+              for kind,value in parser.refs: check_ref(p,value,kind)
+
+          for p in ALL:
+              if p.suffix.lower()=='.css':
+                  data=p.read_text(encoding='utf-8',errors='replace')
+                  for m in re.finditer(r'url\(\s*["\']?([^)"\']+)["\']?\s*\)',data,re.I):
+                      check_ref(p,m.group(1).strip(), 'CSS url()')
+              elif p.suffix.lower() in {'.js','.mjs'}:
+                  data=p.read_text(encoding='utf-8',errors='replace')
+                  patterns=[r'\b(?:import|export)\s+(?:[^;]*?\s+from\s+)?["\']([^"\']+)["\']',r'\bimport\(\s*["\']([^"\']+)["\']\s*\)',r'\b(?:fetch|Worker|SharedWorker)\(\s*["\']([^"\']+)["\']']
+                  for pattern in patterns:
+                      for m in re.finditer(pattern,data):
+                          value=m.group(1)
+                          if value.startswith(('./','../','/')): check_ref(p,value,'JS local reference')
+
+          print(f'Inspected {len(HTML)} HTML pages and {len(ALL)-len(HTML)} JS/CSS assets; checked {checked} local references.')
+          if issues:
+              print(f'FAILED: {len(issues)} broken reference(s):',file=sys.stderr)
+              for item in issues: print(' - '+item,file=sys.stderr)
+              sys.exit(1)
+          print('PASS: no missing local targets or HTML fragments detected.')
+          PY
