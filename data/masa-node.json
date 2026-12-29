@@ -94,5 +94,66 @@
   "validation": {
     "status": "describe-per-module",
     "scientific_validation": "must be documented per method; repository structure tests are not scientific validation"
+  },
+  "federation_contract": {
+    "contract_version": "1.0.0",
+    "identity": {
+      "node_id": "cee",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "canonical_url": "https://m-amin-saleh-ahmadi.github.io/CEE/"
+    },
+    "topology": {
+      "parent": "applied-domain",
+      "children": [
+        "design-calculations",
+        "supervision",
+        "execution",
+        "question-bank",
+        "timed-exams",
+        "worked-solutions",
+        "equations-and-methodology",
+        "engineering-calculators"
+      ],
+      "ownership": "single-parent-tree",
+      "recursive_decomposition": [
+        "domain",
+        "module",
+        "capability",
+        "task",
+        "evidence"
+      ],
+      "lateral_links": "typed-capillary-edges-only"
+    },
+    "interoperability": {
+      "discovery": "read-only-registry",
+      "result_envelope": "M.A.S.A.-Result-Envelope-v2",
+      "schema_url": "https://m-amin-saleh-ahmadi.github.io/data/schemas/masa-result-envelope-v2.schema.json",
+      "exchange_modes": [
+        "curated-reference",
+        "human-reviewed-sanitized-handoff",
+        "explicit-adapter-validated-transfer"
+      ],
+      "unit_conversion": "never-implicit",
+      "crs_inference": "never-implicit"
+    },
+    "cognition": {
+      "statistical_learning": "domain-owned; requires versioned data, train-validation-test separation and uncertainty reporting",
+      "physics_informed_learning": "enabled only where governing equations, boundary/initial conditions and residual diagnostics are defined",
+      "feedback": "validation findings may inform a reviewed model revision; no automatic training or model promotion"
+    },
+    "governance": {
+      "local_write_authority": "cee",
+      "cross_node_write": "disabled-by-default",
+      "human_approval_required": true,
+      "public_publication_requires_approval": true,
+      "secret_handling": "no credentials or tokens in static repositories"
+    },
+    "validation": {
+      "schema_validation": "required",
+      "provenance": "required",
+      "units_and_crs": "explicit-when-applicable",
+      "domain_validation": "separate-from-software-tests",
+      "deployment_health": "verified-per-repository"
+    }
   }
 }
