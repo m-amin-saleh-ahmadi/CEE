@@ -51,6 +51,7 @@ function calcWC(){run("outWC",()=>{const w=positive(val("wcWater"),"آب مؤث�
 function calcCircle(){run("outCircle",()=>{const d=positive(val("ciD"),"قطر"),A=Math.PI*d*d/4,I=Math.PI*Math.pow(d,4)/64,S=I/(d/2),r=Math.sqrt(I/A);show("outCircle",'<strong>A = '+fmt(A,6)+' mm²</strong><small>I = '+fmt(I,6)+' mm⁴ · S = '+fmt(S,6)+' mm³ · r = '+fmt(r,6)+' mm · کنترل r=d/4 = '+fmt(d/4,6)+' mm</small>');});}
 function calcProbability(){run("outProbability",()=>{const T=positive(val("prT"),"T"),n=positive(val("prN"),"n");if(T<1)throw Error("دوره بازگشت سالانه T باید حداقل یک سال باشد تا 1/T احتمال معتبر باشد.");if(!Number.isInteger(n))throw Error("افق زمانی n باید تعداد صحیح سال باشد.");const p=1-Math.pow(1-1/T,n);show("outProbability",'<strong>'+fmt(p*100,6)+' %</strong><small>احتمال حداقل یک رخداد در '+n+' سال · احتمال سالانه = '+fmt(100/T,6)+' % · احتمال عدم وقوع در کل افق = '+fmt((1-p)*100,6)+' %</small>');});}
 ["calcAxial","calcBeam","calcEuler","calcStress","calcConsolidation","calcHydro","calcManning","calcWC","calcCircle","calcProbability"].forEach((fn,i)=>{const ids=["axP","bmW","euE","stTotal","coTv","hyRho","maB","wcWater","ciD","prT"];document.getElementById(ids[i]).addEventListener("change",()=>window[fn]());});
-</script><script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js" defer></script>
+</script><script src="assets/js/advanced-lab-engine.js"></script>
+<script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js" defer></script>
 <script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-domain-explorer.js" defer></script>
 </body></html>
