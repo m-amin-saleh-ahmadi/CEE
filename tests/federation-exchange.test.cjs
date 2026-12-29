@@ -8,7 +8,7 @@ assert.match(index,/data-site="cee"/,'CEE source identity must be explicit in th
 assert.equal(profile.site_id,'cee');
 assert.ok(profile.modules.some(m=>m.id==='adaptive-exam'));
 assert.ok(profile.modules.some(m=>m.id==='structural-analysis'));
-assert.ok(profile.statistical_core.includes('knowledge_mastery_estimation'));
+assert.ok(profile.modules.some(m=>m.statistical.includes('knowledge_mastery_estimation')));
 assert.ok(profile.physics_plugins.includes('euler_bernoulli_beam_1d'));
 assert.equal(profile.governance.automatic_promotion,false);
 console.log('CEE federation integration passed: canonical runtime loader, exam/engineering profile and governance.');
