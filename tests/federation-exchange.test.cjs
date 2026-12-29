@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const index=fs.readFileSync('index.html','utf8');
+const profile=JSON.parse(fs.readFileSync('data/learning-profile.json','utf8'));
+assert.match(index,/masa-global-footer\.js/,'CEE must load the canonical global footer and shared cognitive runtime');
+assert.match(index,/data-site="cee"/,'CEE source identity must be explicit in the shared site feed');
+assert.equal(profile.site_id,'cee');
+assert.ok(profile.modules.some(m=>m.id==='adaptive-exam'));
+assert.ok(profile.modules.some(m=>m.id==='structural-analysis'));
+assert.ok(profile.modules.some(m=>m.statistical.includes('knowledge_mastery_estimation')));
+assert.ok(profile.physics_plugins.includes('euler_bernoulli_beam_1d'));
+assert.equal(profile.governance.automatic_promotion,false);
+console.log('CEE federation integration passed: canonical runtime loader, exam/engineering profile and governance.');
