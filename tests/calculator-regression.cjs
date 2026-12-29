@@ -28,6 +28,13 @@ set('prT', 1); set('prN', 30); sandbox.calcProbability();
 assert.match(out('outProbability'), /100/);
 set('maB', 8); set('maY', 2); set('maZ', 2); set('maN', 0.035); set('maS', 0); sandbox.calcManning();
 assert.match(out('outManning'), /Q = 0/);
-set('hyRho', 1000); set('hyH', 0); set('hyHeight', 3); set('hyB', 2); sandbox.calcHydro();
+
+set('bmW',10);set('bmL',6);sandbox.calcBeam();assert.match(out('outBeam'),/Mmax = 45/);
+set('euE',200);set('euI',8000000);set('euL',3);set('euK',1);set('euA',5000);sandbox.calcEuler();assert.match(out('outEuler'),/Pcr =/);assert.match(out('outEuler'),/λ =/);
+set('stTotal',200);set('stU',80);sandbox.calcStress();assert.match(out('outStress'),/σ′ = 120/);
+set('coTv',.197);set('coH',2);set('coCv',.000001);sandbox.calcConsolidation();assert.match(out('outConsolidation'),/روز/);
+set('wcWater',180);set('wcCement',400);sandbox.calcWC();assert.match(out('outWC'),/w\/c = 0.45/);
+set('ciD',100);sandbox.calcCircle();assert.match(out('outCircle'),/A =/);assert.match(out('outCircle'),/r=d\/4 = 25/);
+\nset('hyRho', 1000); set('hyH', 0); set('hyHeight', 3); set('hyB', 2); sandbox.calcHydro();
 assert.match(out('outHydro'), /F =/);
 console.log('CEE calculator numerical and boundary regressions passed.');
