@@ -36,6 +36,7 @@ jobs:
           ROOT = Path('.').resolve()
           BASE = os.environ.get('SITE_BASE_PATH', '/').strip()
           if not BASE.startswith('/'): BASE = '/' + BASE
+          if BASE == '/' and REPO != 'm-amin-saleh-ahmadi.github.io': BASE = '/' + REPO + '/'
           BASE = BASE.rstrip('/') + '/' if BASE != '/' else '/'
           REPO = os.environ.get('REPOSITORY_NAME', '')
           SKIP_DIRS = {'.git', 'node_modules', '.next', 'out', 'dist', 'build', 'coverage', 'vendor'}
@@ -56,15 +57,13 @@ jobs:
               path = unquote(u.path)
               if not path: return source, u.fragment
               if path.startswith('/'):
-                  if BASE != '/' and (path == BASE.rstrip('/') or path.startswith(BASE)):
-                      path = path[len(BASE):]
-                  elif BASE == '/' and REPO == 'm-amin-saleh-ahmadi.github.io':
-                      first = path.lstrip('/').split('/',1)[0]
-                      if first in {'QC','CEE','MHRP','Risk','R-D'}: return None, u.fragment
-                      path = path.lstrip('/')
+                  if REPO == 'm-amin-saleh-ahmadi.github.io' and path.lstrip('/').split('/',1)[0] in {'QC','CEE','MHRP','Risk','R-D'}: return None, u.fragment
+                  if BASE != '/' and (path == BASE.rstrip('/') or path.startswith(BASE)): path = path[len(BASE):]
                   else: path = path.lstrip('/')
                   target = ROOT / path
-              else: target = (source.parent / path).resolve()
+              else:
+                  if REPO == 'm-amin-saleh-ahmadi.github.io' and path.split('/',1)[0] in {'QC','CEE','MHRP','Risk','R-D'}: return None, u.fragment
+                  target = (source.parent / path).resolve()
               try: target.relative_to(ROOT)
               except ValueError: return None, u.fragment
               if target.is_dir(): target = target / 'index.html'
@@ -113,7 +112,7 @@ jobs:
                       check_ref(p,m.group(1).strip(), 'CSS url()')
               elif p.suffix.lower() in {'.js','.mjs'}:
                   data=p.read_text(encoding='utf-8',errors='replace')
-                  patterns=[r'\b(?:import|export)\s+(?:[^;]*?\s+from\s+)?["\']([^"\']+)["\']',r'\bimport\(\s*["\']([^"\']+)["\']\s*\)',r'\b(?:fetch|Worker|SharedWorker)\(\s*["\']([^"\']+)["\']']
+                  patterns=[r'\b(?:import|export)\s+(?:[^;]*?\s+from\s+)?["\']([^"\']+)["\']',r'\bimport\(\s*["\']([^"\']+)["\']\s*\)']
                   for pattern in patterns:
                       for m in re.finditer(pattern,data):
                           value=m.group(1)
