@@ -18,3 +18,5 @@ jobs:
         run: node --check assets/app.js
       - name: Validate question bank, scientific explanations and guide
         run: node tests/validate.js
+      - name: Validate central cognitive federation integration
+        run: node tests/federation-exchange.test.cjs
