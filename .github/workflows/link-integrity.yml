@@ -34,11 +34,11 @@ jobs:
           from html.parser import HTMLParser
 
           ROOT = Path('.').resolve()
+          REPO = os.environ.get('REPOSITORY_NAME', '')
           BASE = os.environ.get('SITE_BASE_PATH', '/').strip()
           if not BASE.startswith('/'): BASE = '/' + BASE
           if BASE == '/' and REPO != 'm-amin-saleh-ahmadi.github.io': BASE = '/' + REPO + '/'
           BASE = BASE.rstrip('/') + '/' if BASE != '/' else '/'
-          REPO = os.environ.get('REPOSITORY_NAME', '')
           SKIP_DIRS = {'.git', 'node_modules', '.next', 'out', 'dist', 'build', 'coverage', 'vendor'}
           HTML_EXT = {'.html', '.htm'}
           issues, checked = [], 0
