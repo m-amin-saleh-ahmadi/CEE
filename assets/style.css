@@ -238,3 +238,29 @@ body :where(pre,code,.formula,.equation,.table-wrap,.table-responsive){max-width
  body :where(.card,.panel,.module,.tool-card,.feature-card,.workspace-card){padding:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* CEE domain layer · exam practice, solution readability and study focus */
+:root{--masa-domain-accent:#219b8c;--masa-domain-soft:rgba(33,155,140,.09)}
+:where(.question-card,.question-nav,.setup-card,.result-card,.exam-summary,.calculator-panel){
+  border-radius:15px;border-color:var(--line,#dce5ed);
+}
+:where(.question-card,.result-card,.exam-summary,.calculator-panel){min-width:0}
+:where(.option,.question-nav button,.question-nav a){min-height:44px}
+:where(.option){align-items:flex-start;line-height:1.8}
+:where(.option.selected,:checked + span){border-color:var(--teal,#1b9b8a)}
+:where(.solution-step,.worked-step,.equation-block){overflow-wrap:anywhere;max-width:100%}
+:where(.solution-step,.worked-step){padding:12px 14px;border-inline-start:3px solid var(--teal,#1b9b8a);background:#f0f7f5;border-radius:0 10px 10px 0;margin-block:10px}
+:where(.question-meta,.exam-toolbar,.setup-bottom){gap:12px;flex-wrap:wrap}
+:where(.question-card,.question-nav,.setup-card,.result-card){box-shadow:0 12px 32px rgba(16,38,63,.07)}
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:22px}
+  .exam-layout{grid-template-columns:minmax(0,1fr)}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .setup-bottom{align-items:flex-start}
+}
+@media(max-width:480px){
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .question-card,.question-nav{padding:16px}
+  .exam-toolbar{align-items:flex-start;flex-direction:column}
+}
